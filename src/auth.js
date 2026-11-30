@@ -1,3 +1,4 @@
+import { kayitOl, girisYap } from './auth'
 import { supabase } from './supabaseClient'
 
 export async function kayitOl(email, sifre, kullaniciAdi) {
