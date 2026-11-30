@@ -6996,15 +6996,15 @@
     "technicalReason": "328 kaynak kareli çok yönlü/animasyonlu set, istemcinin 4 veya 8 statik kare sözleşmesine uymuyor; kare atılarak dönüştürülmedi."
   },
   {
-    "sprite": "ship_searetro_7_single",
+    "sprite": "ship_anoldlonging2014_7_single",
     "name": "7. Sınıf Tek Yelken",
     "reason": "An Old Longing 2014 özel tasarımı; yalnızca admin seçebilir.",
     "technicalReason": "24. sınıf gövde, 7. sınıf dokuları. Dört sağlam yön ve dört hasarlı kare.",
     "sourceFrameCount": 8,
     "directions": 4,
-    "preview": "/assets/ships/design/ship_searetro_7_single.png",
+    "preview": "/assets/ships/design/ship_anoldlonging2014_7_single.png",
     "category": "unverified",
     "playable": true,
-    "designId": "searetro_7_single"
+    "designId": "anoldlonging2014_7_single"
   }
 ]

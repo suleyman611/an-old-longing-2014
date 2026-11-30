@@ -8,4 +8,4 @@ Disallow: /*?damagePreview=
 Disallow: /*?releaseQA=
 Disallow: /*?battleBench=
 
-Sitemap: https://searetro.com/sitemap.xml
+Sitemap: https://anoldlonging2014.com/sitemap.xml

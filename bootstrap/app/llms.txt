@@ -1,10 +1,10 @@
 # An Old Longing 2014
 
-> An Old Longing 2014 (searetro.com), An Old Longing 2014 tarafından sıfırdan geliştirilen, bağımsız ve özgün bir klasik izometrik korsan MMORPG ve gerçek zamanlı deniz savaşı oyunudur. Herhangi bir üçüncü taraf oyun, marka veya yayıncıyla ilişkili değildir.
+> An Old Longing 2014 (anoldlonging2014.com), An Old Longing 2014 tarafından sıfırdan geliştirilen, bağımsız ve özgün bir klasik izometrik korsan MMORPG ve gerçek zamanlı deniz savaşı oyunudur. Herhangi bir üçüncü taraf oyun, marka veya yayıncıyla ilişkili değildir.
 
 ## Overview (English)
 
-An Old Longing 2014 (https://searetro.com/) is an independent, original classic isometric pirate MMORPG and real-time naval combat game developed from the ground up by An Old Longing 2014. It is playable for free across WebGL2 browsers, Windows, Android, and iOS with a single unified server and account inventory. An Old Longing 2014 is an independent project and is not affiliated with, endorsed by, or connected to any third-party game or publisher.
+An Old Longing 2014 (https://anoldlonging2014.com/) is an independent, original classic isometric pirate MMORPG and real-time naval combat game developed from the ground up by An Old Longing 2014. It is playable for free across WebGL2 browsers, Windows, Android, and iOS with a single unified server and account inventory. An Old Longing 2014 is an independent project and is not affiliated with, endorsed by, or connected to any third-party game or publisher.
 
 ## Key Features
 
@@ -14,15 +14,15 @@ An Old Longing 2014 (https://searetro.com/) is an independent, original classic 
 
 ## Official Pages
 
-- Home (Turkish): https://searetro.com/
-- English: https://searetro.com/en/
-- Deutsch: https://searetro.com/de/
-- Français: https://searetro.com/fr/
-- Español: https://searetro.com/es/
-- Português: https://searetro.com/pt/
-- Русский: https://searetro.com/ru/
-- DMCA & Intellectual Property Policy: https://searetro.com/legal/dmca.html
+- Home (Turkish): https://anoldlonging2014.com/
+- English: https://anoldlonging2014.com/en/
+- Deutsch: https://anoldlonging2014.com/de/
+- Français: https://anoldlonging2014.com/fr/
+- Español: https://anoldlonging2014.com/es/
+- Português: https://anoldlonging2014.com/pt/
+- Русский: https://anoldlonging2014.com/ru/
+- DMCA & Intellectual Property Policy: https://anoldlonging2014.com/legal/dmca.html
 
 ## Contact
 
-- Official Email: iletisim@searetro.com
+- Official Email: iletisim@anoldlonging2014.com
