@@ -1,0 +1,54 @@
+{
+  "id": "/",
+  "name": "An Old Longing 2014",
+  "short_name": "An Old Longing",
+  "description": "An Old Longing 2014 — klasik izometrik korsan MMORPG ve çevrim içi deniz savaşları.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1a29",
+  "theme_color": "#0b1a29",
+  "categories": [
+    "games",
+    "action",
+    "strategy",
+    "role-playing"
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/mail-brand/promo-v3.jpg",
+      "sizes": "1200x1060",
+      "type": "image/jpeg",
+      "label": "An Old Longing 2014 Klasik Korsan MMORPG"
+    },
+    {
+      "src": "/assets/ui/login/preview_1.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "label": "Gerçek Zamanlı İzometrik Deniz Haritası ve Savaşlar"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

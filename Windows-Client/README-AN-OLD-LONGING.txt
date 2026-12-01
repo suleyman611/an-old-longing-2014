@@ -1,0 +1,1 @@
+An Old Longing 2014 Windows istemcisi\n\nOyunu 'An Old Longing 2014 Launcher.bat' ile başlatın. SeaRetro*.exe/.dll/.deps.json dosya adları .NET uygulama bağımlılıkları nedeniyle korunmuştur. Kaynak kod olmadan bu adları değiştirmeyin.\n
