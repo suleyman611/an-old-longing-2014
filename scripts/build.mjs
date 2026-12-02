@@ -45,6 +45,7 @@ const config = `window.GAME_CONFIG = {
   websiteUrl: '/',
   accountUrl: '/account/',
   gameUrl: '/play/',
+  gameSocketUrl: '',
   launcherDownloadUrl: '#launcher-download',
   communityUrl: '',
   serverStatusUrl: '',
