@@ -98,9 +98,9 @@ for (const spec of runtimeBundles) await checkRuntimeBundle(spec);
 
 const shipRuntime = await fs.readFile(sourcePath('/assets/captured-ship-assets-L7mZEfzV-r3.js'), 'utf8').catch(() => '');
 const mapRuntime = await fs.readFile(sourcePath('/assets/map-scene-DBS7AyKl-r3.js'), 'utf8').catch(() => '');
-const shipLibraryRuntime = await fs.readFile(sourcePath('/assets/ship-library-CFTnIAT2-r3.js'), 'utf8').catch(() => '');
+const mainRuntime = await fs.readFile(sourcePath('/assets/main-eynsI6iZ-r3.js'), 'utf8').catch(() => '');
 const proceduralShipsReady = shipRuntime.includes('function he(') && shipRuntime.includes('data:image/svg+xml') && shipRuntime.includes('views=[-45,0,45,180]');
-const proceduralShipAnimationReady = shipRuntime.includes('async function Sf(') && shipRuntime.includes('directions.push(frames)') && shipLibraryRuntime.includes('async loadProceduralShip(') && shipLibraryRuntime.includes('a.startsWith("ship_")');
+const proceduralShipAnimationReady = shipRuntime.includes('async function Sf(') && shipRuntime.includes('directions.push(frames)') && mainRuntime.includes('anim=R.sprite.startsWith("ship_")&&!Ue?P.get(R.sprite)') && mainRuntime.includes('fallback=anim.clips?.frames??anim.directions?.[0]');
 const proceduralCreaturesReady = shipRuntime.includes('async function Rf') && shipRuntime.includes('proceduralFallback:!0') && shipRuntime.includes('new Set(Object.keys(A))') && shipRuntime.includes('return Rf(s)') && shipRuntime.includes('clips:{ranges,frames,anchor:[.5,.62],fpsMin:8,fpsMax:12}');
 const proceduralCreatureStatesReady = ['emerge','idle','attack','shoot','dive','die'].every(state => shipRuntime.includes('"' + state + '"')) && shipRuntime.includes('tentacleFrameCount:tentacle?23:void 0');
 const proceduralMapsReady = mapRuntime.includes('data:image/svg+xml') && mapRuntime.includes('isl-') && mapRuntime.includes('editorVisuals');
