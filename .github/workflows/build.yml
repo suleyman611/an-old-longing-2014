@@ -63,6 +63,16 @@ jobs:
           name: an-old-longing-2014-dist
           path: dist/
           if-no-files-found: error
-      - name: Enforce complete playable game assets
-        if: always()
+
+  playable-game-assets:
+    name: Playable game assets completeness (strict)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Require real ship, map, effect and monster sources
         run: npm run verify:game-assets -- --strict
