@@ -21,6 +21,9 @@ await fs.mkdir(dist,{recursive:true});
 await fs.cp(site,dist,{recursive:true});
 await fs.cp(site,path.join(dist,'play'),{recursive:true});
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
+let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
+accountHtml = accountHtml.replace('href="/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön');
+await fs.writeFile(path.join(dist,'account/index.html'),accountHtml);
 
 // İlk açılış giriş/kayıt; giriş sonrası oyuncu merkezi.
 let auth = await fs.readFile(path.join(account,'index.html'),'utf8');
