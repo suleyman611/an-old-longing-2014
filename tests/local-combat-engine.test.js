@@ -26,7 +26,8 @@ function setup() {
 test("targets rivals, rejects friendly fire and fires cooldown-limited attacks", () => {
   const { game } = setup();
   assert.throws(() => game.selectTarget("p1", "p1"), /self/);
-  assert.throws(() => game.selectTarget("p1", "m1"), /Friendly/); // both have null? player blue, monster default null: not friendly; adjusted below
+  game.spawnPlayer({ id: "ally", catalogId: "sloop", mapId: "sea1", x: 5, y: 0, team: "blue" });
+  assert.throws(() => game.selectTarget("p1", "ally"), /Friendly/);
 });
 test("combat damages target and emits sink/loot/sparkle events", () => {
   const { game, advance } = setup();
