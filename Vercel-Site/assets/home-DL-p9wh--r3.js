@@ -1803,7 +1803,7 @@ var Ql=Object.defineProperty;var ed=(a,t,e)=>t in a?Ql(a,t,{enumerable:!0,config
         </div>
         <div class="head-row">
           <button type="button" class="head-link head-start" id="play" title="${i(P("Deniz haritasını aç",se))}">${xc(M,l)}<span><b>Oyunu Başlat</b><small>buraya tıkla <i aria-hidden="true">›</i></small></span></button>
-          <div class="head-logo"><img class="head-logo-art" src="/assets/ui/2009/searetro-logo-integrated.png" alt="SeaRetro" width="576" height="300"></div>
+          <div class="head-logo"><img class="head-logo-art" src="/favicon.png" alt="An Old Longing 2014" width="256" height="256"></div>
           <button type="button" class="head-link head-aruba" id="aruba-quick" title="${i(P("Aruba Kazanı (Mojo)",se))}"><span><b>Aruba Kazanı</b><small>buraya tıkla <i aria-hidden="true">›</i></small></span><svg class="head-cauldron-art" viewBox="160 166 242 266" aria-hidden="true" focusable="false"><image href="/ui/2017/aruba/stage.webp" width="850" height="447"/></svg></button>
         </div>
       </header>
