@@ -22,7 +22,7 @@
 - Yerel HTTP smoke testinde `/`, `/home/`, `/account/`, `/play/`, `/assets/...` ve `/account/app.js` istekleri HTTP 200 döndü.
 
 ## Tamamlanmamış / dış bağımlı parçalar
-- Güncel denetimde 42 oyun JavaScript modülünde 599 benzersiz statik görsel/veri yolu bulundu; bu yolların 599'u kaynak klasörde eksik. Dinamik şablon yolları tahmin edilmedi.
+- JS, CSS, HTML ve XML kaynakları birlikte tarandı: 1.361 benzersiz statik görsel/veri/font yolu bulundu; 1.357'si kaynakta eksik, 4'ü mevcut font dosyası. Dinamik şablon yolları tahmin edilmedi.
 - Kritik `/map/maps.json`, `/map/islands.json`, `/map/maps52/islands.json`, `/atlas/fx-index.json`, `/atlas/ammo-index.json`, `/atlas/monster-pixijs-frames.json` dosyaları bulunamadı.
 - Dört ana ZIP arşivi karşılaştırıldı: iki FINAL arşivi aynı; FINAL, UPDATED sürümüne yalnızca mevcut `dist/` derleme çıktısını ekliyor, oyun kaynak görsellerini/harita verilerini artırmıyor.
 - `Vercel-Site/assets/` içinde 56 dosya (42 JS, 7 CSS, 7 font) var; site kaynak ağacında yalnızca favicon ve apple-touch-icon olmak üzere 2 gerçek raster görsel bulunuyor. Eksik yolların dağılımı: `/ui/` 689, `/assets/` 640, `/map/` 20, `/atlas/` 8. Oyun sprite görselleri ile harita/atlas dosyaları arşivlerde yer almıyor.
