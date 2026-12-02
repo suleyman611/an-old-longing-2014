@@ -24,6 +24,8 @@
 ## Derleme ve yerel HTTP doğrulaması
 - `scripts/build.mjs`, derlemeyi `.dist-staging` dizininde tamamlar; başarılı doğrulamadan sonra `dist/` ile değiştirir. Derleme hata verirse önceki `dist/` korunur.
 - `.github/workflows/build.yml`, Node.js 22 ile sözdizimi, derleme ve dört ayrı ekranın yayın dosyalarını otomatik kontrol eder; başarılı çıktıyı Actions artifact olarak saklar.
+- 2 Aralık 2026 tarihli son GitHub Actions çalışması başarılı: Node.js sözdizimi kontrolü, `npm run build`, dört ekranın dosya/bağlantı smoke testi ve 179 dosyalık dağıtım artifact yüklemesi tamamlandı. [Çalışma #6](https://github.com/suleyman611/an-old-longing-2014/actions/runs/46841573181).
+- Aynı başarılı derleme günlüğü oyun varlıklarının hâlâ eksik olduğunu da doğruluyor: 1.361 statik yolun 1.357'si eksik; 26 yerel HTML referansı çözümlenemiyor ve 6 kritik harita/atlas verisinin tamamı eksik. Bu nedenle yeşil CI sonucu paketleme ve ekran rotalarını doğrular; tam oynanabilir oyunu doğrulamaz.
 - `npm run build` başarılı.
 - `node --check build.mjs`, `node --check scripts/dev.mjs`, `node --check account/app.js` başarılı.
 - Yerel HTTP smoke testinde `/`, `/home/`, `/account/`, `/play/`, `/assets/...` ve `/account/app.js` istekleri HTTP 200 döndü.
