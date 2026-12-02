@@ -30,9 +30,7 @@ const requiredJson = [
 const requiredKraken = [
   '/atlas/monster-sheets/KrakenBoss.json',
   '/atlas/monster-sheets/KrakenBoss.webp',
-  '/atlas/monster-sheets/KrakenTentacle.json',
-  '/atlas/monster-sheets/KrakenTentacle.webp',
-  '/atlas/monster-sheets/Tentacle.png'
+  // Kraken tentacle has two supported runtime paths: clip atlas or 23-frame legacy sheet.
 ];
 
 async function checkJson(file, label = file) {
@@ -81,6 +79,43 @@ for (const ref of requiredKraken) {
   else await checkImage(file, 'Kraken ' + path.basename(ref));
 }
 
+const krakenBossJson = await checkJson(sourcePath('/atlas/monster-sheets/KrakenBoss.json'), 'Kraken gövde animasyon tanımı');
+const krakenBossImage = await checkImage(sourcePath('/atlas/monster-sheets/KrakenBoss.webp'), 'Kraken gövde atlas görseli');
+if (krakenBossJson) {
+  const frameCount = Array.isArray(krakenBossJson.frames) ? krakenBossJson.frames.length : 0;
+  add('Kraken gövde kare dizisi', frameCount > 0, frameCount + ' kare');
+}
+const krakenTentacleJsonFile = sourcePath('/atlas/monster-sheets/KrakenTentacle.json');
+const krakenTentacleImageFile = sourcePath('/atlas/monster-sheets/KrakenTentacle.webp');
+const tentacleFallbackFile = sourcePath('/atlas/monster-sheets/Tentacle.png');
+let clipTentacleReady = false;
+if (await exists(krakenTentacleJsonFile) && await exists(krakenTentacleImageFile)) {
+  const clipData = await checkJson(krakenTentacleJsonFile, 'Kraken dokunaç clip metaverisi');
+  const clipImage = await checkImage(krakenTentacleImageFile, 'Kraken dokunaç clip atlası');
+  const frames = Array.isArray(clipData?.frames) ? clipData.frames.length : 0;
+  clipTentacleReady = Boolean(clipData && clipImage && frames > 0);
+  add('Kraken dokunaç clip kareleri', clipTentacleReady, frames + ' kare');
+} else {
+  const hasFallback = await exists(tentacleFallbackFile);
+  if (hasFallback) {
+    const ok = await checkImage(tentacleFallbackFile, 'Kraken 23 kareli Tentacle.png');
+    if (ok) {
+      const bytes = await fs.readFile(tentacleFallbackFile);
+      const width = bytes.readUInt32BE(16);
+      const height = bytes.readUInt32BE(20);
+      clipTentacleReady = width >= 133 * 7 && height >= 175 * 4;
+      add('Kraken 23 kareli dokunaç şeridi', clipTentacleReady,
+        width + '×' + height + ' px; beklenen en az 931×700 px');
+      if (!clipTentacleReady) invalid.push('/atlas/monster-sheets/Tentacle.png — 23 karelik 7×4 şerit boyutu yetersiz');
+    } else add('Kraken dokunaç animasyonu', false, 'fallback görseli geçersiz');
+  } else {
+    missing.push('/atlas/monster-sheets/KrakenTentacle.json + KrakenTentacle.webp veya /atlas/monster-sheets/Tentacle.png');
+    add('Kraken dokunaç animasyonu', false, 'clip atlası ve 23 kareli fallback dosyası yok');
+  }
+}
+add('Kraken gövde ve dokunaç kaynakları', krakenBossJson !== null && krakenBossImage && clipTentacleReady,
+  'boss_600 gövde + boss_602 dokunaç');
+
 const ships = await checkJson(sourcePath('/ship-unverified.json'), '584 gemi/nesne envanteri');
 const shipsIndex = await checkJson(sourcePath('/atlas/ships-index.json'), 'Gemi atlas indeksi');
 const shipRegistration = await checkJson(sourcePath('/atlas/ships-registration.json'), 'Gemi atlas kayıtları');
@@ -101,7 +136,7 @@ if (Array.isArray(ships)) {
   }
   add('Envanter kayıt sayısı', inventoryCount === 584, inventoryCount + ' kayıt');
   add('Önizleme dosyaları', previewMissing === 0, previewsPresent + '/' + inventoryCount + ' mevcut');
-  add('Oynatılabilir olarak işaretli kayıt', markedPlayable > 0, markedPlayable + '/' + inventoryCount + ' kayıt playable:true');
+  add('Oynatılabilir olarak işaretli kayıt', markedPlayable === inventoryCount, markedPlayable + '/' + inventoryCount + ' kayıt playable:true');
   add('Kaynak kare sayısı metaverisi', sourceFrames > 0, sourceFrames + ' kare bildirimi; bu sayı tek başına görsel dosyası değildir');
 } else {
   add('Envanter kayıt sayısı', false, 'Envanter JSON dizisi değil veya okunamadı');
@@ -203,7 +238,7 @@ const report = [
   'Ek uyarılar:',
   ...(warnings.length ? warnings.map(item => '- ' + item) : ['- Yok']),
   '',
-  'Kraken özel gereksinimi: boss_600 için KrakenBoss.json + KrakenBoss.webp; boss_602 için KrakenTentacle.json + KrakenTentacle.webp veya 23 kareli Tentacle.png gerekir.',
+  'Kraken özel gereksinimi: boss_600 için KrakenBoss.json + KrakenBoss.webp; boss_602 için KrakenTentacle clip atlası veya 133×175 piksellik karelerden oluşan en az 7×4 Tentacle.png şeridi gerekir.',
   'Eksik kaynaklar sahte görsel, boş atlas veya uydurma JSON ile tamamlanmaz.'
 ].join('\n') + '\n';
 
