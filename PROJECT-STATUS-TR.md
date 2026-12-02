@@ -36,3 +36,14 @@
 - Bootstrap manifesti yeni dosyalar için SHA-256 değerleriyle yenilendi.
 - `npm run build`, JavaScript sözdizimi kontrolleri, yerel `/` ve `/account/` HTTP kontrolleri ve manifest doğrulaması başarılı.
 - Canlı Supabase testi ağ/DNS erişimi olmadığı için; Windows EXE derlemesi .NET SDK bulunmadığı için; gerçek oyun sunucusu entegrasyonu sunucu adresi/protokol bilgileri olmadığı için tamamlanmış sayılmaz. Ayrıntı `BUILD-REPORT-TR.md` içindedir.
+
+## Alternatif oyun varlıkları — 2 Aralık 2026
+
+Orijinal görsel paketleri kaynak arşivinde bulunmadığı için, eksik görsellerin yerine prosedürel alternatifler eklendi:
+- Gemi yönleri için 4 yönlü, 6 karelik SVG animasyon alternatifi.
+- Canavarlar için çıkma, bekleme, saldırı, ateş etme, dalma ve ölme durumları.
+- Kraken için gövde/dokunaç alternatifi ve 23 karelik dokunaç döngüsü.
+- Harita sahnesi için prosedürel deniz/ada alternatifi.
+
+Bu maddeler **alternatif kodun eklenmesi** bakımından tamamlandı; orijinal sanat dosyaları bulunmuş sayılmaz. Gerçek tarayıcı ve Windows istemcisinde animasyonların görsel/etkileşim testi, 52 haritanın gerçek ada/koordinat doğrulaması, sunucu bağlantısı ve uçtan uca oynanış testi tamamlanmadan proje "tam oynanabilir" olarak işaretlenemez.
+
