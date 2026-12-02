@@ -3,6 +3,8 @@ name: Verify An Old Longing 2014 build
 on:
   push:
     branches: [main, integration/site-build-settings]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
