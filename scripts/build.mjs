@@ -41,15 +41,9 @@ if (gameBundle.includes(configuredGameUrl)) {
 // Doğrudan /play/ ziyaretinde eski portal girişini göstermek yerine oyuncu merkezine dön.
 let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
-if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ güvenlik yönlendirmesi uygulanamadı.');
-const playEntryGuard = `<script>
-(function () {
-  var seaTab = new URLSearchParams(window.location.search).get('seaTab');
-  // Yalnızca portalın ürettiği nonce biçimindeki sekme anahtarları oyunu başlatabilir.
-  if (!seaTab || !/^[A-Za-z0-9_-]{16,80}$/.test(seaTab)) window.location.replace('/home/');
-})();
-</script>`;
-playEntry = playEntry.replace(gameBundleTag, playEntryGuard + '\n' + gameBundleTag);
+if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ portalı korunamadı.');
+// /play/ doğrudan mevcut klasik oyun portalını açar. Portalın kendi seaTab
+// nonce + sunucu bileti akışı, gerçek deniz haritasına girişte çalışır.
 await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
