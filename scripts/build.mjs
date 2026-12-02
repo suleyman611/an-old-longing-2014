@@ -169,5 +169,6 @@ console.log(`Çıktı: ${dist}`);
 console.log('Ekranlar: / (Giriş/Kayıt), /home/ (Ana Sayfa), /play/ (Oyun)');
 console.log(`Yayınlanan dosya: ${await count(dist)}`);
 console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);
-console.log(`Oyun JS modülleri: ${jsFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);\nconsole.log(`Kritik harita/atlas dosyaları eksik: ${missingCritical.length}/${criticalData.length}`);
+console.log(`Oyun JS modülleri: ${jsFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);
+console.log(`Kritik harita/atlas dosyaları eksik: ${missingCritical.length}/${criticalData.length}`);
 if (missing.length) console.warn('Eksik yerel HTML referansları: '+missing.join(', '));
