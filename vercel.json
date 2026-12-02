@@ -1,4 +1,8 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "framework": null,
   "redirects": [
     { "source": "/play", "destination": "/play/", "permanent": true },
     { "source": "/game", "destination": "/play/", "permanent": true },
