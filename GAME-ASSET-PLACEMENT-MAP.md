@@ -93,3 +93,20 @@ Bu beş görsel Library'den açılıp görüntülendi. Bunlar ekran/yerleşim re
 - Oyun ekranında gemi sahnesi, mini harita, sohbet, envanter, kısayol çubuğu ve HUD ayrı katmanlar olarak ele alınır; ekran görüntüsünün tamamı arka plan olarak oyuna basılmaz.
 - Referans ekran görüntülerinden kırpılan gemi/canavar pikselleri animasyon sprite'ı veya yön karesi olarak kullanılmaz. Gerçek kare dizileri ve atlas eşlemeleri kaynak dosyadan gelmelidir.
 - Bu görsellerin yüklenmiş olması, altı kritik harita/atlas JSON dosyasının veya 584 gemi kaydının işaret ettiği PNG dosyalarının pakette bulunduğunu tek başına kanıtlamaz. Her gerçek dosya ayrıca dosya sistemi ve şema kontrolünden geçmelidir.
+
+## Gerçek oyun yükleyicisinin doğrulanmış özel gereksinimleri
+
+Kod incelemesinde `captured-ship-assets` ve `ship-library` modüllerinin kullandığı yollar ayrıca doğrulandı:
+
+- Gemiler: `/atlas/ships-index.json`, `/atlas/ships-registration.json` ve bunların işaret ettiği `/atlas/<atlas-adı>.json` + atlas görseli. Her gemi için `assets/har-light/ships/ship_<id>.json` varsayımı doğru değildir.
+- Canavarlar: `/atlas/monster-index.json`, `/atlas/monster-pixijs-frames.json`, `/atlas/monster-sheets/index.json` ve indeksin gösterdiği atlas görselleri.
+- Kraken gövdesi (`boss_600`): `/atlas/monster-sheets/KrakenBoss.json` ve `KrakenBoss.webp`.
+- Kraken dokunaçları (`boss_602`): öncelikli `KrakenTentacle.json` + `KrakenTentacle.webp` clip atlası; alternatif olarak 23 kareli `Tentacle.png` dokusu. Alternatif dokuda kareler 133×175 px, 7 sütun düzeninde kesilir (en az 931×700 px).
+
+## Yeniden açılan arşivlerin sonucu (2026-12-02)
+
+Beş yüklenmiş ZIP doğrudan açılarak dosya adları ve gerçek dosya uzantıları tarandı. `an-old-longing-20142.zip` içinde 931 kayıt, diğer arşivlerde 522, 531 ve iki FINAL arşivinde 633'er kayıt bulundu. Bu arşivlerde oyun sprite'ı/atlası veya SWF dosyası yok; PNG dosyaları favicon ve uygulama simgeleriyle sınırlı. DLL/EXE dosyaları .NET/WebView2 istemci çalışma dosyalarıdır; bunlar gemi/harita/canavar görsel atlası olarak doğrulanmadı.
+
+`ship-unverified.json` içinde 584 envanter kaydı ve toplam 21.942 olarak bildirilen `sourceFrameCount` metaverisi var. Ancak bu sayı kare görsellerinin pakette bulunduğunu göstermez: beş arşivdeki 584 `preview` yolunun hiçbiri mevcut değil. `playable:true` olarak işaretli tek kayıt `ship_searetro_7_single` olup onun da `/assets/ships/design/ship_searetro_7_single.png` önizleme dosyası yok. Bu nedenle 584 kaydın tamamı oynanabilir olarak sunulamaz.
+
+Bu bulgular doğrultusunda `scripts/verify-game-assets.mjs` gerçek yükleyici yollarını, Kraken'in alternatif dokunaç yüklemesini, JSON ve görsel dosyası imzalarını denetleyecek şekilde güncellendi. Katı CI kapısı, gerçek kaynaklar gelene kadar başarısız kalır; normal derleme ve ekran rotası testleri ayrı çalışır.
