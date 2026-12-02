@@ -3,12 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Build dosyası scripts klasöründe; ana proje klasörüne çık.
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(scriptDir, '..');
-const dist = path.join(root, 'dist');
+const repoRoot = path.resolve(scriptDir, '..');
 
-// Derleme için gerekli dosyalar.
+// Proje dosyaları ana dizinde veya release/ içinde olabilir.
+const projectRoot = fs.existsSync(
+  path.join(repoRoot, 'Vercel-Site', 'index.html')
+)
+  ? repoRoot
+  : path.join(repoRoot, 'release');
+
+const dist = path.join(repoRoot, 'dist');
+
 const required = [
   'Vercel-Site/index.html',
   'New-Site/index.html',
@@ -19,101 +25,92 @@ const required = [
   'Vercel-Site/assets/index-rjvsJT9h-r3.js'
 ];
 
+// Gerekli dosyaları kontrol et.
 for (const file of required) {
-  if (!fs.existsSync(path.join(root, file))) {
+  if (!fs.existsSync(path.join(projectRoot, file))) {
     throw new Error(`Gerekli dosya bulunamadı: ${file}`);
   }
 }
 
-// Önceki derlemeyi temizle.
+// Eski derlemeyi temizle.
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
-// Oyun uygulamasını ana dizine kopyala.
-fs.cpSync(
-  path.join(root, 'Vercel-Site'),
-  dist,
-  { recursive: true }
-);
+// Oyun uygulamasını ana dizine ve /play/ yoluna kopyala.
+const game = path.join(projectRoot, 'Vercel-Site');
 
-// Oyunu /play/ adresinde de sun.
+fs.cpSync(game, dist, { recursive: true });
+
 fs.mkdirSync(path.join(dist, 'play'), { recursive: true });
-fs.cpSync(
-  path.join(root, 'Vercel-Site'),
-  path.join(dist, 'play'),
-  { recursive: true }
-);
+fs.cpSync(game, path.join(dist, 'play'), { recursive: true });
 
-// Giriş ve kayıt ekranını ana sayfa yap.
+// Giriş ekranını ana sayfa olarak hazırla.
 let auth = fs.readFileSync(
-  path.join(root, 'account/index.html'),
+  path.join(projectRoot, 'account/index.html'),
   'utf8'
 );
 
-auth = auth
-  .replace("from'./supabase-config.js'", "from'/account/supabase-config.js'")
-  .replace('src="./app.js"', 'src="/account/app.js"');
+auth = auth.replace(
+  'src="./app.js"',
+  'src="/account/app.js"'
+);
 
 fs.writeFileSync(
   path.join(dist, 'index.html'),
   auth
 );
 
-// Oyuncu yönetim ana sayfası.
+// Oyuncu ana sayfasını hazırla.
 fs.mkdirSync(path.join(dist, 'home'), { recursive: true });
 
 fs.copyFileSync(
-  path.join(root, 'New-Site/index.html'),
+  path.join(projectRoot, 'New-Site/index.html'),
   path.join(dist, 'home/index.html')
 );
 
 fs.copyFileSync(
-  path.join(root, 'New-Site/config.js'),
+  path.join(projectRoot, 'New-Site/config.js'),
   path.join(dist, 'config.js')
 );
 
 // Hesap dosyalarını kopyala.
 fs.cpSync(
-  path.join(root, 'account'),
+  path.join(projectRoot, 'account'),
   path.join(dist, 'account'),
   { recursive: true }
 );
 
-// Oyun dosyalarındaki statik varlık referanslarını tara.
+// Oyun varlıklarını denetle.
 const refs = new Set();
-const assetDir = path.join(root, 'Vercel-Site/assets');
+const assetDir = path.join(game, 'assets');
 
-if (fs.existsSync(assetDir)) {
-  for (const name of fs.readdirSync(assetDir)) {
-    if (!name.endsWith('.js')) continue;
+for (const name of fs.readdirSync(assetDir)) {
+  if (!name.endsWith('.js')) continue;
 
-    const source = fs.readFileSync(
-      path.join(assetDir, name),
-      'utf8'
-    );
+  const source = fs.readFileSync(
+    path.join(assetDir, name),
+    'utf8'
+  );
 
-    const re = /["'`]\/(?:assets|map|atlas)\/[^"'`]+/g;
+  const re = /["'`]\/(?:assets|map|atlas)\/[^"'`]+/g;
 
-    for (const match of source.matchAll(re)) {
-      const ref = match[0].slice(1).split('?')[0];
+  for (const match of source.matchAll(re)) {
+    const ref = match[0].slice(1).split('?')[0];
 
-      if (ref.includes('${') || ref.includes('..')) continue;
+    if (ref.includes('${') || ref.includes('..')) continue;
 
-      if (/\.(png|jpe?g|webp|gif|json|svg|mp3|ogg|wav|avif|woff2?|ttf|otf)$/i.test(ref)) {
-        refs.add(ref);
-      }
+    if (/\.(png|jpe?g|webp|gif|json|svg|mp3|ogg|wav|avif|woff2?|ttf|otf)$/i.test(ref)) {
+      refs.add(ref);
     }
   }
 }
 
-// Kaynakta bulunamayan varlıkları belirle.
 const missing = [...refs]
   .filter(ref => !fs.existsSync(
-    path.join(root, 'Vercel-Site', ref.slice(1))
+    path.join(game, ref.slice(1))
   ))
   .sort();
 
-// Kritik harita ve animasyon veri dosyaları.
 const critical = [
   '/map/maps.json',
   '/map/islands.json',
@@ -124,19 +121,17 @@ const critical = [
 ];
 
 const missingCritical = critical.filter(ref =>
-  !fs.existsSync(
-    path.join(root, 'Vercel-Site', ref.slice(1))
-  )
+  !fs.existsSync(path.join(game, ref.slice(1)))
 );
 
-// Varlık denetim raporu.
+// Denetim raporunu oluştur.
 const audit = [
   'An Old Longing 2014 - Asset denetimi',
-  `Bulunan statik varlık referansı: ${refs.size}`,
+  `Bulunan varlık referansı: ${refs.size}`,
   `Eksik statik dosya: ${missing.length}`,
   `Eksik kritik harita/animasyon dosyası: ${missingCritical.length}/${critical.length}`,
   '',
-  'Eksik dosyalar placeholder ile doldurulmamıştır.',
+  'Eksik dosyalar uydurma görsellerle doldurulmamıştır.',
   '',
   'Eksik kritik dosyalar:',
   ...missingCritical,
@@ -150,36 +145,34 @@ fs.writeFileSync(
   audit + '\n'
 );
 
-// Varsa entegrasyon durum raporunu da kopyala.
-const statusFile = path.join(root, 'INTEGRATION-STATUS.md');
+// Varsa durum raporunu kopyala.
+const status = path.join(projectRoot, 'INTEGRATION-STATUS.md');
 
-if (fs.existsSync(statusFile)) {
+if (fs.existsSync(status)) {
   fs.copyFileSync(
-    statusFile,
+    status,
     path.join(dist, 'INTEGRATION-STATUS.md')
   );
 }
 
-// Site adreslerini belgeleyen dosya.
-const routes = [
-  'An Old Longing 2014',
-  '/ = Giriş ve kayıt ekranı',
-  '/home/ = Ana sayfa ve oyuncu yönetim ekranı',
-  '/account/ = Hesap işlemleri',
-  '/play/ = Oyun uygulaması',
-  'Ana sayfa açık kalır; oyun ayrı sekmede açılır.',
-  'Mevcut oyun kontrolleri ve ayarları korunur.'
-];
-
+// Site yollarını belgele.
 fs.writeFileSync(
   path.join(dist, 'INTEGRATION-ROUTES.txt'),
-  routes.join('\n') + '\n'
+  [
+    'An Old Longing 2014',
+    '/ = Giriş ve kayıt ekranı',
+    '/home/ = Oyuncu ana sayfası',
+    '/account/ = Hesap işlemleri',
+    '/play/ = Oyun uygulaması',
+    'Oyun ayrı sekmede açılır.',
+    'Mevcut oyun dosyaları ve kontrolleri korunur.'
+  ].join('\n') + '\n'
 );
 
-console.log('Build tamamlandı.');
+console.log('An Old Longing 2014 build tamamlandı.');
+console.log('Proje kaynak klasörü:', projectRoot);
+console.log('Çıktı klasörü:', dist);
 console.log('Hazırlanan yollar: /, /home/, /account/, /play/');
-console.log(`Bulunan varlık referansı: ${refs.size}`);
+console.log(`Bulunan varlık: ${refs.size}`);
 console.log(`Eksik statik dosya: ${missing.length}`);
-console.log(
-  `Eksik kritik harita/animasyon dosyası: ${missingCritical.length}/${critical.length}`
-);
+console.log(`Eksik kritik dosya: ${missingCritical.length}/${critical.length}`);
