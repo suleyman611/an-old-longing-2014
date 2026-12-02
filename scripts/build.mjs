@@ -85,23 +85,43 @@ for (const m of gameHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
 }
 const missing=[];
 for (const ref of refs) if (!(await exists(path.join(dist,ref.replace(/^\/+/,''))))) missing.push(ref);
-// Audit every game JS chunk for literal image/data paths, not just HTML script tags.
+// Audit all game JS, CSS and HTML references for images, maps, atlases and UI skins.
 const assetRefs = new Set();
-const jsFiles = [];
-async function collectJs(dir) {
+const sourceFiles = [];
+async function collectSourceFiles(dir) {
   for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
     const file=path.join(dir,entry.name);
-    if (entry.isDirectory()) await collectJs(file);
-    else if (entry.isFile() && entry.name.endsWith('.js')) jsFiles.push(file);
+    if (entry.isDirectory()) await collectSourceFiles(file);
+    else if (entry.isFile() && /\.(js|css|html|xml)$/i.test(entry.name)) sourceFiles.push(file);
   }
 }
-await collectJs(path.join(site,'assets'));
-const assetPattern = /(["'])((?:\/assets\/|\/map\/|\/atlas\/)[^"'\r\n]*?\.(?:png|jpe?g|webp|gif|json|svg|mp3|ogg|wav|avif|woff2?|ttf|otf))\1/gi;
-for (const file of jsFiles) {
+await collectSourceFiles(site);
+const jsAssetPattern = /(["'\x60])((?:\/assets\/|\/map\/|\/atlas\/|\/ui\/)[^"'\x60\r\n]*?\.(?:png|jpe?g|webp|gif|json|svg|mp3|ogg|wav|avif|woff2?|ttf|otf))\1/gi;
+const cssAssetPattern = /url\(\s*["']?([^)"'\s]+)["']?\s*\)/gi;
+const htmlAssetPattern = /(?:src|href|content)=["']([^"']+)["']/gi;
+const prefixes=['/assets/','/map/','/atlas/','/ui/'];
+const isAssetPath = value => /\.(png|jpe?g|webp|gif|json|svg|mp3|ogg|wav|avif|woff2?|ttf|otf)$/i.test(value);
+for (const file of sourceFiles) {
   const source=await fs.readFile(file,'utf8');
-  for (const match of source.matchAll(assetPattern)) {
-    const ref=match[2].split('?')[0];
-    if (!ref.includes('\${') && !ref.includes('..')) assetRefs.add(ref);
+  if (file.endsWith('.js')) {
+    for (const match of source.matchAll(jsAssetPattern)) {
+      const ref=match[2].split('?')[0];
+      if (!ref.includes(String.fromCharCode(36)+'{') && !ref.includes('..')) assetRefs.add(ref);
+    }
+  } else if (file.endsWith('.css')) {
+    for (const match of source.matchAll(cssAssetPattern)) {
+      const ref=match[1].split('?')[0];
+      if (prefixes.some(prefix=>ref.startsWith(prefix)) && isAssetPath(ref) && !ref.includes('..')) assetRefs.add(ref);
+    }
+  } else {
+    for (const match of source.matchAll(htmlAssetPattern)) {
+      let ref=match[1];
+      if (/^https?:\/\//i.test(ref)) {
+        try { ref=new URL(ref).pathname; } catch { continue; }
+      }
+      ref=ref.split('?')[0];
+      if (prefixes.some(prefix=>ref.startsWith(prefix)) && isAssetPath(ref) && !ref.includes('..')) assetRefs.add(ref);
+    }
   }
 }
 const missingAssets=[];
@@ -109,6 +129,11 @@ for (const ref of assetRefs) {
   if (!(await exists(path.join(site,ref.replace(/^\/+/,''))))) missingAssets.push(ref);
 }
 missingAssets.sort();
+const missingByRoot={};
+for (const ref of missingAssets) {
+  const rootName=ref.split('/')[1] || 'other';
+  missingByRoot[rootName]=(missingByRoot[rootName] || 0)+1;
+}
 const criticalData=[
   '/map/maps.json','/map/islands.json','/map/maps52/islands.json',
   '/atlas/fx-index.json','/atlas/ammo-index.json','/atlas/monster-pixijs-frames.json'
@@ -126,25 +151,21 @@ async function countImages(dir) {
   }
   return n;
 }
-async function countAllFiles(dir) {
-  let n=0;
-  for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
-    const file=path.join(dir,entry.name);
-    n+=entry.isDirectory()?await countAllFiles(file):1;
-  }
-  return n;
-}
 const imageCount=await countImages(site);
 const audit=[
   'An Old Longing 2014 — Oyun varlıkları denetimi',
-  'Kaynak site dosyası: '+await countAllFiles(site),
+  'Kaynak kod dosyası (JS/CSS/HTML/XML): '+sourceFiles.length,
   'Kaynak sitedeki gerçek görsel dosyası: '+imageCount,
-  'JS modüllerinde benzersiz statik görsel/veri yolu: '+assetRefs.size,
+  'JS/CSS/HTML içindeki benzersiz statik görsel/veri yolu: '+assetRefs.size,
   'Kaynakta bulunamayan statik görsel/veri yolu: '+missingAssets.length,
+  'Kaynakta mevcut statik görsel/veri yolu: '+(assetRefs.size-missingAssets.length),
   'Eksik kritik harita/atlas verisi: '+missingCritical.length+'/'+criticalData.length,
   '',
+  'Eksik yol dağılımı:',
+  ...Object.entries(missingByRoot).map(([name,count])=>'/'+name+'/ : '+count),
+  '',
   'Eksik dosyalar sahte görsel veya boş JSON ile doldurulmadı.',
-  'Dinamik şablon yolları tahmin edilmedi; yalnızca kodda açıkça yazılı statik yollar denetlendi.',
+  'Dinamik şablon yolları tahmin edilmedi; yalnızca kaynakta açıkça yazılı statik yollar denetlendi.',
   '',
   'Eksik kritik harita/atlas dosyaları:',...missingCritical,
   '',
@@ -169,6 +190,6 @@ console.log(`Çıktı: ${dist}`);
 console.log('Ekranlar: / (Giriş/Kayıt), /home/ (Ana Sayfa), /play/ (Oyun)');
 console.log(`Yayınlanan dosya: ${await count(dist)}`);
 console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);
-console.log(`Oyun JS modülleri: ${jsFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);
+console.log(`Kaynak dosyaları: ${sourceFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);
 console.log(`Kritik harita/atlas dosyaları eksik: ${missingCritical.length}/${criticalData.length}`);
 if (missing.length) console.warn('Eksik yerel HTML referansları: '+missing.join(', '));
