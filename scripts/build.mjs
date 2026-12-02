@@ -7,13 +7,12 @@ const exists = async p => { try { await fs.access(p); return true; } catch { ret
 const projectRoot = await exists(path.join(repoRoot, 'Vercel-Site/index.html'))
   ? repoRoot : path.join(repoRoot, 'release');
 const site = path.join(projectRoot, 'Vercel-Site');
-const nativeHome = path.join(projectRoot, 'Windows-Client','bootstrap','app','home');
 const account = path.join(projectRoot, 'account');
 const dist = path.join(repoRoot, '.dist-staging');
 const finalDist = path.join(repoRoot, 'dist');
 const backupDist = path.join(repoRoot, '.dist-backup');
 
-for (const rel of ['Vercel-Site/index.html','Windows-Client/bootstrap/app/home/index.html','Windows-Client/bootstrap/app/home/home-auth.js','account/index.html','account/app.js','account/supabase-config.js']) {
+for (const rel of ['Vercel-Site/index.html','account/index.html','account/app.js','account/supabase-config.js']) {
   if (!(await exists(path.join(projectRoot, rel)))) throw new Error(`Gerekli kaynak dosya bulunamadı: ${rel}`);
 }
 // Önce geçici dizinde derle; mevcut çalışan dist klasörünü hata halinde koru.
@@ -58,16 +57,15 @@ await fs.writeFile(path.join(dist,'account/index.html'),auth.replace('src="/acco
 
 // account/app.js kendi içinde giriş ve mevcut oturum yönlendirmesini zaten yapıyor; kaynak dosya aynen korunur.
 
-// /home/ yeni tasarlanmış bir ara sayfa değildir: Windows istemcisindeki
-// özgün oyun ana sayfası/oyuncu portalı aynen yayınlanır. Böylece eski portalın
-// kendi menüleri, hesap alanı, tersane ve oyun başlatma akışı çalışır.
+// /home/ aynı gerçek oyun portalı girişini kullanır. URL /home/ olduğu için
+// mevcut istemci bootPortal() yoluna girer; /play/ ve deniz haritası ayrı kalır.
+// Böylece portalın bütün alt menüleri, pencereleri ve mevcut bağlantıları çalışır.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
-const nativeHomeHtml = await fs.readFile(path.join(nativeHome,'index.html'),'utf8');
-if (!nativeHomeHtml.includes('id="seo-prerender"') || !nativeHomeHtml.includes('/assets/index-rjvsJT9h-r3.js') || !nativeHomeHtml.includes('/home/home-auth.js')) {
-  throw new Error('Özgün oyun ana sayfası doğrulanamadı; /home/ için yeni bir sayfa üretilmedi.');
+const portalHomeHtml = await fs.readFile(path.join(site,'index.html'),'utf8');
+if (!portalHomeHtml.includes('id="hud"') || !portalHomeHtml.includes('/assets/index-rjvsJT9h-r3.js')) {
+  throw new Error('Oyun portalı giriş dosyası doğrulanamadı; /home/ için sahte bir sayfa üretilmedi.');
 }
-await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'home/index.html'));
-await fs.copyFile(path.join(nativeHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
+await fs.writeFile(path.join(dist,'home/index.html'),portalHomeHtml);
 const config = `window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
   websiteUrl: '/',
