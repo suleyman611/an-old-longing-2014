@@ -9,6 +9,7 @@ const readJson = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 const exists = async file => { try { await fs.access(file); return true; } catch { return false; } };
 const missing = [];
 const unplayable = [];
+const missingPreviews = [];
 const checks = [];
 const add = (name, ok, detail='') => checks.push({name, ok, detail});
 
@@ -18,6 +19,7 @@ if (await exists(manifestPath)) {
   try {
     ships = await readJson(manifestPath);
     add('Gemi/varlık envanteri', Array.isArray(ships) && ships.length > 0, Array.isArray(ships) ? ships.length+' kayıt' : 'JSON dizi değil');
+    add('Gemi/varlık önizleme görselleri', missingPreviews.length === 0, (ships.length-missingPreviews.length)+'/'+ships.length+' görsel mevcut');
   } catch (error) {
     add('Gemi/varlık envanteri', false, 'Geçersiz JSON: '+error.message);
     missing.push('/ship-unverified.json :: geçersiz JSON');
@@ -31,6 +33,13 @@ let descriptorCount = 0;
 let explicitlyPlayable = 0;
 let validPlayable = 0;
 for (const item of ships) {
+  const preview = typeof item?.preview === 'string' ? item.preview : '';
+  if (!preview.startsWith('/assets/')) {
+    missingPreviews.push(String(item?.sprite ?? '(sprite kimliği yok)')+' — geçerli preview yolu yok');
+  } else if (!(await exists(path.join(site, preview.replace(/^\\/+/,''))))) {
+    missingPreviews.push(String(item?.sprite ?? '(sprite kimliği yok)')+' — '+preview);
+    missing.push(preview);
+  }
   const id = item?.sprite;
   if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) {
     unplayable.push(String(id ?? '(sprite kimliği yok)')+' — güvenli/geçerli sprite kimliği yok');
@@ -123,7 +132,11 @@ const lines = [
   'JSON animasyon tanımı doğrulanan: '+descriptorCount,
   'Gerçek oynatılabilirliği kanıtlanan: 0 (otomatik dosya kontrolü bunu tek başına kanıtlayamaz)',
   'Oynatılabilir olmadığı/doğrulanmadığı için listelenen kayıt: '+unplayable.length,
+  'Eksik gemi/nesne önizleme görseli: '+missingPreviews.length,
   'Eksik/bozuk kaynak yolu: '+uniqueMissing.length,
+  '',
+  'Eksik gemi/nesne önizleme görselleri (ilk 100):',
+  ...(missingPreviews.length ? missingPreviews.slice(0,100).map(x => '- '+x) : ['- Yok']),
   '',
   'Oynatılabilirliği doğrulanmayan ilk 100 kayıt:',
   ...(unplayable.length ? unplayable.slice(0,100).map(x => '- '+x) : ['- Yok']),
