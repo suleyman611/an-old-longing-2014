@@ -32,7 +32,10 @@ const runtimeBundles = [
   { path: '/assets/ship-library-CFTnIAT2-r3.js', label: 'Gemi atlas kütüphanesi ve nesne animasyon metaverisi', signatures: ['ships-4', 'fx-0', 'spr_wreck_2014', 'frames:'] },
   { path: '/assets/game-assets-p-fDtrYF-r3.js', label: 'Savaş/efekt/mermi/harita varlığı yükleyicisi', signatures: ['fx-index.json', 'ammo-index.json', 'critical-hit', 'kraken-projectile', 'reload_icon_cannon'] },
   { path: '/assets/map-scene-DBS7AyKl-r3.js', label: 'Harita ve ada sahnesi yükleyicisi', signatures: ['/map/', 'water-', 'isl-'] },
-  { path: '/assets/optional-effect-assets--HWG7rkd-r3.js', label: 'İsteğe bağlı efekt atlas eşlemesi', signatures: ['/boot/sea-textures-', '/assets/gmk/ammo/burning/'] }
+  { path: '/assets/optional-effect-assets--HWG7rkd-r3.js', label: 'İsteğe bağlı efekt atlas eşlemesi', signatures: ['/boot/sea-textures-', '/assets/gmk/ammo/burning/'] },
+  { path: '/assets/effects-BKhAiNZ_-r3.js', label: 'Kodla çizilen yıldırım, kamera sarsıntısı ve efekt oynatımı', signatures: ['drawLightningBolt', 'playLightningStrike', 'triggerShake', 'sampleShakeOffset', 'updateRouteMarkers', 'playEffectIfReady'] },
+  { path: '/assets/main-eynsI6iZ-r3.js', label: 'Ana oyun paketinin efekt motoru bağlantısı', signatures: ['Effects as', 'effects-BKhAiNZ_-r3.js'] },
+  { path: '/assets/game-assets-p-fDtrYF-r3.js', label: 'Kodla üretilen alan ve dalga animasyonları', signatures: ['pulseSpeed', 'ripple.scale', 'winter_rain_warn'] }
 ];
 const requiredKraken = [
   '/atlas/monster-sheets/KrakenBoss.json',
