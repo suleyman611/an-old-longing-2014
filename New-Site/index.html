@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="/home/">AN OLD LONGING <b>2014</b></a><nav><a href="#portal">Oyuncu Merkezi</a><a href="/account/">Hesap</a><a href="/play/" target="_blank" rel="noopener">Oyunu Başlat ↗</a></nav></header>
+<header class="wrap top"><a class="brand" href="/home/">AN OLD LONGING <b>2014</b></a><nav><a href="#portal">Oyuncu Merkezi</a><a id="accountIdentity" href="/account/" aria-live="polite">Hesap kontrol ediliyor…</a><a id="signOut" href="#" hidden>Oturumu kapat</a><a href="/play/" target="_blank" rel="noopener">Oyunu Başlat ↗</a></nav></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">KAPTAN, DENİZLER SENİ BEKLİYOR</div><h1>Kendi rotanı çiz.<br>Filonu yönet.</h1><p>An Old Longing 2014 oyuncu merkezine hoş geldin. Kamara, tersane, tüccar, pazar ve diğer oyuncu bölümlerine buradan ulaş. Oyunu ayrı sekmede aç; bu ana sayfa açık kalsın.</p><div class="actions"><a class="btn" href="/play/" target="_blank" rel="noopener">Oyunu Başlat ↗</a><a class="btn alt" href="/account/">Hesap / Giriş</a></div></div><aside class="feature"><strong>Oyuncu Merkezi</strong><p>Market ve oyuncu hizmetlerine ana sayfadan ulaş. Oyunu yeni sekmede çalıştır; bu sayfayı kapatmadan hesap ve portal bölümlerine geri dönebilirsin.</p></aside></section>
 <section id="portal"><div class="section-title"><h2>Oyuncu bölümleri</h2></div><div class="grid">
@@ -22,5 +22,5 @@
 <article class="card"><div class="ico">🛡️</div><h3>Donanma</h3><p>Filo, ada ve kuleler, harita grupları ve filo yönetimi.</p><a href="/play/" target="_blank" rel="noopener">Oyuncu ekranını aç ↗</a></article>
 </div></section>
 <section><div class="section-title"><h2>Üç ayrı ekran, tek akış</h2></div><div class="steps"><div class="step"><small>01 · HESAP</small><b>Giriş / Kayıt</b><p>Hesabını oluştur veya mevcut hesabınla giriş yap.</p><a href="/account/">Giriş ekranına git →</a></div><div class="step"><small>02 · MERKEZ</small><b>Ana Sayfa</b><p>Market ve oyuncu bölümleri için bu sayfayı açık tut.</p><p style="color:var(--gold)">Oyuncu merkezi</p></div><div class="step"><small>03 · OYUN</small><b>Oyun Ekranı</b><p>Oyunu yeni tarayıcı sekmesinde başlat.</p><a href="/play/" target="_blank" rel="noopener">Yeni sekmede aç ↗</a></div></div></section>
-</main><footer><div class="wrap">© <span id="year"></span> An Old Longing 2014</div></footer><script src="/config.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</main><footer><div class="wrap">© <span id="year"></span> An Old Longing 2014</div></footer><script src="/config.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script type="module" src="/home/home-auth.js"></script>
 </body></html>
