@@ -9,11 +9,14 @@ const projectRoot = await exists(path.join(repoRoot, 'Vercel-Site/index.html'))
 const site = path.join(projectRoot, 'Vercel-Site');
 const home = path.join(projectRoot, 'New-Site');
 const account = path.join(projectRoot, 'account');
-const dist = path.join(repoRoot, 'dist');
+const dist = path.join(repoRoot, '.dist-staging');
+const finalDist = path.join(repoRoot, 'dist');
+const backupDist = path.join(repoRoot, '.dist-backup');
 
 for (const rel of ['Vercel-Site/index.html','New-Site/index.html','account/index.html','account/app.js','account/supabase-config.js']) {
   if (!(await exists(path.join(projectRoot, rel)))) throw new Error(`Gerekli kaynak dosya bulunamadı: ${rel}`);
 }
+// Önce geçici dizinde derle; mevcut çalışan dist klasörünü hata halinde koru.
 await fs.rm(dist,{recursive:true,force:true});
 await fs.mkdir(dist,{recursive:true});
 
@@ -194,11 +197,28 @@ await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   'Oyunu Başlat /play/ adresini yeni sekmede açar; ana sayfa açık kalır.',
   'Gerçek zamanlı oyun için uyumlu oyun sunucusu gereklidir.'
 ].join('\n')+'\n');
+const publishedCount = await count(dist);
+
+// Tamamlanan derlemeyi tek hamlede yayına hazır dist konumuna al.
+// Taşıma başarısız olursa önceki dist geri yüklenir.
+await fs.rm(backupDist,{recursive:true,force:true});
+const hadPreviousDist = await exists(finalDist);
+if (hadPreviousDist) await fs.rename(finalDist,backupDist);
+try {
+  await fs.rename(dist,finalDist);
+  await fs.rm(backupDist,{recursive:true,force:true});
+} catch (error) {
+  if (hadPreviousDist && !(await exists(finalDist)) && await exists(backupDist)) {
+    await fs.rename(backupDist,finalDist);
+  }
+  throw error;
+}
+
 console.log('An Old Longing 2014 build tamamlandı.');
 console.log(`Kaynak: ${projectRoot}`);
-console.log(`Çıktı: ${dist}`);
+console.log(`Çıktı: ${finalDist}`);
 console.log('Ekranlar: / (Giriş/Kayıt), /home/ (Ana Sayfa), /play/ (Oyun)');
-console.log(`Yayınlanan dosya: ${await count(dist)}`);
+console.log(`Yayınlanan dosya: ${publishedCount}`);
 console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);
 console.log(`Kaynak dosyaları: ${sourceFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);
 console.log(`Kritik harita/atlas dosyaları eksik: ${missingCritical.length}/${criticalData.length}`);
