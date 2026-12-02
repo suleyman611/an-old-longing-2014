@@ -14,6 +14,42 @@
 @media(max-width:620px){.shell{width:min(100% - 24px,1440px)}.topbar{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.brand{font-size:12px}.brand img{width:34px;height:34px}.toplinks{gap:12px;font-size:11px}.toplinks .launch{padding:8px 10px}.layout{padding-top:12px;gap:12px}.welcome{align-items:flex-start;flex-direction:column}.captain-tag{display:none}.hero{min-height:390px}.hero-copy{width:100%;padding:24px 20px}.map-art{top:auto;bottom:0;width:100%;height:52%;opacity:.65}.hero-caption{font-size:8px}.stats{gap:7px}.stat{padding:12px 10px}.stat b{font-size:13px}.stat span{font-size:10px}.tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:13px;min-height:158px}.lower{grid-template-columns:1fr}.side a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<style id="classic-portal-skin">
+:root{--bg:#120b05;--panel:#2a1a0b;--panel2:#3a250e;--line:#8d672d;--sea:#d6ae60;--sea2:#f4d78e;--gold:#f5d88d;--coral:#b85a3b;--text:#f3e3bd;--muted:#c2a77a;--shadow:0 12px 30px #000b}
+body{background:#0b0804 url('/ui/2017/uiglobal/4_bgtile.png') repeat;color:var(--text);font-family:RetroTahoma,Tahoma,Verdana,serif}
+.topbar{background:linear-gradient(180deg,#5a3918ed,#251405f2),url('/ui/wood-dark.png') repeat;border:1px solid #9b7133;border-top:0;box-shadow:inset 0 0 0 2px #321d08,0 4px 14px #000b;padding-inline:16px}
+.brand{font-family:Georgia,'Times New Roman',serif;letter-spacing:.12em;color:#f7e3b0;text-shadow:0 2px 3px #000}
+.brand img{filter:drop-shadow(0 2px 5px #000)}
+.toplinks{color:#e3c78e}.toplinks a:hover,.side a:hover{color:#fff0b0}
+.toplinks .launch,.btn{background:linear-gradient(180deg,#ffe6a2,#c28b36 55%,#8b5a1d);color:#2b1907;border:1px solid #f4d58a;border-radius:4px;box-shadow:inset 0 1px #fff5c8,0 2px 5px #0009;text-shadow:0 1px #fff4}
+.layout{gap:16px}
+.side,.hero,.stat,.tile,.panel{border:1px solid #9b7336;border-radius:4px;background:linear-gradient(180deg,#5a3916aa,#1b1007ee),url('/ui/wood-dark.png') repeat;box-shadow:inset 0 0 0 2px #241405,inset 0 0 0 3px #a67a34,0 5px 14px #0008}
+.side{padding:14px 10px}
+.side-label,.eyebrow{color:#e6c274;text-shadow:0 1px 2px #000}
+.side a{color:#e8d4a7;border-radius:3px;text-shadow:0 1px 2px #000}
+.side a.active{background:linear-gradient(90deg,#76501f,#38230d);color:#fff0b0;box-shadow:inset 3px 0 #f5d88d,inset 0 0 0 1px #c29446}
+.side-note,.captain-tag{background:linear-gradient(180deg,#1b1007,#38230e);border:1px solid #9a7131;border-radius:3px;color:#d7bd8c}
+.side-note b,.captain-tag strong{color:#ffe29a}
+.welcome h1,.hero-copy h2,.section-head h2,.tile h3,.panel h3{font-family:Georgia,'Times New Roman',serif;color:#f5e4bd;text-shadow:0 2px 3px #000}
+.hero{border:2px solid #6d481b;background:linear-gradient(105deg,#241607eF,#493016df 55%,#1b1007f2),url('/ui/wood-dark.png') repeat;min-height:310px}
+.hero:before{background:radial-gradient(ellipse at 74% 46%,#e3bd6a30,transparent 42%),repeating-linear-gradient(160deg,transparent 0 34px,#fff0b00b 35px 36px)}
+.hero-copy p,.tile p,.notice{color:#d1bb91}
+.map-art{filter:sepia(.72) saturate(.72) contrast(1.05);opacity:.84}
+.map-art svg{mix-blend-mode:screen}
+.hero-caption{color:#f0d18a}
+.stat{background:linear-gradient(180deg,#4b3015,#1b1007);border-radius:3px}
+.stat small{color:#d8b46e}.stat b{color:#f4e4bf}.stat span{color:#c4a77b}
+.section-head a,.quick a{color:#f3d17e}
+.tile{background:linear-gradient(145deg,#4b3015,#1a1008);border-radius:4px;transition:transform .16s,border-color .16s}
+.tile:hover{transform:translateY(-2px);border-color:#f2d27a;background:linear-gradient(145deg,#65431e,#241507)}
+.tile-icon{border:1px solid #c39442;border-radius:3px;background:linear-gradient(180deg,#f1d28a,#9c6928);color:#3a2109;box-shadow:inset 0 1px #fff4c7}
+.tile .go{color:#f3d17e}
+.panel{background:linear-gradient(145deg,#4b3015,#1a1008)}
+.quick{border-color:#ffffff20;color:#e0c99a}
+.notice b{color:#ffe19a}
+footer{border-color:#8b652d;color:#b79a6a}
+@media(max-width:620px){.topbar{background:linear-gradient(180deg,#5a3918ed,#251405f2),url('/ui/wood-dark.png') repeat}}
+</style>
 </head>
 <body>
 <header class="shell topbar">
