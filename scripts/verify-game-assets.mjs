@@ -98,7 +98,7 @@ for (const spec of runtimeBundles) await checkRuntimeBundle(spec);
 
 const shipRuntime = await fs.readFile(sourcePath('/assets/captured-ship-assets-L7mZEfzV-r3.js'), 'utf8').catch(() => '');
 const mapRuntime = await fs.readFile(sourcePath('/assets/map-scene-DBS7AyKl-r3.js'), 'utf8').catch(() => '');
-const proceduralShipsReady = shipRuntime.includes('async function he') && shipRuntime.includes('data:image/svg+xml') && shipRuntime.includes('views=[-45,0,45,180]');
+const proceduralShipsReady = shipRuntime.includes('function he(') && shipRuntime.includes('data:image/svg+xml') && shipRuntime.includes('views=[-45,0,45,180]');
 const proceduralCreaturesReady = shipRuntime.includes('async function Rf') && shipRuntime.includes('proceduralFallback:!0') && shipRuntime.includes('Object.keys(A)');
 const proceduralMapsReady = mapRuntime.includes('data:image/svg+xml') && mapRuntime.includes('isl-') && mapRuntime.includes('editorVisuals');
 add('584 gemi için özgün, ID tabanlı animasyonlu SVG yedeği', proceduralShipsReady, proceduralShipsReady ? 'Her gemi kimliğinden kararlı gövde/renk ve 4 yönlü görünüm üretiliyor' : 'Gemi SVG yedek üreticisi bulunamadı');
