@@ -180,8 +180,8 @@ for (const ref of missingAssets) {
   missingByRoot[rootName]=(missingByRoot[rootName] || 0)+1;
 }
 const criticalData=[
-  '/map/maps.json','/map/islands.json','/map/procedural-maps.json',
-  '/atlas/monster-pixijs-frames.json'
+  '/map/maps.json','/map/islands.json','/map/maps52/islands.json','/map/procedural-maps.json',
+  '/atlas/fx-index.json','/atlas/ammo-index.json','/atlas/monster-pixijs-frames.json'
 ];
 const missingCritical=[];
 for (const ref of criticalData) {
