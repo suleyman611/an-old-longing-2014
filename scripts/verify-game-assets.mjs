@@ -158,6 +158,12 @@ if (await exists(krakenTentacleJsonFile) && await exists(krakenTentacleImageFile
 add('Kraken gövde ve dokunaç kaynakları', krakenBossJson !== null && krakenBossImage && clipTentacleReady,
   'boss_600 gövde + boss_602 dokunaç');
 
+const animationManifest = await checkJson(sourcePath('/atlas/animation-source-manifest.json'), 'Orijinal animasyon kaynak manifesti');
+if (animationManifest) {
+  add('Gemi animasyon kaynağı', animationManifest.ships?.pattern === '/assets/har-light/ships/ship_{id}.json' && animationManifest.ships?.animationKeyPattern === 'har_ship_{id}', 'Her gemi için özgün JSON animasyon klibi bekleniyor');
+  add('Canavar animasyon kimlikleri', animationManifest.monsters?.ids?.length === 20, (animationManifest.monsters?.ids?.length ?? 0) + ' kimlik (Tiamat + 19 canavar)');
+  add('Kraken gövde/dokunaç ayrımı', animationManifest.kraken?.body?.id === 'boss_600' && animationManifest.kraken?.tentacle?.id === 'boss_602' && animationManifest.kraken?.tentacle?.fallbackFrames === 23, 'boss_600 gövde ve boss_602 23 kareli dokunaç');
+}
 const ships = await checkJson(sourcePath('/ship-unverified.json'), '584 gemi/nesne envanteri');
 const shipsIndex = await checkJson(sourcePath('/atlas/ships-index.json'), 'Gemi atlas indeksi');
 const shipRegistration = await checkJson(sourcePath('/atlas/ships-registration.json'), 'Gemi atlas kayıtları');
