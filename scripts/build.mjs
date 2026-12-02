@@ -34,7 +34,7 @@ const playEntryGuard = `<script>
   if (!seaTab || !seaTab.trim()) window.location.replace('/home/');
 })();
 </script>`;
-playEntry = playEntry.replace(gameBundleTag, playEntryGuard + '\\n' + gameBundleTag);
+playEntry = playEntry.replace(gameBundleTag, playEntryGuard + '\n' + gameBundleTag);
 await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
