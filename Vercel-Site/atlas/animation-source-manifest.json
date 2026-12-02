@@ -70,5 +70,55 @@
   "effects": {
     "manifest": "/atlas/optional-artwork-manifest.json",
     "source": "/assets/optional-effect-assets--HWG7rkd-r3.js"
+  },
+  "proceduralRuntime": {
+    "note": "These are code-generated runtime animations found in the supplied game bundles. They are real effects, but they do not replace missing original ship/monster sprite sheets.",
+    "effectsBundle": "/assets/effects-BKhAiNZ_-r3.js",
+    "importedBy": "/assets/main-eynsI6iZ-r3.js",
+    "codeGenerated": [
+      {
+        "id": "lightning-bolt",
+        "features": [
+          "drawLightningBolt",
+          "playLightningStrike"
+        ],
+        "description": "Pixi Graphics lightning bolt with flicker and branching; drawn at runtime"
+      },
+      {
+        "id": "camera-shake",
+        "features": [
+          "triggerShake",
+          "sampleShakeOffset"
+        ],
+        "description": "Timed decaying camera shake generated from runtime math"
+      },
+      {
+        "id": "route-markers",
+        "features": [
+          "updateRouteMarkers",
+          "clearRouteMarkers"
+        ],
+        "description": "Animated route marker overlay"
+      },
+      {
+        "id": "effect-sprites",
+        "features": [
+          "playEffectIfReady",
+          "prewarmPool",
+          "warmAdditivePipeline"
+        ],
+        "description": "Pixi AnimatedSprite effect playback and pooled additive effects when original textures are available"
+      },
+      {
+        "id": "zone-pulse",
+        "bundle": "/assets/game-assets-p-fDtrYF-r3.js",
+        "features": [
+          "pulseSpeed",
+          "ripple.scale",
+          "winter_rain_warn"
+        ],
+        "description": "Pulsing zone rings and ripple effects generated with Pixi geometry"
+      }
+    ]
   }
 }
