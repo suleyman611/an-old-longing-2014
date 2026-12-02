@@ -13,7 +13,7 @@ const dist = path.join(repoRoot, '.dist-staging');
 const finalDist = path.join(repoRoot, 'dist');
 const backupDist = path.join(repoRoot, '.dist-backup');
 
-for (const rel of ['Vercel-Site/index.html','New-Site/index.html','account/index.html','account/app.js','account/supabase-config.js']) {
+for (const rel of ['Vercel-Site/index.html','New-Site/index.html','New-Site/home-auth.js','account/index.html','account/app.js','account/supabase-config.js']) {
   if (!(await exists(path.join(projectRoot, rel)))) throw new Error(`Gerekli kaynak dosya bulunamadı: ${rel}`);
 }
 // Önce geçici dizinde derle; mevcut çalışan dist klasörünü hata halinde koru.
@@ -39,6 +39,7 @@ await fs.writeFile(path.join(dist,'account/index.html'),auth.replace('src="/acco
 // Oyuncu ana sayfası /home/ altında ayrı kalır.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
 await fs.copyFile(path.join(home,'index.html'),path.join(dist,'home/index.html'));
+await fs.copyFile(path.join(home,'home-auth.js'),path.join(dist,'home/home-auth.js'));
 const config = `window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
   websiteUrl: '/',
