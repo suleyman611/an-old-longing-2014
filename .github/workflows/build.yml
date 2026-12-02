@@ -58,17 +58,7 @@ jobs:
           if (!game.includes('/assets/')) throw new Error('Game entry does not reference root assets');
           console.log('Route smoke test passed: /, /account/, /home/, /play/.');
           NODE
-      - name: Commit recovered game assets
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- Vercel-Site/assets Vercel-Site/ui Vercel-Site/map Vercel-Site/atlas Windows-Client/bootstrap/app/assets Windows-Client/bootstrap/app/ui Windows-Client/bootstrap/app/map Windows-Client/bootstrap/app/atlas reports/legacy-asset-import-report.json
-          if git diff --cached --quiet; then
-            echo "No new valid game assets were downloaded."
-          else
-            git commit -m "Import verified original game sprites, atlases and maps"
-            git push
-          fi
+      # Eski uygulamadan otomatik varlık alma/commit etme adımı kaldırıldı.
       - name: Upload build package and verification report
         uses: actions/upload-artifact@v4
         with:
