@@ -58,7 +58,7 @@ if (gameBundle.includes(configuredGameUrl)) {
   await fs.writeFile(gameBundlePath,gameBundle);
 }
 // /play yalnızca oyuncu merkezinin ürettiği tek kullanımlık deniz sekmesiyle açılır.
-// Doğrudan /play/ ziyaretinde eski portal girişini göstermek yerine oyuncu merkezine dön.
+// /play/ doğrudan mevcut portal girişini gösterir; deniz oturumu oyun içi el sıkışmayla açılır.
 let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
 if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ portalı korunamadı.');
