@@ -9,8 +9,8 @@ const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 
 function showSession(user) {
   const displayName = user.user_metadata?.player_name || user.email || 'Kaptan';
-  identity.textContent = 'Oturum: ' + displayName;
-  signOutLink.hidden = false;
+  if (identity) identity.textContent = 'Oturum: ' + displayName;
+  if (signOutLink) signOutLink.hidden = false;
 }
 
 const { data, error } = await client.auth.getSession();
@@ -20,7 +20,7 @@ if (error || !data.session?.user) {
   showSession(data.session.user);
 }
 
-signOutLink.addEventListener('click', async event => {
+signOutLink?.addEventListener('click', async event => {
   event.preventDefault();
   signOutLink.textContent = 'Çıkış yapılıyor…';
   signOutLink.setAttribute('aria-disabled', 'true');
