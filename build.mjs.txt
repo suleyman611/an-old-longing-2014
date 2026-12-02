@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const dist=path.join(root,'dist');
+const required=['Vercel-Site/index.html','New-Site/index.html','New-Site/config.js','account/index.html','account/app.js'];
+for(const f of required) if(!fs.existsSync(path.join(root,f))) throw new Error(`Gerekli dosya bulunamadı: ${f}`);
+fs.rmSync(dist,{recursive:true,force:true});fs.mkdirSync(dist,{recursive:true});
+// Uygulamanın /assets mutlak yollarını korumak için oyun SPA'sı kökte ve /play altında bulunur.
+fs.cpSync(path.join(root,'Vercel-Site'),dist,{recursive:true});
+fs.mkdirSync(path.join(dist,'play'),{recursive:true});
+fs.cpSync(path.join(root,'Vercel-Site'),path.join(dist,'play'),{recursive:true});
+fs.copyFileSync(path.join(root,'New-Site/index.html'),path.join(dist,'index.html'));
+fs.copyFileSync(path.join(root,'New-Site/config.js'),path.join(dist,'config.js'));
+fs.cpSync(path.join(root,'account'),path.join(dist,'account'),{recursive:true});
+// Eski site klasörleri ve eski alan adlarına yönlendiren ek yönlendirme dosyaları dağıtıma alınmaz.
+fs.writeFileSync(path.join(dist,'INTEGRATION-ROUTES.txt'),'An Old Longing 2014\n/ = Ana sayfa / yönetim masası\n/account/ = Giriş ve kayıt\n/play/ = Oyun uygulaması\nOyunu Başlat, /play/ adresini yeni sekmede açar. Ana sayfa açık kalır.\n');
+console.log('Build tamamlandı: /, /account/, /play/');

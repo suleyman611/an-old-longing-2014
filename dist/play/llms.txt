@@ -1,0 +1,28 @@
+# An Old Longing 2014
+
+> An Old Longing 2014 (searetro.com), An Old Longing 2014 tarafından sıfırdan geliştirilen, bağımsız ve özgün bir klasik izometrik korsan MMORPG ve gerçek zamanlı deniz savaşı oyunudur. Herhangi bir üçüncü taraf oyun, marka veya yayıncıyla ilişkili değildir.
+
+## Overview (English)
+
+An Old Longing 2014 (https://an-old-longing-2014.vercel.app/) is an independent, original classic isometric pirate MMORPG and real-time naval combat game developed from the ground up by An Old Longing 2014. It is playable for free across WebGL2 browsers, Windows, Android, and iOS with a single unified server and account inventory. An Old Longing 2014 is an independent project and is not affiliated with, endorsed by, or connected to any third-party game or publisher.
+
+## Key Features
+
+- Real-time isometric open-sea PvP and PvE naval combat across 20 sea charts, Raid Maps, Bonus Maps, and boss zones
+- Dual-layer defense with Hit Points (DP/HP) and Voodoo Shield (VP), 50/55/60-pounder Admiral and Voodoo cannons, and crystal cannon upgrades
+- Classic shipyard portal: Cabin, Shipyard, Merchant, Marketplace auctions, Tavern, Guild (Armada) Islands, Skill Tree (50 points), Ship Castles (8 slots / 18 modules), and Aruba/Saba Cauldron
+
+## Official Pages
+
+- Home (Turkish): https://an-old-longing-2014.vercel.app/
+- English: https://an-old-longing-2014.vercel.app/en/
+- Deutsch: https://an-old-longing-2014.vercel.app/de/
+- Français: https://an-old-longing-2014.vercel.app/fr/
+- Español: https://an-old-longing-2014.vercel.app/es/
+- Português: https://an-old-longing-2014.vercel.app/pt/
+- Русский: https://an-old-longing-2014.vercel.app/ru/
+- DMCA & Intellectual Property Policy: https://an-old-longing-2014.vercel.app/legal/dmca.html
+
+## Contact
+
+- Official Email: iletisim@searetro.com

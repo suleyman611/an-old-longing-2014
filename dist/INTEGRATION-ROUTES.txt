@@ -1,0 +1,7 @@
+An Old Longing 2014
+/ = Giriş / kayıt / tanıtım ekranı
+/home/ = Ana sayfa ve oyuncu yönetim masası
+/account/ = Hesap işlemleri
+/play/ = Oyun uygulaması (ayrı sekmede açılır)
+Ana sayfa oyunu ayrı sekmede açar ve açık kalır.
+Oyun motorunun mevcut kontrolleri ve ayarları değiştirilmeden korunur.

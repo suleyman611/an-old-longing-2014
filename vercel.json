@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    { "source": "/play", "destination": "/play/", "permanent": true },
+    { "source": "/game", "destination": "/play/", "permanent": true },
+    { "source": "/game/:path*", "destination": "/play/:path*", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

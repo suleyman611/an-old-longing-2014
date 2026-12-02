@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node build.mjs",
     "dev": "node scripts/dev.mjs"
   },
   "description": "An Old Longing 2014 static website with optional Supabase account portal"

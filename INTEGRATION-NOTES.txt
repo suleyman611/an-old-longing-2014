@@ -1,0 +1,26 @@
+An Old Longing 2014 - three-route integration update
+
+Routes:
+  /          New-Site main landing page
+  /account/  account login/registration portal
+  /play/     existing Vercel-Site game application
+
+The build copies Vercel-Site to the deployment root to retain its absolute /assets paths,
+then publishes the same application at /play/, and finally places New-Site at / and
+account/ at /account/.
+
+Account flow:
+  successful Supabase login -> /
+  successful registration with an immediate session -> /
+  email-confirmation registrations must confirm email and then log in.
+
+Important verification limits:
+- Supabase settings are present in account/supabase-config.js, but auth was not tested
+  against the live project and must be tested by the project owner.
+- The game's own server authentication/session protocol is separate from Supabase.
+  This package routes the pages but does not claim a server-side identity bridge.
+- Actual live gameplay, purchases, inventory persistence, multiplayer, maps and animation
+  assets require runtime/server testing; source references alone do not prove they work.
+- Previously shared screenshots are described in the project requirements, but were not
+  available as image attachments in this build session. The existing original game app
+  from Vercel-Site is retained rather than recreating its screen from guesses.

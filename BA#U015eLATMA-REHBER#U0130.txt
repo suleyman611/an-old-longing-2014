@@ -1,0 +1,8 @@
+AN OLD LONGING 2014 — BAŞLATICI
+
+1) ZIP dosyasını bir klasöre tamamen çıkarın.
+2) START-AN-OLD-LONGING-2014.bat dosyasına çift tıklayın.
+3) Oyun sitesi varsayılan tarayıcınızda açılır: https://an-old-longing-2014.vercel.app/
+
+Bu başlatıcı web sitesini açar. Tek başına masaüstü oyun istemcisini veya çevrimiçi oyun sunucusunu etkinleştirmez.
+Eski oyun istemcisinin dosyaları, bağımlılıkları bozulmaması için korunmuştur; eski SeaRetroLauncher başlatıcı dosyaları paketten çıkarılmıştır.
