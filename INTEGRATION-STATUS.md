@@ -7,6 +7,11 @@
 - `/play/` — Mevcut oyun SPA'sı; ana sayfadaki başlat düğmesi yeni sekme açar.
 - Oyun SPA'sının mutlak `/assets/...` istekleri için derlenmiş oyun dosyaları kök `assets/` altında da korunur.
 
+## Dosya dağılımı
+- `GAME-ASSET-PLACEMENT-MAP.md`, eski istemci kaynak gruplarının `assets/`, `ui/`, `map/` ve `atlas/` hedefleriyle eşlemesini açıklar.
+- `scripts/build.mjs`, bu dağılım haritasını `dist/GAME-ASSET-PLACEMENT-MAP.md` olarak yayın çıktısına kopyalar.
+- Kaynak pakette bulunmayan dosyalar taşınmış gibi gösterilmez; gerçek dosya ve şema doğrulaması beklenir.
+
 ## Kaynak kodda bulunan sistemler
 - Pixi tabanlı oyun ve harita sahnesi (`map-scene`).
 - Gemi görünümü ve güverte/top yuvası çizimi (`ship-view`, `drawDecks`).
