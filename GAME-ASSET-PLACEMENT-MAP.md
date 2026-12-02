@@ -72,3 +72,24 @@ Eski istemci paketlerinde görülen `client/res` kaynak grupları içerik türü
 ## Şu anki kaynak paketinin sınırı
 
 İncelenen ZIP arşivlerinde gerçek `client/res`, SWF, gemi/canavar/ada sprite paketi veya harita atlasları yok. Kaynak web uygulamasında iki raster görsel (favicon ve apple-touch-icon) bulunuyor. Bu nedenle eksik oyun görselleri ve harita verileri bu arşivlerden üretilemez; sahte dosya veya boş JSON ile doldurulmaz.
+
+
+## Kullanıcının sağladığı görsel referansları (2026-12-02)
+
+Bu beş görsel Library'den açılıp görüntülendi. Bunlar ekran/yerleşim referansıdır; kaynak sprite veya animasyon atlası olarak değerlendirilmez.
+
+| Görsel dosyası | Doğrulanan içerik | Uygulama alanı |
+|---|---|---|
+| `image.png` (1230×1194) | SeaRetro ana sayfası; üst durum çubuğu, altın/inci/kristal/mojo bakiyeleri, ANA SAYFA/KAMARA/TERSANE/TÜCCAR/PAZAR YERİ/TAVERNA/DONANMA menüleri, deniz haritası paneli, sohbet, etkinlik mağazası, oyuncu kartı ve başlangıç görevleri | Ana sayfa bileşen yerleşimi ve 2014 görsel dilinin referansı |
+| `image(2).webp` (2048×1053) | Oyun içi deniz sahnesi; oyuncu gemisi ve yardımcı gemi, deniz zemini, mini harita, etkinlik alanı, sohbet, envanter ve alt HUD/kısayol çubuğu | Ayrı oyun ekranının HUD ve sahne yerleşimi |
+| `image(1).webp` (1269×1298) | SeaRetro yükleme ekranı, logo ve yükleme aşaması göstergesi | Oyun açılış/yükleme ekranı |
+| `image(1).png` (299×275) | ANA SAYFA açılır menüsü: Ana Sayfa, Haberler, Wiki, Başlangıç Rehberi | Ana sayfa gezinme menüsü |
+| `image(3).webp` (261×232) | Küçük boyutlu ek görsel; çözünürlük ve içerik nedeniyle tek başına oyun atlası kanıtı değil | Yalnızca görsel referans; kaynak varlık olarak otomatik yerleştirilmez |
+
+### Entegrasyon kuralları
+
+- Üç ana alan ayrı kalır: giriş/kayıt, ana sayfa ve oyun ekranı. Ana sayfa ile oyun ekranı birbirinin yerine geçirilmez.
+- Ana sayfa ekranındaki Market, Tersane, Kamara, Taverna ve Donanma gezinmesi ayrı işlev/ekran bağlantılarını korur.
+- Oyun ekranında gemi sahnesi, mini harita, sohbet, envanter, kısayol çubuğu ve HUD ayrı katmanlar olarak ele alınır; ekran görüntüsünün tamamı arka plan olarak oyuna basılmaz.
+- Referans ekran görüntülerinden kırpılan gemi/canavar pikselleri animasyon sprite'ı veya yön karesi olarak kullanılmaz. Gerçek kare dizileri ve atlas eşlemeleri kaynak dosyadan gelmelidir.
+- Bu görsellerin yüklenmiş olması, altı kritik harita/atlas JSON dosyasının veya 584 gemi kaydının işaret ettiği PNG dosyalarının pakette bulunduğunu tek başına kanıtlamaz. Her gerçek dosya ayrıca dosya sistemi ve şema kontrolünden geçmelidir.
