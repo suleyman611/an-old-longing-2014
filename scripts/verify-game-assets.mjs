@@ -19,7 +19,6 @@ if (await exists(manifestPath)) {
   try {
     ships = await readJson(manifestPath);
     add('Gemi/varlık envanteri', Array.isArray(ships) && ships.length > 0, Array.isArray(ships) ? ships.length+' kayıt' : 'JSON dizi değil');
-    add('Gemi/varlık önizleme görselleri', missingPreviews.length === 0, (ships.length-missingPreviews.length)+'/'+ships.length+' görsel mevcut');
   } catch (error) {
     add('Gemi/varlık envanteri', false, 'Geçersiz JSON: '+error.message);
     missing.push('/ship-unverified.json :: geçersiz JSON');
@@ -73,6 +72,7 @@ for (const item of ships) {
     unplayable.push(id+' — JSON okunamadı');
   }
 }
+add('Gemi/varlık önizleme görselleri', missingPreviews.length === 0, (ships.length-missingPreviews.length)+'/'+ships.length+' görsel mevcut');
 add('Oynatılabilir olarak işaretlenmiş envanter kaydı', explicitlyPlayable === ships.length, explicitlyPlayable+'/'+ships.length+' kayıt playable:true');
 add('Gemi animasyon JSON tanımı', descriptorCount === ships.length && ships.length > 0, descriptorCount+'/'+ships.length+' beklenen JSON animasyon tanımı doğrulandı');
 add('Gerçek oynatılabilirlik kanıtı', false, 'JSON varlığı tek başına kare görsellerini, yönleri ve oyun içi animasyonu kanıtlamaz; görsel/runtime testi ayrıca gerekir');
