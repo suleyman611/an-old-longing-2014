@@ -31,7 +31,7 @@ const runtimeBundles = [
   { path: '/assets/captured-ship-assets-L7mZEfzV-r3.js', label: 'Gemi/canavar/Kraken animasyon yükleyicisi', signatures: ['KrakenBoss', 'KrakenTentacle', 'Tentacle.png', 'monster-pixijs-frames.json', 'monster_19'] },
   { path: '/assets/ship-library-CFTnIAT2-r3.js', label: 'Gemi atlas kütüphanesi ve nesne animasyon metaverisi', signatures: ['ships-4', 'fx-0', 'spr_wreck_2014', 'frames:'] },
   { path: '/assets/game-assets-p-fDtrYF-r3.js', label: 'Savaş/efekt/mermi/harita varlığı yükleyicisi', signatures: ['fx-index.json', 'ammo-index.json', 'critical-hit', 'kraken-projectile', 'reload_icon_cannon'] },
-  { path: '/assets/map-scene-DBS7AyKl-r3.js', label: 'Harita ve ada sahnesi yükleyicisi', signatures: ['/map/maps.json', 'water-', 'isl-'] },
+  { path: '/assets/map-scene-DBS7AyKl-r3.js', label: 'Harita ve ada sahnesi yükleyicisi', signatures: ['/map/', 'water-', 'isl-'] },
   { path: '/assets/optional-effect-assets--HWG7rkd-r3.js', label: 'İsteğe bağlı efekt atlas eşlemesi', signatures: ['/boot/sea-textures-', '/assets/gmk/ammo/burning/'] }
 ];
 const requiredKraken = [
