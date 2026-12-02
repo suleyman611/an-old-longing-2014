@@ -35,7 +35,7 @@ for (const item of ships) {
   const preview = typeof item?.preview === 'string' ? item.preview : '';
   if (!preview.startsWith('/assets/')) {
     missingPreviews.push(String(item?.sprite ?? '(sprite kimliği yok)')+' — geçerli preview yolu yok');
-  } else if (!(await exists(path.join(site, preview.replace(/^\\/+/,''))))) {
+  } else if (!(await exists(path.join(site, preview.slice(1)))) {
     missingPreviews.push(String(item?.sprite ?? '(sprite kimliği yok)')+' — '+preview);
     missing.push(preview);
   }
