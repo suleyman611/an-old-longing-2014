@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Runtime animation source requirements; metadata only, not fabricated frame art.",
+  "inventory": {
+    "path": "/ship-unverified.json",
+    "expectedRecords": 584,
+    "sourceFrameMetadataTotal": 21942,
+    "playableStatus": "unverified-until-original-atlas-and-direction-frames-exist"
+  },
+  "ships": {
+    "loader": "/assets/captured-ship-assets-L7mZEfzV-r3.js",
+    "pattern": "/assets/har-light/ships/ship_{id}.json",
+    "animationKeyPattern": "har_ship_{id}",
+    "required": "original animation frames"
+  },
+  "monsters": {
+    "loader": "/assets/captured-ship-assets-L7mZEfzV-r3.js",
+    "index": "/atlas/monster-pixijs-frames.json",
+    "sheetIndex": "/atlas/monster-sheets/index.json",
+    "ids": [
+      "npc_tiamat",
+      "monster_1",
+      "monster_2",
+      "monster_3",
+      "monster_4",
+      "monster_5",
+      "monster_6",
+      "monster_7",
+      "monster_8",
+      "monster_9",
+      "monster_10",
+      "monster_11",
+      "monster_12",
+      "monster_13",
+      "monster_14",
+      "monster_15",
+      "monster_16",
+      "monster_17",
+      "monster_18",
+      "monster_19"
+    ],
+    "states": [
+      "emerge",
+      "idle",
+      "attack",
+      "shoot",
+      "dive",
+      "die"
+    ],
+    "note": "States are supported only where source clip ranges exist; do not synthesize absent clips."
+  },
+  "kraken": {
+    "body": {
+      "id": "boss_600",
+      "json": "/atlas/monster-sheets/KrakenBoss.json",
+      "texture": "/atlas/monster-sheets/KrakenBoss.webp"
+    },
+    "tentacle": {
+      "id": "boss_602",
+      "json": "/atlas/monster-sheets/KrakenTentacle.json",
+      "texture": "/atlas/monster-sheets/KrakenTentacle.webp",
+      "fallback": "/atlas/monster-sheets/Tentacle.png",
+      "fallbackFrames": 23,
+      "frameWidth": 133,
+      "frameHeight": 175,
+      "columns": 7
+    },
+    "note": "Body and tentacle are separate animation sources."
+  },
+  "effects": {
+    "manifest": "/atlas/optional-artwork-manifest.json",
+    "source": "/assets/optional-effect-assets--HWG7rkd-r3.js"
+  }
+}
