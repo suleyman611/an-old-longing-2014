@@ -145,8 +145,15 @@ internal sealed class LauncherForm : Form
 
     private void OpenUrl(string url)
     {
-        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
-        { MessageBox.Show("Bu bağlantı henüz ayarlanmamış.", "Bağlantı", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+        Uri? uri = null;
+        if (!string.IsNullOrWhiteSpace(url))
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out uri) &&
+                Uri.TryCreate(settings.WebsiteUrl, UriKind.Absolute, out var baseUri))
+                Uri.TryCreate(baseUri, url.TrimStart('/'), out uri);
+        }
+        if (uri is null || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
+        { MessageBox.Show("Önce Ayarlar bölümünden geçerli bir HTTPS web sitesi ve bağlantı adresi girin.", "Bağlantı", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
         Process.Start(new ProcessStartInfo(uri.ToString()) { UseShellExecute = true });
     }
 

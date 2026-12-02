@@ -17,11 +17,10 @@ Bu proje, sağlanan ZIP içindeki mevcut derlenmiş web sitesini korur ve yanın
 
 ## Supabase bağlantısı (üyelik ekranı için)
 
-Bu ZIP, kullanıcının sağladığı Supabase Project URL ve publishable key ile önceden yapılandırılmıştır. Publishable key tarayıcıda kullanılmak üzere tasarlanır; gizli anahtar değildir.
+Bu ZIP içindeki `account/supabase-config.js` dosyasında Supabase Project URL ve publishable key alanları tanımlıdır; canlı erişim bu pakette doğrulanamamıştır. Publishable key tarayıcıda kullanılmak üzere tasarlanır; gizli anahtar değildir.
 1. Supabase bağlantı bilgileri `account/supabase-config.js` dosyasına girilmiştir.
-2. Supabase SQL Editor'de `supabase/schema.sql` dosyasını çalıştırarak oyuncu profili tablosunu ve yeni kullanıcı tetikleyicisini oluştur.
-3. Supabase SQL Editor'de `supabase/schema.sql` dosyasını çalıştır.
-4. Supabase Authentication > URL Configuration bölümünde Site URL değerini yayınlanan Vercel domainine ayarla. Redirect URL listesine `https://SENIN-DOMAININ/account/` ve `https://SENIN-DOMAININ/account/reset-password.html` adreslerini ekle.
+2. Supabase SQL Editor'de `supabase/schema.sql` dosyasını bir kez çalıştırarak oyuncu profili tablosunu ve yeni kullanıcı tetikleyicisini oluştur.
+4. Supabase Authentication > URL Configuration bölümünde Site URL değerini yayınlanan Vercel domainine ayarla. Redirect URL listesine `https://an-old-longing-2014.vercel.app/account/` ve `https://an-old-longing-2014.vercel.app/account/reset-password.html` adreslerini ekle.
 5. E-posta doğrulama ve SMTP ayarlarını Supabase Auth bölümünden yapılandır.
 
 **Güvenlik:** Tarayıcıya yalnızca publishable/anon key konur. `service_role` veya secret key asla `account/supabase-config.js`, GitHub ya da frontend içine konmamalıdır.

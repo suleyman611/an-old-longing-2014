@@ -1,11 +1,114 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
-const $=id=>document.getElementById(id), form=$('authForm'), message=$('message');
-let mode='login', supabase=null;
-const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR-PROJECT')&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
-if(configured)supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-else message.textContent='Hesap sistemi henüz yapılandırılmadı. Supabase Project URL ve publishable/anon key değerlerini account/supabase-config.js dosyasına girin.';
-function setMode(next){mode=next;$('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');$('nameWrap').hidden=mode!=='register';$('playerName').required=mode==='register';$('submit').textContent=mode==='login'?'Giriş yap':'Hesap oluştur';$('password').autocomplete=mode==='login'?'current-password':'new-password';message.textContent='';}
-$('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));
-form.addEventListener('submit',async e=>{e.preventDefault();if(!supabase){message.textContent='Önce Supabase bağlantı ayarlarını tamamlayın.';return;}const email=$('email').value.trim(),password=$('password').value;$('submit').disabled=true;try{if(mode==='register'){const playerName=$('playerName').value.trim();if(playerName.length<3)throw Error('Oyuncu adı en az 3 karakter olmalı.');const{data,error}=await supabase.auth.signUp({email,password,options:{data:{player_name:playerName},emailRedirectTo:location.origin+'/account/'}});if(error)throw error;if(data.session){message.textContent='Kayıt başarılı. Ana sayfaya yönlendiriliyorsunuz.';setTimeout(()=>location.assign('/home/'),500);}else{message.textContent='Kayıt isteği alındı. E-posta kutunuzu doğrulayın; ardından giriş yapınca ana sayfa açılacak.';}}else{const{error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;message.textContent='Giriş başarılı. Ana sayfaya yönlendiriliyorsunuz.';setTimeout(()=>location.assign('/home/'),500);}}catch(err){message.textContent=err.message||'İşlem başarısız.';}finally{$('submit').disabled=false;}});
-$('forgot').addEventListener('click',async()=>{if(!supabase){message.textContent='Önce Supabase bağlantı ayarlarını tamamlayın.';return;}const email=$('email').value.trim();if(!email){message.textContent='Önce e-posta adresinizi yazın.';return;}try{const{error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/account/reset-password.html'});if(error)throw error;message.textContent='Şifre sıfırlama bağlantısı gönderildiyse gelen kutunuzu kontrol edin.';}catch(err){message.textContent=err.message||'İşlem başarısız.';}});
+
+const $ = id => document.getElementById(id);
+const form = $('authForm');
+const message = $('message');
+let mode = 'login';
+let supabase = null;
+
+const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL)
+  && Boolean(SUPABASE_ANON_KEY)
+  && !/YOUR[-_]/i.test(SUPABASE_ANON_KEY);
+
+if (configured) {
+  supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+} else {
+  message.textContent = 'Hesap sistemi yapılandırılmamış. Supabase Project URL ve publishable/anon key ayarlarını kontrol edin.';
+}
+
+function showMessage(text, isError = false) {
+  message.textContent = text;
+  message.style.color = isError ? '#ff9b91' : '#f2c779';
+}
+
+function setMode(next) {
+  mode = next;
+  $('loginTab').classList.toggle('active', mode === 'login');
+  $('registerTab').classList.toggle('active', mode === 'register');
+  $('nameWrap').hidden = mode !== 'register';
+  $('confirmWrap').hidden = mode !== 'register';
+  $('playerName').required = mode === 'register';
+  $('confirmPassword').required = mode === 'register';
+  $('submit').textContent = mode === 'login' ? 'Giriş yap' : 'Hesap oluştur';
+  $('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+  showMessage('');
+}
+
+function showSignedIn(user) {
+  if (!user) return;
+  const display = user.user_metadata?.player_name || user.email || 'Oyuncu';
+  showMessage(`Oturum açık: ${display}. Bu web hesabı, oyun sunucusu kimlik doğrulamasına henüz bağlanmış değildir.`);
+  let signOut = $('signOut');
+  if (!signOut) {
+    signOut = document.createElement('button');
+    signOut.id = 'signOut';
+    signOut.type = 'button';
+    signOut.className = 'secondary';
+    signOut.textContent = 'Oturumu kapat';
+    $('forgot').insertAdjacentElement('afterend', signOut);
+    signOut.addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) showMessage(error.message, true);
+      else { signOut.remove(); showMessage('Oturum kapatıldı.'); }
+    });
+  }
+}
+
+$('loginTab').addEventListener('click', () => setMode('login'));
+$('registerTab').addEventListener('click', () => setMode('register'));
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!supabase) return showMessage('Önce Supabase bağlantı ayarlarını tamamlayın.', true);
+  const email = $('email').value.trim();
+  const password = $('password').value;
+  $('submit').disabled = true;
+  try {
+    if (mode === 'register') {
+      const playerName = $('playerName').value.trim();
+      if (!/^[\p{L}\p{N}_ -]{3,20}$/u.test(playerName)) throw new Error('Oyuncu adı 3–20 karakter olmalı; harf, rakam, boşluk, tire veya alt çizgi kullanın.');
+      if (password.length < 8) throw new Error('Şifre en az 8 karakter olmalı.');
+      if (password !== $('confirmPassword').value) throw new Error('Şifreler eşleşmiyor.');
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { data: { player_name: playerName }, emailRedirectTo: `${location.origin}/account/` }
+      });
+      if (error) throw error;
+      showMessage(data.session ? 'Kayıt başarılı. Hesabınız oluşturuldu.' : 'Kayıt isteği alındı. E-posta adresinizi doğrulamak için gelen kutunuzu kontrol edin.');
+      if (data.user && data.session) showSignedIn(data.user);
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      showSignedIn(data.user);
+    }
+  } catch (error) {
+    showMessage(error.message || 'İşlem başarısız.', true);
+  } finally {
+    $('submit').disabled = false;
+  }
+});
+
+$('forgot').addEventListener('click', async () => {
+  if (!supabase) return showMessage('Önce Supabase bağlantı ayarlarını tamamlayın.', true);
+  const email = $('email').value.trim();
+  if (!email) return showMessage('Önce e-posta adresinizi yazın.', true);
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/account/reset-password.html` });
+    if (error) throw error;
+    showMessage('Şifre sıfırlama bağlantısı gönderildiyse e-posta kutunuzu kontrol edin.');
+  } catch (error) { showMessage(error.message || 'İşlem başarısız.', true); }
+});
+
+if (supabase) {
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) showMessage(error.message, true);
+    else if (data.session?.user) showSignedIn(data.session.user);
+  });
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (session?.user) showSignedIn(session.user);
+    else $('signOut')?.remove();
+  });
+}

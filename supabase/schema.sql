@@ -7,6 +7,11 @@ create table if not exists public.player_profiles (
   updated_at timestamptz not null default now()
 );
 alter table public.player_profiles enable row level security;
+grant select, insert, update on public.player_profiles to authenticated;
+drop policy if exists "Players can read their own profile" on public.player_profiles;
+drop policy if exists "Players can insert their own profile" on public.player_profiles;
+drop policy if exists "Players can update their own profile" on public.player_profiles;
+
 create policy "Players can read their own profile"
   on public.player_profiles for select to authenticated using (auth.uid() = id);
 create policy "Players can insert their own profile"
@@ -24,6 +29,8 @@ begin
   values (new.id, chosen_name)
   on conflict (id) do nothing;
   return new;
+exception when unique_violation then
+  raise exception 'Bu oyuncu adı kullanımda. Lütfen başka bir ad seçin.';
 end;
 $$;
 drop trigger if exists on_auth_user_created on auth.users;

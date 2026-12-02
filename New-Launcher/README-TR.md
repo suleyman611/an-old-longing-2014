@@ -20,7 +20,7 @@ Bu yüzden yalnızca Launcher'ı değiştirmek eski oyun istemcisinin bütün es
 - `CommunityUrl`: Discord/topluluk adresi
 - `NewsUrl`: haberler sayfası
 - `ServerStatusUrl`: sunucu durumunu JSON/HTTP ile döndüren endpoint
-- `GameExecutable`: korunmuş oyun istemcisinin yolu
+- `GameExecutable`: paket içindeki `Windows-Client/SeaRetro.exe` yolu
 - `EnableAutoUpdate`: daima `false` bırakılmalı; yeni updater ayrıca tasarlanacak
 
 Şu iki güvenlik bayrağını, istemci gerçekten yeni sunucuya bağlanıp test edilmeden `true` yapmayın:
@@ -40,7 +40,7 @@ EXE şu klasörde oluşur:
 
 `bin\Release\net8.0-windows\win-x64\publish\AnOldLongingLauncher.exe`
 
-`launcher.settings.json` dosyasını EXE'nin yanına kopyalayın. `Windows-Client` klasörünü de Launcher'ın beklediği göreli konumda tutun.
+`BUILD-WINDOWS.bat` ayar dosyasını ve `Windows-Client` klasörünü publish klasörüne kopyalar. Dağıtırken EXE ile birlikte publish klasörünün tamamını verin; yalnızca EXE dosyasını taşımayın.
 
 ## Yeni sunucu için gerekenler
 
