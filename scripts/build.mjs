@@ -1,11 +1,11 @@
-import { access, cp, mkdir, rm, readdir, readFile, copyFile } from 'node:fs/promises';
+import { access, cp, mkdir, rm, readdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 
 const root = process.cwd();
 const out = resolve(root, 'dist');
 
 // Kökteki dil klasörleri ve ek klasörler (kök > Vercel-Site önceliklidir).
-const LANGS = ['en', 'de', 'fr', 'es', 'pt', 'ru'];
+const LANGS = ['tr', 'en', 'de', 'fr', 'es', 'pt', 'ru'];
 const EXTRA = ['legal', 'seo'];
 
 async function exists(path) {
@@ -32,27 +32,11 @@ if (await exists(join(siteDir, 'index.html'))) {
       return rel !== 'dist' && !rel.startsWith('dist/') && rel !== 'node_modules' && !rel.startsWith('node_modules/') && rel !== '.git' && !rel.startsWith('.git/');
     }
   });
-} else if (!(await exists(join(root, 'tr', 'index.html')))) {
-  throw new Error('Ana sayfa bulunamadı: Vercel-Site/index.html, kök index.html veya tr/index.html gerekli.');
-}
-
-// Türkçe ana sayfa: kökte tr/index.html varsa o esastır; hem "/" hem "/tr/" olarak yayınlanır.
-const trDir = resolve(root, 'tr');
-if (await exists(join(trDir, 'index.html'))) {
-  await cp(trDir, join(out, 'tr'), { recursive: true });
-  await copyFile(join(trDir, 'index.html'), join(out, 'index.html'));
-  console.log('Türkçe ana sayfa: tr/index.html -> dist/index.html ve dist/tr/');
 } else {
-  await mkdir(join(out, 'tr'), { recursive: true });
-  await copyFile(join(out, 'index.html'), join(out, 'tr', 'index.html'));
-  console.log('Türkçe ana sayfa: Vercel-Site/kök index.html -> dist/index.html ve dist/tr/');
+  throw new Error('Ana sayfa bulunamadı: Vercel-Site/index.html veya kök index.html gerekli.');
 }
 
-// Ana sayfa başka bir adrese yönlendiriyorsa uyar (Türkçe sayfanın açılmama nedenlerinden biri).
-const homeHtml = await readFile(join(out, 'index.html'), 'utf8');
-if (/http-equiv=["']refresh["']|location\.(replace|href)\s*=|location\.replace\(/i.test(homeHtml)) {
-  console.warn('UYARI: dist/index.html içinde yönlendirme (meta refresh veya location) var; Türkçe sayfa başka adrese gidiyor olabilir.');
-}
+// NOT: "/" oyunun kendisidir; tr/index.html ona DOKUNMAZ, yalnızca /tr/ olarak yayınlanır.
 
 // 2) Dil sayfaları: kökteki klasör Vercel-Site içindekinin ÜZERİNE yazar.
 const langSources = [root, resolve(root, 'New-Site'), resolve(root, 'site'), resolve(root, 'public')];
