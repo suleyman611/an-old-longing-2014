@@ -27,6 +27,13 @@ const requiredJson = [
   '/map/islands.json',
   '/map/maps52/islands.json'
 ];
+const runtimeBundles = [
+  { path: '/assets/captured-ship-assets-L7mZEfzV-r3.js', label: 'Gemi/canavar/Kraken animasyon yükleyicisi', signatures: ['KrakenBoss', 'KrakenTentacle', 'Tentacle.png', 'monster-pixijs-frames.json', 'monster_19'] },
+  { path: '/assets/ship-library-CFTnIAT2-r3.js', label: 'Gemi atlas kütüphanesi ve nesne animasyon metaverisi', signatures: ['ships-4', 'fx-0', 'spr_wreck_2014', 'frames:'] },
+  { path: '/assets/game-assets-p-fDtrYF-r3.js', label: 'Savaş/efekt/mermi/harita varlığı yükleyicisi', signatures: ['fx-index.json', 'ammo-index.json', 'critical-hit', 'kraken-projectile', 'reload_icon_cannon'] },
+  { path: '/assets/map-scene-DBS7AyKl-r3.js', label: 'Harita ve ada sahnesi yükleyicisi', signatures: ['/map/maps.json', 'water-', 'isl-'] },
+  { path: '/assets/optional-effect-assets--HWG7rkd-r3.js', label: 'İsteğe bağlı efekt atlas eşlemesi', signatures: ['/boot/sea-textures-', '/assets/gmk/ammo/burning/'] }
+];
 const requiredKraken = [
   '/atlas/monster-sheets/KrakenBoss.json',
   '/atlas/monster-sheets/KrakenBoss.webp',
@@ -71,6 +78,20 @@ async function checkImage(file, label) {
   add(label, true, 'görsel imzası doğrulandı (' + bytes.length + ' bayt)');
   return true;
 }
+
+async function checkRuntimeBundle(spec) {
+  const file = sourcePath(spec.path);
+  if (!(await exists(file))) {
+    missing.push(spec.path);
+    add(spec.label, false, 'derlenmiş yükleyici dosyası yok');
+    return;
+  }
+  const source = await fs.readFile(file, 'utf8');
+  const absent = spec.signatures.filter(signature => !source.includes(signature));
+  add(spec.label, absent.length === 0,
+    absent.length ? 'eksik kod imzası: ' + absent.join(', ') : 'yükleyici ve animasyon referansları mevcut');
+}
+for (const spec of runtimeBundles) await checkRuntimeBundle(spec);
 
 for (const ref of requiredJson) await checkJson(sourcePath(ref), ref);
 for (const ref of requiredKraken) {
