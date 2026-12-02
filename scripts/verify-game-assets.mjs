@@ -303,6 +303,7 @@ const report = [
 ].join('\n') + '\n';
 
 console.log(report);
+console.log('Strict fallback gate:', JSON.stringify({strict, inventoryCount, invalidCount: uniqueInvalid.length, proceduralShipsReady, proceduralCreaturesReady, proceduralMapsReady}));
 if (await exists(dist)) await fs.writeFile(path.join(dist, 'GAME-PLAYABILITY-REPORT.txt'), report);
 if (strict && (uniqueInvalid.length || inventoryCount !== 584 || !proceduralShipsReady || !proceduralCreaturesReady || !proceduralMapsReady)) {
   console.error('STRICT GAME ASSET GATE FAILED: gerçek oyun kaynakları eksik veya doğrulanmamış.');
