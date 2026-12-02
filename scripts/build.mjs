@@ -229,8 +229,8 @@ await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   '/home/ = Ana Sayfa / Oyuncu Merkezi',
   '/play/ = Oyun Ekranı',
   'Başarılı girişten sonra /home/ açılır.',
-  'Oyunu Başlat /play/ adresini yeni sekmede açar; ana sayfa açık kalır.',
-  'Gerçek zamanlı oyun için uyumlu oyun sunucusu gereklidir.'
+  'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
+  'Deniz haritasına giriş, mevcut portalın seaTab nonce ve sunucu bileti akışıyla yapılır. Gerçek zamanlı oyun için uyumlu oyun sunucusu gereklidir.'
 ].join('\n')+'\n');
 const publishedCount = await count(dist);
 
