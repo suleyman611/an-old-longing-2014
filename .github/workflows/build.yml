@@ -24,6 +24,8 @@ jobs:
           node --check account/app.js
       - name: Build deployment package
         run: npm run build
+      - name: Verify original game sprite, monster and map assets
+        run: npm run verify:game-assets
       - name: Verify separated application routes
         run: |
           node --input-type=module <<'NODE'
