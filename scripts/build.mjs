@@ -117,8 +117,8 @@ if (!builtGameBundle.includes('new URL("/play/",location.origin)')) {
 if (builtGameBundle.includes(configuredGameUrl)) {
   throw new Error('Eski/harici oyun adresi hâlâ oyun başlatma kodunda bulunuyor.');
 }
-if (!gameHtml.includes("^[A-Za-z0-9_-]{16,80}$")) {
-  throw new Error('/play/ oturum anahtarı doğrulaması eksik.');
+if (gameHtml.includes("^[A-Za-z0-9_-]{16,80}$")) {
+  throw new Error('/play/ doğrudan portal girişini engelleyen eski yönlendirme hâlâ mevcut.');
 }
 const refs = new Set();
 for (const m of gameHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
