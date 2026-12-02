@@ -23,6 +23,34 @@ await fs.mkdir(dist,{recursive:true});
 // Oyun istemcisinin /assets ve /ui gibi mutlak yolları için ana dosyaları kökte tut.
 await fs.cp(site,dist,{recursive:true});
 await fs.cp(site,path.join(dist,'play'),{recursive:true});
+
+// Oyun sekmesini her durumda bu dağıtımın kendi /play/ adresinde aç.
+// Eski/harici GAME_CONFIG.gameUrl değerleri yeni portalı başka siteye taşıyamaz.
+const gameBundlePath = path.join(dist,'assets/index-rjvsJT9h-r3.js');
+let gameBundle = await fs.readFile(gameBundlePath,'utf8');
+const configuredGameUrl = 'const i=new URL(window.GAME_CONFIG&&window.GAME_CONFIG.gameUrl||location.href,location.href);if(i.hash="",i.searchParams.set("seaTab",n),Vl())';
+const sameSiteGameUrl = 'const i=new URL("/play/",location.origin);if(i.hash="",i.searchParams.set("seaTab",n),Vl())';
+if (!gameBundle.includes(configuredGameUrl) && !gameBundle.includes(sameSiteGameUrl)) {
+  throw new Error('Oyun sekmesi başlatma kodu bulunamadı; güvenli aynı-site entegrasyonu uygulanamadı.');
+}
+if (gameBundle.includes(configuredGameUrl)) {
+  gameBundle = gameBundle.replace(configuredGameUrl,sameSiteGameUrl);
+  await fs.writeFile(gameBundlePath,gameBundle);
+}
+// /play yalnızca oyuncu merkezinin ürettiği tek kullanımlık deniz sekmesiyle açılır.
+// Doğrudan /play/ ziyaretinde eski portal girişini göstermek yerine oyuncu merkezine dön.
+let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
+const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
+if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ güvenlik yönlendirmesi uygulanamadı.');
+const playEntryGuard = `<script>
+(function () {
+  var seaTab = new URLSearchParams(window.location.search).get('seaTab');
+  // Yalnızca portalın ürettiği nonce biçimindeki sekme anahtarları oyunu başlatabilir.
+  if (!seaTab || !/^[A-Za-z0-9_-]{16,80}$/.test(seaTab)) window.location.replace('/home/');
+})();
+</script>`;
+playEntry = playEntry.replace(gameBundleTag, playEntryGuard + '\n' + gameBundleTag);
+await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 accountHtml = accountHtml.replace('href="/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön');
@@ -43,8 +71,10 @@ await fs.copyFile(path.join(home,'home-auth.js'),path.join(dist,'home/home-auth.
 const config = `window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
   websiteUrl: '/',
+  homeUrl: '/home/',
   accountUrl: '/account/',
   gameUrl: '/play/',
+  gameSocketUrl: '',
   launcherDownloadUrl: '#launcher-download',
   communityUrl: '',
   serverStatusUrl: '',
@@ -86,6 +116,16 @@ if (missingPresentationAssets.length) {
 }
 
 const gameHtml = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
+const builtGameBundle = await fs.readFile(path.join(dist,'assets/index-rjvsJT9h-r3.js'),'utf8');
+if (!builtGameBundle.includes('new URL("/play/",location.origin)')) {
+  throw new Error('Oyun ayrı sekmede aynı alan adının /play/ adresine bağlanmadı.');
+}
+if (builtGameBundle.includes(configuredGameUrl)) {
+  throw new Error('Eski/harici oyun adresi hâlâ oyun başlatma kodunda bulunuyor.');
+}
+if (!gameHtml.includes("^[A-Za-z0-9_-]{16,80}$")) {
+  throw new Error('/play/ oturum anahtarı doğrulaması eksik.');
+}
 const refs = new Set();
 for (const m of gameHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
   const v=m[1];

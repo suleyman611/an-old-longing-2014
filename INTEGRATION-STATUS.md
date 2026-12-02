@@ -42,3 +42,22 @@
 - Orijinal oyun ayarları ve ateş etme davranışı değiştirilmedi. Sağ tık hedef seçiminin kaynak kodda gerçekten bağlı olduğu ayrıca doğrulanmadı; mevcut metinler tek tık hedef seçimi ve çift tık/Attack düğmesiyle ateş akışını tarif ediyor.
 
 Eksik görsel/veri dosyaları yerine sahte placeholder koyulmadı; bu, eksiksiz oyunmuş gibi yanlış izlenim vermemek içindir.
+
+## Alternatif varlıklar ve oynanabilirlik durumu — 2 Aralık 2026
+
+Kullanıcı onayıyla, orijinal ikili görseller bulunamayan alanlarda prosedürel alternatifler kullanılabilir. Bu yaklaşım aşağıdaki şekilde sınıflandırılır:
+
+- [x] Gemi kayıt kataloğu (584 kayıt) ve kare metaverisi korunuyor.
+- [x] Gemi yönleri için prosedürel SVG animasyon alternatifi kodu eklendi (4 yön, 6 karelik temel döngü).
+- [ ] Orijinal 584 gemi görselinin birebir karşılığı — kaynak paketinde bulunamadı; prosedürel çizim orijinal görsel değildir.
+- [ ] Gemi dönüş, hasar ve batma animasyonlarının gerçek oyun döngüsünde görsel testi.
+- [x] Canavar kimlik/katalog kayıtları korunuyor.
+- [x] Canavarlar için çıkma, bekleme, saldırı, ateş etme, dalma ve ölme durumlarına prosedürel animasyon alternatifi kodu eklendi.
+- [x] Kraken için gövde/dokunaç prosedürel alternatif kodu ve 23 karelik dokunaç döngüsü eklendi.
+- [ ] Canavar ve Kraken animasyonlarının gerçek oyun döngüsünde görsel testi.
+- [x] Harita/deniz/ada için kaynak eksikliğinde prosedürel sahne alternatifi kodu eklendi.
+- [ ] 52 haritanın gerçek ada koordinatları, harita geçişleri ve her haritanın ada içeriği kaynak verilerle doğrulanmalı.
+- [ ] Web ve Windows istemcisinde uçtan uca gerçek oynanış testi.
+
+**Önemli:** [x] işaretleri alternatif uygulama kodunun depoya eklendiğini belirtir; orijinal sanat varlıklarının bulunduğunu veya animasyonların gerçek tarayıcı/Windows oyun oturumunda uçtan uca test edildiğini göstermez. Bu nedenle oyunun tamamen çalışır durumda olduğu henüz onaylanamaz. Derleme/CI başarısı tek başına gerçek oyun sunucusu, giriş, hareket, savaş, market işlemleri veya canlı dağıtımın çalıştığını kanıtlamaz. Sunucu adresi/protokolü ve gerçek istemci testi tamamlanmalıdır.
+
