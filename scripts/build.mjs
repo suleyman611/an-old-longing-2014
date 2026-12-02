@@ -23,6 +23,19 @@ await fs.mkdir(dist,{recursive:true});
 // Oyun istemcisinin /assets ve /ui gibi mutlak yolları için ana dosyaları kökte tut.
 await fs.cp(site,dist,{recursive:true});
 await fs.cp(site,path.join(dist,'play'),{recursive:true});
+// /play yalnızca oyuncu merkezinin ürettiği tek kullanımlık deniz sekmesiyle açılır.
+// Doğrudan /play/ ziyaretinde eski portal girişini göstermek yerine oyuncu merkezine dön.
+let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
+const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
+if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ güvenlik yönlendirmesi uygulanamadı.');
+const playEntryGuard = `<script>
+(function () {
+  var seaTab = new URLSearchParams(window.location.search).get('seaTab');
+  if (!seaTab || !seaTab.trim()) window.location.replace('/home/');
+})();
+</script>`;
+playEntry = playEntry.replace(gameBundleTag, playEntryGuard + '\\n' + gameBundleTag);
+await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 accountHtml = accountHtml.replace('href="/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön');
