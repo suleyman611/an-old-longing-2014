@@ -22,8 +22,10 @@
 - Yerel HTTP smoke testinde `/`, `/home/`, `/account/`, `/play/`, `/assets/...` ve `/account/app.js` istekleri HTTP 200 döndü.
 
 ## Tamamlanmamış / dış bağımlı parçalar
-- Kodda referans verilen 608 statik resim/veri dosyası kaynak klasörde bulunamadı.
+- Güncel denetimde 42 oyun JavaScript modülünde 599 benzersiz statik görsel/veri yolu bulundu; bu yolların 599'u kaynak klasörde eksik. Dinamik şablon yolları tahmin edilmedi.
 - Kritik `/map/maps.json`, `/map/islands.json`, `/map/maps52/islands.json`, `/atlas/fx-index.json`, `/atlas/ammo-index.json`, `/atlas/monster-pixijs-frames.json` dosyaları bulunamadı.
+- Dört ana ZIP arşivi karşılaştırıldı: iki FINAL arşivi aynı; FINAL, UPDATED sürümüne yalnızca mevcut `dist/` derleme çıktısını ekliyor, oyun kaynak görsellerini/harita verilerini artırmıyor.
+- `Vercel-Site/assets/` içinde 56 dosya (42 JS, 7 CSS, 7 font) var; site kaynak ağacında yalnızca favicon ve apple-touch-icon olmak üzere 2 gerçek raster görsel bulunuyor. Oyun sprite görselleri ile `map/` ve `atlas/` veri klasörleri arşivlerde yer almıyor.
 - Bu nedenle 1/1–20/1 haritalarının gerçek ada/deniz görselleri, NPC ve canavar sprite atlasları bu paketten tek başına eksiksiz üretilemiyor.
 - Gerçek oyun sunucusu adresi/protokolü ve oyun hesabıyla Supabase hesabı arasında doğrulanmış kimlik köprüsü yok. Statik HTTP testi, canlı giriş veya sunucuya bağlanma testi değildir.
 - Orijinal oyun ayarları ve ateş etme davranışı değiştirilmedi. Sağ tık hedef seçiminin kaynak kodda gerçekten bağlı olduğu ayrıca doğrulanmadı; mevcut metinler tek tık hedef seçimi ve çift tık/Attack düğmesiyle ateş akışını tarif ediyor.
