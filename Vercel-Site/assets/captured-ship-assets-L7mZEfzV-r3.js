@@ -75,7 +75,6 @@ async function Rf(o){
     }
     art=base+art;
    }
-   }
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="body" x2=".8" y2="1"><stop stop-color="hsl(${hue} 45% 68%)"/><stop offset="1" stop-color="hsl(${hue} 50% 25%)"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse cx="128" cy="221" rx="75" ry="12" fill="#001b29" opacity=".3" filter="url(#shadow)"/><g opacity="${opacity}" transform="translate(0 ${bob}) translate(0 ${(1-squash)*90}) scale(1 ${squash})">${art}</g></svg>`;
    const texture=await g.load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg));
    frames.push(new x({source:texture.source,frame:new f(0,0,256,256),orig:new f(0,0,256,256),trim:new f(0,0,256,256)}));
