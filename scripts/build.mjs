@@ -74,6 +74,21 @@ await rewrite(dist);
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 
+const requiredPresentationAssets = [
+  'favicon.ico','favicon.png','apple-touch-icon.png',
+  'assets/fonts/Cabin-Regular.ttf','assets/fonts/Cabin-SemiBold.ttf',
+  'assets/fonts/DejaVuSans.ttf','assets/fonts/DejaVuSans.woff2',
+  'assets/fonts/liberation-sans.ttf','assets/fonts/liberation-sans.woff2',
+  'assets/fonts/texgyrepagella-bold.otf'
+];
+const missingPresentationAssets=[];
+for (const rel of requiredPresentationAssets) {
+  if (!(await exists(path.join(dist,rel)))) missingPresentationAssets.push('/'+rel);
+}
+if (missingPresentationAssets.length) {
+  throw new Error('Yayın paketinde gerekli logo/font dosyaları eksik: '+missingPresentationAssets.join(', '));
+}
+
 const gameHtml = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const refs = new Set();
 for (const m of gameHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
