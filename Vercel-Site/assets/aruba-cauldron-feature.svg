@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" role="img" aria-labelledby="title desc">
+<title id="title">Aruba'nın deniz kazanı</title>
+<desc id="desc">Turkuaz alevler üzerinde duran, altın işlemeli koyu bronz bir korsan kazanı; çevresinde parlayan inci ve burç haritası parşömenleri.</desc>
+<defs>
+ <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163f52"/><stop offset=".55" stop-color="#071b2b"/><stop offset="1" stop-color="#020b17"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#54d9d1" stop-opacity=".42"/><stop offset="1" stop-color="#54d9d1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8b66e"/><stop offset=".35" stop-color="#76502b"/><stop offset=".7" stop-color="#30231c"/><stop offset="1" stop-color="#0e1820"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b2"/><stop offset=".35" stop-color="#c58b3e"/><stop offset=".72" stop-color="#69401f"/><stop offset="1" stop-color="#f0cf82"/></linearGradient>
+ <linearGradient id="potion" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8fff0"/><stop offset=".55" stop-color="#2cbab4"/><stop offset="1" stop-color="#116a82"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<ellipse cx="160" cy="120" rx="145" ry="108" fill="url(#halo)"/>
+<ellipse cx="160" cy="203" rx="91" ry="12" fill="#000" opacity=".6" filter="url(#shadow)"/>
+<g opacity=".8" fill="none" stroke="#70e6d8" stroke-width="4" stroke-linecap="round">
+ <path d="M111 177c-15-21 8-26 0-45-9-17 8-24 10-39 15 17 16 29 8 43 17-7 24-24 21-40 25 24 22 45 8 60 22-8 32-24 30-42 20 26 9 51-6 65" />
+</g>
+<g opacity=".6" fill="#70e6d8" filter="url(#glow)"><ellipse cx="160" cy="173" rx="56" ry="23"/></g>
+<g transform="translate(0 5)">
+ <path d="M92 91c-12 7-18 19-15 35l13 45c7 22 32 35 70 35s63-13 70-35l13-45c3-16-3-28-15-35-29-16-107-16-136 0Z" fill="url(#bronze)" stroke="#261a18" stroke-width="5"/>
+ <path d="M87 120c35 16 111 16 146 0" fill="none" stroke="#e1b969" stroke-width="5" opacity=".85"/>
+ <path d="M99 159c26 15 96 15 122 0" fill="none" stroke="#c08a43" stroke-width="3"/>
+ <path d="M100 95c28-14 92-14 120 0l12 18c-35 19-109 19-144 0Z" fill="#1a2630" stroke="url(#rim)" stroke-width="8"/>
+ <ellipse cx="160" cy="109" rx="72" ry="17" fill="#0b2a34" stroke="#f0ce83" stroke-width="4"/>
+ <ellipse cx="160" cy="109" rx="58" ry="11" fill="url(#potion)" opacity=".95"/>
+ <path d="M117 109c16-12 28 7 43-1s26-9 43 1" fill="none" stroke="#d4fff0" stroke-width="3" opacity=".9"/>
+ <path d="M101 135l-18 14m136-14 18 14" stroke="#f2d38b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M117 187l-9 15m95-15 9 15" stroke="#b98442" stroke-width="9" stroke-linecap="round"/>
+ <path d="M127 84l-8-14m74 14 8-14" stroke="#e7c37b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M160 74l-9-13 9-15 9 15Z" fill="#f1d58b" stroke="#694521" stroke-width="3"/>
+ <path d="M160 82v15" stroke="#f1d58b" stroke-width="3"/>
+ <path d="M112 130l-8 8m104-8 8 8" stroke="#ffe5a4" stroke-width="3" opacity=".8"/>
+</g>
+<g fill="#f4d58b" stroke="#69451f" stroke-width="2">
+ <circle cx="65" cy="136" r="13"/><circle cx="255" cy="136" r="13"/>
+ <circle cx="65" cy="136" r="5" fill="#dffcf2"/><circle cx="255" cy="136" r="5" fill="#dffcf2"/>
+</g>
+<g transform="translate(31 38) rotate(-13 28 20)">
+ <path d="M3 10 48 2l8 37-45 8Z" fill="#e9d49b" stroke="#80552b" stroke-width="3"/>
+ <path d="m13 18 29-5M15 26l25-5M17 34l16-3" stroke="#956b3e" stroke-width="2"/>
+ <path d="m31 15 5 7-6 5 7 6" fill="none" stroke="#3d746f" stroke-width="2"/>
+</g>
+<g transform="translate(233 36) rotate(12 26 22)">
+ <path d="M4 5h45v37H4Z" fill="#e9d49b" stroke="#80552b" stroke-width="3"/>
+ <path d="M26 11v25M13 23h26M17 14l18 18m0-18L17 32" stroke="#9a713c" stroke-width="2"/>
+ <circle cx="26" cy="23" r="5" fill="#3b7c80"/>
+</g>
+<g fill="#e6fff5">
+ <circle cx="81" cy="61" r="2.5"/><circle cx="239" cy="72" r="2"/><circle cx="47" cy="175" r="2"/><circle cx="274" cy="178" r="3"/><circle cx="198" cy="29" r="2"/>
+</g>
+<path d="M115 218h90" stroke="#caa15c" stroke-width="2" opacity=".8"/>
+</svg>
