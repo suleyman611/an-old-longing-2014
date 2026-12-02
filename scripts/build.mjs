@@ -31,15 +31,7 @@ auth = auth.replace('src="./app.js"','src="/account/app.js"').replace('href="/"'
 await fs.writeFile(path.join(dist,'index.html'),auth);
 await fs.writeFile(path.join(dist,'account/index.html'),auth.replace('src="/account/app.js"','src="./app.js"'));
 
-// Eski app.js davranışını dağıtım çıktısında düzelt: başarılı giriş/kayıt ve mevcut oturum ana sayfaya gider.
-const appPath = path.join(dist,'account/app.js');
-let app = await fs.readFile(appPath,'utf8');
-app = app.replaceAll('showSignedIn(data.user);', "showSignedIn(data.user);\n      window.location.assign('/home/');");
-app = app.replace(
-  'else if (data.session?.user) showSignedIn(data.session.user);',
-  "else if (data.session?.user) { showSignedIn(data.session.user); window.location.replace('/home/'); }"
-);
-await fs.writeFile(appPath,app);
+// account/app.js kendi içinde giriş ve mevcut oturum yönlendirmesini zaten yapıyor; kaynak dosya aynen korunur.
 
 // Oyuncu ana sayfası /home/ altında ayrı kalır.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
