@@ -54,9 +54,12 @@ jobs:
           if (!game.includes('/assets/')) throw new Error('Game entry does not reference root assets');
           console.log('Route smoke test passed: /, /account/, /home/, /play/.');
           NODE
-      - name: Upload build package
+      - name: Upload build package and verification report
         uses: actions/upload-artifact@v4
         with:
           name: an-old-longing-2014-dist
           path: dist/
           if-no-files-found: error
+      - name: Enforce complete playable game assets
+        if: always()
+        run: npm run verify:game-assets -- --strict
