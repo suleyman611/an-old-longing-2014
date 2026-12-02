@@ -189,6 +189,9 @@ const audit=[
 await fs.writeFile(path.join(dist,'INTEGRATION-ASSET-AUDIT.txt'),audit+'\n');
 
 const count = async d => (await Promise.all((await fs.readdir(d,{withFileTypes:true})).map(e=>e.isDirectory()?count(path.join(d,e.name)):1))).reduce((a,b)=>a+b,0);
+const placementMap = path.join(repoRoot,'GAME-ASSET-PLACEMENT-MAP.md');
+if (await exists(placementMap)) await fs.copyFile(placementMap,path.join(dist,'GAME-ASSET-PLACEMENT-MAP.md'));
+
 await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   'An Old Longing 2014',
   '/ = Giriş / Kayıt',
