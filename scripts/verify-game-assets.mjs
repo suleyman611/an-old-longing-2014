@@ -93,6 +93,27 @@ async function checkRuntimeBundle(spec) {
 }
 for (const spec of runtimeBundles) await checkRuntimeBundle(spec);
 
+// Validate the 2014 optional-artwork map extracted from the real runtime loader.
+// This is a path manifest only: it never fabricates missing textures or atlases.
+const optionalArtwork = await checkJson(sourcePath('/atlas/optional-artwork-manifest.json'), 'İsteğe bağlı oyun görseli manifesti');
+let optionalArtworkCount = 0;
+let optionalArtworkBundleCount = 0;
+if (optionalArtwork && Array.isArray(optionalArtwork.assets) && Array.isArray(optionalArtwork.bundles)) {
+  optionalArtworkCount = optionalArtwork.assets.length;
+  const mappedBundles = new Set(optionalArtwork.assets.map(item => item?.bundle).filter(Boolean));
+  const malformed = optionalArtwork.assets.filter(item => typeof item?.path !== 'string' || !item.path.startsWith('/') || typeof item?.bundle !== 'string' || !item.bundle.startsWith('/boot/sea-textures-'));
+  add('İsteğe bağlı görsel yolu eşlemesi', malformed.length === 0 && optionalArtwork.assetCount === optionalArtworkCount,
+    optionalArtworkCount + ' gerçek runtime yolu; ' + malformed.length + ' hatalı kayıt');
+  for (const bundle of mappedBundles) {
+    if (await exists(sourcePath(bundle))) optionalArtworkBundleCount++;
+    else missing.push(bundle);
+  }
+  add('İsteğe bağlı görsel paketleri', optionalArtworkBundleCount === mappedBundles.size,
+    optionalArtworkBundleCount + '/' + mappedBundles.size + ' sea-textures paketi mevcut');
+} else {
+  add('İsteğe bağlı görsel yolu eşlemesi', false, 'Manifest assets/bundles dizileri okunamadı');
+}
+
 for (const ref of requiredJson) await checkJson(sourcePath(ref), ref);
 for (const ref of requiredKraken) {
   const file = sourcePath(ref);
