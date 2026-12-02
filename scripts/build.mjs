@@ -24,26 +24,6 @@ await fs.mkdir(dist,{recursive:true});
 await fs.cp(site,dist,{recursive:true});
 await fs.cp(site,path.join(dist,'play'),{recursive:true});
 
-// Materialize the deterministic classic map set into individual runtime files.
-// The source index keeps the repository compact; the game still receives its
-// native /map/<name>.json paths and the same 52 map identifiers.
-const proceduralMapIndexPath=path.join(site,'map','procedural-maps.json');
-if(await exists(proceduralMapIndexPath)){
-  const proceduralMapIndex=JSON.parse(await fs.readFile(proceduralMapIndexPath,'utf8'));
-  const mapRoots=[path.join(dist,'map'),path.join(dist,'play','map')];
-  for(const mapRoot of mapRoots){
-    await fs.mkdir(mapRoot,{recursive:true});
-    for(const [mapName,mapData] of Object.entries(proceduralMapIndex.maps||{})){
-      if(!/^[0-9]{1,2}-[0-9]{1,2}$/.test(mapName)) throw new Error('Geçersiz prosedürel harita adı: '+mapName);
-      await fs.writeFile(path.join(mapRoot,mapName+'.json'),JSON.stringify(mapData));
-    }
-    const maps52=path.join(mapRoot,'maps52');
-    await fs.mkdir(maps52,{recursive:true});
-    const islandDb=path.join(mapRoot,'islands.json');
-    if(await exists(islandDb)) await fs.copyFile(islandDb,path.join(maps52,'islands.json'));
-  }
-}
-
 // Oyun sekmesini her durumda bu dağıtımın kendi /play/ adresinde aç.
 // Eski/harici GAME_CONFIG.gameUrl değerleri yeni portalı başka siteye taşıyamaz.
 const gameBundlePath = path.join(dist,'assets/index-rjvsJT9h-r3.js');
