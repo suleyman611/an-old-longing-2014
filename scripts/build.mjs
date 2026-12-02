@@ -85,6 +85,59 @@ for (const m of gameHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
 }
 const missing=[];
 for (const ref of refs) if (!(await exists(path.join(dist,ref.replace(/^\/+/,''))))) missing.push(ref);
+// Audit every game JS chunk for literal image/data paths, not just HTML script tags.
+const assetRefs = new Set();
+const jsFiles = [];
+async function collectJs(dir) {
+  for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
+    const file=path.join(dir,entry.name);
+    if (entry.isDirectory()) await collectJs(file);
+    else if (entry.isFile() && entry.name.endsWith('.js')) jsFiles.push(file);
+  }
+}
+await collectJs(path.join(site,'assets'));
+const assetPattern = /(["'`])((?:\\/assets\\/|\\/map\\/|\\/atlas\\/)[^"'`\\r\\n]*?\\.(?:png|jpe?g|webp|gif|json|svg|mp3|ogg|wav|avif|woff2?|ttf|otf))\\1/gi;
+for (const file of jsFiles) {
+  const source=await fs.readFile(file,'utf8');
+  for (const match of source.matchAll(assetPattern)) {
+    const ref=match[2].split('?')[0];
+    if (!ref.includes('${') && !ref.includes('..')) assetRefs.add(ref);
+  }
+}
+const missingAssets=[];
+for (const ref of assetRefs) if (!(await exists(path.join(site,ref.replace(/^\\/+/,''))))) missingAssets.push(ref);
+missingAssets.sort();
+const criticalData=[
+  '/map/maps.json','/map/islands.json','/map/maps52/islands.json',
+  '/atlas/fx-index.json','/atlas/ammo-index.json','/atlas/monster-pixijs-frames.json'
+];
+const missingCritical=criticalData.filter(ref=>!(await exists(path.join(site,ref.replace(/^\\/+/,'')))));
+async function countImages(dir) {
+  let n=0;
+  for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
+    const file=path.join(dir,entry.name);
+    if (entry.isDirectory()) n+=await countImages(file);
+    else if (/\\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(entry.name)) n++;
+  }
+  return n;
+}
+const imageCount=await countImages(site);
+const audit=[
+  'An Old Longing 2014 — Oyun varlıkları denetimi',
+  `Kaynak site dosyası: ${await count(site)}`,
+  `Kaynak sitedeki gerçek görsel dosyası: ${imageCount}`,
+  `JS modüllerinde benzersiz statik görsel/veri yolu: ${assetRefs.size}`,
+  `Kaynakta bulunamayan statik görsel/veri yolu: ${missingAssets.length}`,
+  `Eksik kritik harita/atlas verisi: ${missingCritical.length}/${criticalData.length}`,
+  '',
+  'Eksik dosyalar sahte görsel veya boş JSON ile doldurulmadı.',
+  'Dinamik şablon yolları tahmin edilmedi; yalnızca kodda açıkça yazılı statik yollar denetlendi.',
+  '',
+  'Eksik kritik harita/atlas dosyaları:',...missingCritical,
+  '',
+  'Bulunamayan statik dosya yolları:',...missingAssets
+].join('\\n');
+await fs.writeFile(path.join(dist,'INTEGRATION-ASSET-AUDIT.txt'),audit+'\\n');
 const count = async d => (await Promise.all((await fs.readdir(d,{withFileTypes:true})).map(e=>e.isDirectory()?count(path.join(d,e.name)):1))).reduce((a,b)=>a+b,0);
 await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   'An Old Longing 2014',
@@ -101,5 +154,5 @@ console.log(`Kaynak: ${projectRoot}`);
 console.log(`Çıktı: ${dist}`);
 console.log('Ekranlar: / (Giriş/Kayıt), /home/ (Ana Sayfa), /play/ (Oyun)');
 console.log(`Yayınlanan dosya: ${await count(dist)}`);
-console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);
+console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);\nconsole.log(`Oyun JS modülleri: ${jsFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);\nconsole.log(`Kritik harita/atlas dosyaları eksik: ${missingCritical.length}/${criticalData.length}`);
 if (missing.length) console.warn('Eksik yerel HTML referansları: '+missing.join(', '));
