@@ -38,18 +38,12 @@ if (gameBundle.includes(configuredGameUrl)) {
   await fs.writeFile(gameBundlePath,gameBundle);
 }
 // /play yalnızca oyuncu merkezinin ürettiği tek kullanımlık deniz sekmesiyle açılır.
-// Doğrudan /play/ ziyaretinde eski portal girişini göstermek yerine oyuncu merkezine dön.
+// /play/ doğrudan mevcut portal girişini gösterir; deniz oturumu oyun içi el sıkışmayla açılır.
 let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
-if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ güvenlik yönlendirmesi uygulanamadı.');
-const playEntryGuard = `<script>
-(function () {
-  var seaTab = new URLSearchParams(window.location.search).get('seaTab');
-  // Yalnızca portalın ürettiği nonce biçimindeki sekme anahtarları oyunu başlatabilir.
-  if (!seaTab || !/^[A-Za-z0-9_-]{16,80}$/.test(seaTab)) window.location.replace('/home/');
-})();
-</script>`;
-playEntry = playEntry.replace(gameBundleTag, playEntryGuard + '\n' + gameBundleTag);
+if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ portalı korunamadı.');
+// /play/ doğrudan mevcut klasik oyun portalını açar. Portalın kendi seaTab
+// nonce + sunucu bileti akışı, gerçek deniz haritasına girişte çalışır.
 await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
@@ -123,8 +117,8 @@ if (!builtGameBundle.includes('new URL("/play/",location.origin)')) {
 if (builtGameBundle.includes(configuredGameUrl)) {
   throw new Error('Eski/harici oyun adresi hâlâ oyun başlatma kodunda bulunuyor.');
 }
-if (!gameHtml.includes("^[A-Za-z0-9_-]{16,80}$")) {
-  throw new Error('/play/ oturum anahtarı doğrulaması eksik.');
+if (gameHtml.includes("^[A-Za-z0-9_-]{16,80}$")) {
+  throw new Error('/play/ doğrudan portal girişini engelleyen eski yönlendirme hâlâ mevcut.');
 }
 const refs = new Set();
 for (const m of gameHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
@@ -186,7 +180,7 @@ for (const ref of missingAssets) {
   missingByRoot[rootName]=(missingByRoot[rootName] || 0)+1;
 }
 const criticalData=[
-  '/map/maps.json','/map/islands.json','/map/maps52/islands.json',
+  '/map/maps.json','/map/islands.json','/map/maps52/islands.json','/map/procedural-maps.json',
   '/atlas/fx-index.json','/atlas/ammo-index.json','/atlas/monster-pixijs-frames.json'
 ];
 const missingCritical=[];
@@ -235,8 +229,8 @@ await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   '/home/ = Ana Sayfa / Oyuncu Merkezi',
   '/play/ = Oyun Ekranı',
   'Başarılı girişten sonra /home/ açılır.',
-  'Oyunu Başlat /play/ adresini yeni sekmede açar; ana sayfa açık kalır.',
-  'Gerçek zamanlı oyun için uyumlu oyun sunucusu gereklidir.'
+  'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
+  'Deniz haritasına giriş, mevcut portalın seaTab nonce ve sunucu bileti akışıyla yapılır. Gerçek zamanlı oyun için uyumlu oyun sunucusu gereklidir.'
 ].join('\n')+'\n');
 const publishedCount = await count(dist);
 
