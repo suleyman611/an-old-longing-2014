@@ -98,11 +98,14 @@ for (const spec of runtimeBundles) await checkRuntimeBundle(spec);
 
 const shipRuntime = await fs.readFile(sourcePath('/assets/captured-ship-assets-L7mZEfzV-r3.js'), 'utf8').catch(() => '');
 const mapRuntime = await fs.readFile(sourcePath('/assets/map-scene-DBS7AyKl-r3.js'), 'utf8').catch(() => '');
+const shipLibraryRuntime = await fs.readFile(sourcePath('/assets/ship-library-CFTnIAT2-r3.js'), 'utf8').catch(() => '');
 const proceduralShipsReady = shipRuntime.includes('function he(') && shipRuntime.includes('data:image/svg+xml') && shipRuntime.includes('views=[-45,0,45,180]');
-const proceduralCreaturesReady = shipRuntime.includes('async function Rf') && shipRuntime.includes('proceduralFallback:!0') && shipRuntime.includes('Object.keys(A)') && shipRuntime.includes('clips:{ranges,frames,anchor:[.5,.62],fpsMin:8,fpsMax:12}');
+const proceduralShipAnimationReady = shipRuntime.includes('async function Sf(') && shipRuntime.includes('directions.push(frames)') && shipLibraryRuntime.includes('async loadProceduralShip(') && shipLibraryRuntime.includes('a.startsWith("ship_")');
+const proceduralCreaturesReady = shipRuntime.includes('async function Rf') && shipRuntime.includes('proceduralFallback:!0') && shipRuntime.includes('new Set(Object.keys(A))') && shipRuntime.includes('return Rf(s)') && shipRuntime.includes('clips:{ranges,frames,anchor:[.5,.62],fpsMin:8,fpsMax:12}');
 const proceduralCreatureStatesReady = ['emerge','idle','attack','shoot','dive','die'].every(state => shipRuntime.includes('"' + state + '"')) && shipRuntime.includes('tentacleFrameCount:tentacle?23:void 0');
 const proceduralMapsReady = mapRuntime.includes('data:image/svg+xml') && mapRuntime.includes('isl-') && mapRuntime.includes('editorVisuals');
-add('584 gemi için özgün, ID tabanlı animasyonlu SVG yedeği', proceduralShipsReady, proceduralShipsReady ? 'Her gemi kimliğinden kararlı gövde/renk ve 4 yönlü görünüm üretiliyor' : 'Gemi SVG yedek üreticisi bulunamadı');
+add('Gemi kimlikleri için SVG yön yedeği', proceduralShipsReady, proceduralShipsReady ? 'Gemi kimliğinden kararlı gövde ve 4 yönlü görünüm üretiliyor' : 'Gemi SVG yedek üreticisi bulunamadı');
+add('Gemi hareket ve yön animasyonu', proceduralShipAnimationReady, proceduralShipAnimationReady ? 'Gemi başına tembel yüklenen 4 yön × 6 kare Pixi animasyonu; eksik atlaslarda fallback' : 'Gemi animasyon klibi veya yükleyici bağlantısı eksik');
 add('20 canavar ve Kraken için animasyonlu SVG yedeği', proceduralCreaturesReady, proceduralCreaturesReady ? 'Canavarlar ve Kraken için Pixi klip kareleri üretiliyor' : 'Canavar/Kraken yedek üreticisi veya klip yapısı bulunamadı');
 add('Canavar durum animasyonları ve 23 kare Kraken dokunacı', proceduralCreatureStatesReady, proceduralCreatureStatesReady ? 'emerge/idle/attack/shoot/dive/die klipleri ve 23 karelik dokunaç döngüsü tanımlı' : 'Durum klipleri veya 23 karelik dokunaç yedeği eksik');
 add('52 harita için deniz ve ada SVG yedeği', proceduralMapsReady, proceduralMapsReady ? 'Eksik harita/ada/deniz dosyalarında özgün desenli görseller ve harita başına ada yerleşimi üretiliyor' : 'Harita/ada/deniz yedek üreticisi bulunamadı');
@@ -305,9 +308,9 @@ const report = [
 ].join('\n') + '\n';
 
 console.log(report);
-console.log('Strict fallback gate:', JSON.stringify({strict, inventoryCount, invalidCount: uniqueInvalid.length, proceduralShipsReady, proceduralCreaturesReady, proceduralCreatureStatesReady, proceduralMapsReady}));
+console.log('Strict fallback gate:', JSON.stringify({strict, inventoryCount, invalidCount: uniqueInvalid.length, proceduralShipsReady, proceduralShipAnimationReady, proceduralCreaturesReady, proceduralCreatureStatesReady, proceduralMapsReady}));
 if (await exists(dist)) await fs.writeFile(path.join(dist, 'GAME-PLAYABILITY-REPORT.txt'), report);
-if (strict && (uniqueInvalid.length || inventoryCount !== 584 || !proceduralShipsReady || !proceduralCreaturesReady || !proceduralCreatureStatesReady || !proceduralMapsReady)) {
+if (strict && (uniqueInvalid.length || inventoryCount !== 584 || !proceduralShipsReady || !proceduralShipAnimationReady || !proceduralCreaturesReady || !proceduralCreatureStatesReady || !proceduralMapsReady)) {
   console.error('STRICT GAME ASSET GATE FAILED: gerçek oyun kaynakları eksik veya doğrulanmamış.');
   process.exitCode = 1;
 }
