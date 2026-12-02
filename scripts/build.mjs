@@ -70,7 +70,7 @@ if (!(await exists(portalModulePath)) || !(await exists(portalStylePath))) {
   throw new Error('Özgün portalın menü/arayüz modülü veya stilleri dağıtımda eksik.');
 }
 const portalModule = await fs.readFile(portalModulePath,'utf8');
-for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Haberler','Öneriler']) {
+for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler']) {
   if (!portalModule.includes(label)) throw new Error('Özgün portal menü/içerik kaynağı eksik: '+label);
 }
 await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'home/index.html'));
