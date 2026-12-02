@@ -110,3 +110,18 @@ Beş yüklenmiş ZIP doğrudan açılarak dosya adları ve gerçek dosya uzantı
 `ship-unverified.json` içinde 584 envanter kaydı ve toplam 21.942 olarak bildirilen `sourceFrameCount` metaverisi var. Ancak bu sayı kare görsellerinin pakette bulunduğunu göstermez: beş arşivdeki 584 `preview` yolunun hiçbiri mevcut değil. `playable:true` olarak işaretli tek kayıt `ship_searetro_7_single` olup onun da `/assets/ships/design/ship_searetro_7_single.png` önizleme dosyası yok. Bu nedenle 584 kaydın tamamı oynanabilir olarak sunulamaz.
 
 Bu bulgular doğrultusunda `scripts/verify-game-assets.mjs` gerçek yükleyici yollarını, Kraken'in alternatif dokunaç yüklemesini, JSON ve görsel dosyası imzalarını denetleyecek şekilde güncellendi. Katı CI kapısı, gerçek kaynaklar gelene kadar başarısız kalır; normal derleme ve ekran rotası testleri ayrı çalışır.
+
+
+## Derlenmiş paketlerde bulunan animasyon çalışma kodu (ayrı doğrulama)
+
+Güncel `Vercel-Site/assets` derlenmiş JS paketleri ayrıca tarandı. Bu paketlerde gerçek çalışma kodu ve varlık referansları mevcuttur:
+
+- `captured-ship-assets-*.js`: 19 normal canavar adı, dört yön/sütun üzerinden kare toplama, Kraken `boss_600` gövde ve `boss_602` dokunaç clip yükleyicisi; ayrıca 23 kareli `Tentacle.png` yedeği.
+- `ship-library-*.js`: gemi atlas kütüphanesi, gemi/enkaz/nesne kare metaverileri.
+- `game-assets-*.js`: mermi, savaş, kritik vuruş, Kraken mermisi/etkisi, tamir ve yeniden doldurma animasyonlarının yükleme referansları.
+- `optional-effect-assets-*.js`: çok sayıda efekt karesinin `/boot/sea-textures-*.json` atlas paketlerine eşlenmesi.
+- `map-scene-*.js`: su dokusu, ada görselleri ve harita JSON yükleme kodu.
+
+Bu bulgu önceki “animasyon sistemi/kodu yok” şeklinde yorumlanmamalıdır: animasyon oynatma ve yükleme kodu derlenmiş paketlerde vardır. Ancak Git ağacında bu kodların çağırdığı `/boot/sea-textures-*.json`, `/atlas/*`, `/map/*` ve tekil sprite görselleri bulunmuyor. Kodun varlığı kaynak karelerin veya atlas paketlerinin varlığı değildir. Bu nedenle animasyon motoru korunur; eksik doku ve harita dosyaları tamamlanmadan gerçek gemi/canavar animasyonunun ekranda oynadığı doğrulanamaz.
+
+CI doğrulayıcısı artık bu derlenmiş çalışma paketlerinin beklenen kod imzalarını da ayrı kontrol eder; “animasyon yükleyici kodu var” ile “animasyon görsel kaynağı var” sonuçlarını birbirine karıştırmaz.
