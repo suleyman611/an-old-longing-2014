@@ -1802,7 +1802,7 @@ var Ql=Object.defineProperty;var ed=(a,t,e)=>t in a?Ql(a,t,{enumerable:!0,config
           </div>
         </div>
         <div class="head-row">
-          <button type="button" class="head-link head-start" id="play" title="${i(P("Deniz haritasını aç",se))}">${xc(M,l)}<span><b>Oyunu Başlat</b><small>buraya tıkla <i aria-hidden="true">›</i></small></span></button>
+          <button type="button" class="head-link head-start" id="play" title="${i(P("Sunucuya bağlan ve deniz haritasını aç",se))}" aria-label="${i(P("Oyunu Başlat: sunucuya bağlan ve deniz haritasını aç",se))}">${xc(M,l)}<span><b>Oyunu Başlat</b><small>Sunucuya bağlan <i aria-hidden="true">›</i></small></span></button>
           <div class="head-logo"><img class="head-logo-art" src="/favicon.png" alt="An Old Longing 2014" width="256" height="256"></div>
           <button type="button" class="head-link head-aruba" id="aruba-quick" title="${i(P("Aruba Kazanı (Mojo)",se))}" aria-label="${i(P("Aruba Kazanı ve Bonus Haritaları aç",se))}"><span><b>Aruba Kazanı</b><small>Mojo ve bonus haritalar <i aria-hidden="true">›</i></small></span><img class="head-cauldron-art" src="/assets/aruba-cauldron-feature.svg" alt="" width="160" height="112" loading="eager"></button>
         </div>
