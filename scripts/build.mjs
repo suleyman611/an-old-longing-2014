@@ -63,7 +63,7 @@ await fs.writeFile(path.join(dist,'account/index.html'),auth.replace('src="/acco
 // kendi menüleri, hesap alanı, tersane ve oyun başlatma akışı çalışır.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
 const nativeHomeHtml = await fs.readFile(path.join(nativeHome,'index.html'),'utf8');
-if (!nativeHomeHtml.includes('id="home"') || !nativeHomeHtml.includes('/assets/index-rjvsJT9h-r3.js')) {
+if (!nativeHomeHtml.includes('id="seo-prerender"') || !nativeHomeHtml.includes('/assets/index-rjvsJT9h-r3.js') || !nativeHomeHtml.includes('/home/home-auth.js')) {
   throw new Error('Özgün oyun ana sayfası doğrulanamadı; /home/ için yeni bir sayfa üretilmedi.');
 }
 await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'home/index.html'));
