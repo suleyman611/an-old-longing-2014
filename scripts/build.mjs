@@ -1,66 +1,51 @@
-import { cp, mkdir, rm, access } from 'node:fs/promises';
+import { access, cp, mkdir, rm } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 
 const root = process.cwd();
 const out = resolve(root, 'dist');
 
 async function exists(path) {
-  try {
-    await access(path);
-    return true;
-  } catch {
-    return false;
-  }
+  try { await access(path); return true; }
+  catch { return false; }
 }
 
-// Her derlemede yalnÄ±zca Ã¶nceki Ã§Ä±ktÄ± klasÃ¶rÃ¼nÃ¼ temizle.
+// Start from a clean static output directory.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
+// The supplied project stores its published homepage and static assets here.
 const siteDir = resolve(root, 'Vercel-Site');
-const newSiteDir = resolve(root, 'New-Site');
-const accountDir = resolve(root, 'account');
-const gameDir = resolve(root, 'game');
-
-let hasSite = false;
-
-// Mevcut yayÄ±nlanmÄ±ÅŸ siteyi kÃ¶ke kopyala; oyun dosyalarÄ±na dokunma.
-if (await exists(siteDir)) {
+if (await exists(join(siteDir, 'index.html'))) {
   await cp(siteDir, out, { recursive: true });
-  hasSite = true;
-} else if (await exists(join(newSiteDir, 'index.html'))) {
-  // Vercel-Site yoksa yeni ana sayfayÄ± kÃ¶k sayfa olarak kullan.
-  await cp(join(newSiteDir, 'index.html'), join(out, 'index.html'));
-  hasSite = true;
+} else if (await exists(join(root, 'index.html'))) {
+  // Also support repositories where the static site is already at the root.
+  await cp(root, out, {
+    recursive: true,
+    filter: (source) => {
+      const rel = source.slice(root.length + 1).replaceAll('\\', '/');
+      return rel !== 'dist' && !rel.startsWith('dist/') && rel !== 'node_modules' && !rel.startsWith('node_modules/') && rel !== '.git' && !rel.startsWith('.git/');
+    }
+  });
+} else {
+  throw new Error('Ana sayfa bulunamadı: Vercel-Site/index.html veya kök index.html gerekli.');
 }
 
-// Yeni marka ana sayfasÄ± varsa yalnÄ±zca ana sayfayÄ± ve config dosyasÄ±nÄ± gÃ¼ncelle.
-if (await exists(join(newSiteDir, 'index.html'))) {
-  await cp(join(newSiteDir, 'index.html'), join(out, 'index.html'));
-  if (await exists(join(newSiteDir, 'config.js'))) {
-    await cp(join(newSiteDir, 'config.js'), join(out, 'config.js'));
-  }
-  hasSite = true;
-}
-
-// Ãœyelik portalÄ± isteÄŸe baÄŸlÄ±dÄ±r; klasÃ¶r yoksa derleme durmaz.
-if (await exists(accountDir)) {
+// Keep account registration, confirmation and password-reset pages together.
+const accountDir = resolve(root, 'account');
+if (await exists(join(accountDir, 'index.html'))) {
   await cp(accountDir, join(out, 'account'), { recursive: true });
+} else {
+  console.warn('UYARI: account/index.html bulunamadı; hesap portalı yayın çıktısına eklenmedi.');
 }
 
-// Oyun klasÃ¶rÃ¼ yalnÄ±zca gerÃ§ekten depoda varsa /play adresine yayÄ±nlanÄ±r.
-// Eksik game klasÃ¶rÃ¼ artÄ±k ENOENT hatasÄ± oluÅŸturmaz.
-if (await exists(gameDir)) {
-  await cp(gameDir, join(out, 'play'), { recursive: true });
+// Never silently deploy a 404-only output.
+if (!(await exists(join(out, 'index.html')))) {
+  throw new Error('Derleme hatası: dist/index.html oluşturulamadı.');
+}
+if (await exists(join(accountDir, 'index.html')) && !(await exists(join(out, 'account', 'index.html')))) {
+  throw new Error('Derleme hatası: dist/account/index.html oluşturulamadı.');
 }
 
-if (!hasSite) {
-  throw new Error(
-    'YayÄ±nlanacak site bulunamadÄ±. Depo kÃ¶kÃ¼nde Vercel-Site/ veya New-Site/index.html bulunmalÄ±.'
-  );
-}
-
-console.log('Build complete: dist/ hazÄ±r.');
-console.log(`Ana site: ${join(out, 'index.html')}`);
-console.log(`Hesap portalÄ±: ${(await exists(join(out, 'account'))) ? 'eklendi' : 'yok, atlandÄ±'}`);
-console.log(`Oyun: ${(await exists(join(out, 'play'))) ? '/play adresine eklendi' : 'game/ klasÃ¶rÃ¼ yok, atlandÄ±'}`);
+console.log('Build complete.');
+console.log('Homepage: dist/index.html');
+console.log(`Account portal: ${(await exists(join(out, 'account', 'index.html'))) ? 'dist/account/index.html' : 'not included'}`);
