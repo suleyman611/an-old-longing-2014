@@ -43,6 +43,7 @@ await fs.copyFile(path.join(home,'home-auth.js'),path.join(dist,'home/home-auth.
 const config = `window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
   websiteUrl: '/',
+  homeUrl: '/home/',
   accountUrl: '/account/',
   gameUrl: '/play/',
   gameSocketUrl: '',
