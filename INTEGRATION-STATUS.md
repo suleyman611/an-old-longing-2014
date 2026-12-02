@@ -22,6 +22,8 @@
 - Oyun metinlerinde denizde bir noktaya tıklayınca geminin oraya seyretmesi ve hedefe tıklama/ateş akışı anlatılıyor.
 
 ## Derleme ve yerel HTTP doğrulaması
+- `scripts/build.mjs`, derlemeyi `.dist-staging` dizininde tamamlar; başarılı doğrulamadan sonra `dist/` ile değiştirir. Derleme hata verirse önceki `dist/` korunur.
+- `.github/workflows/build.yml`, Node.js 22 ile sözdizimi, derleme ve dört ayrı ekranın yayın dosyalarını otomatik kontrol eder; başarılı çıktıyı Actions artifact olarak saklar.
 - `npm run build` başarılı.
 - `node --check build.mjs`, `node --check scripts/dev.mjs`, `node --check account/app.js` başarılı.
 - Yerel HTTP smoke testinde `/`, `/home/`, `/account/`, `/play/`, `/assets/...` ve `/account/app.js` istekleri HTTP 200 döndü.
