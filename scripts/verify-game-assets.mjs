@@ -8,39 +8,65 @@ const dist = path.join(root, 'dist');
 const readJson = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 const exists = async file => { try { await fs.access(file); return true; } catch { return false; } };
 const missing = [];
+const unplayable = [];
 const checks = [];
 const add = (name, ok, detail='') => checks.push({name, ok, detail});
 
 const manifestPath = path.join(site, 'ship-unverified.json');
 let ships = [];
 if (await exists(manifestPath)) {
-  ships = await readJson(manifestPath);
-  add('Gemi envanteri', Array.isArray(ships) && ships.length > 0, Array.isArray(ships) ? ships.length+' kayıt' : 'JSON dizi değil');
+  try {
+    ships = await readJson(manifestPath);
+    add('Gemi/varlık envanteri', Array.isArray(ships) && ships.length > 0, Array.isArray(ships) ? ships.length+' kayıt' : 'JSON dizi değil');
+  } catch (error) {
+    add('Gemi/varlık envanteri', false, 'Geçersiz JSON: '+error.message);
+    missing.push('/ship-unverified.json :: geçersiz JSON');
+  }
 } else {
-  add('Gemi envanteri', false, 'Vercel-Site/ship-unverified.json yok');
+  add('Gemi/varlık envanteri', false, 'Vercel-Site/ship-unverified.json yok');
+  missing.push('/ship-unverified.json');
 }
 
-let playable = 0;
-let shipSheets = 0;
+let descriptorCount = 0;
+let explicitlyPlayable = 0;
+let validPlayable = 0;
 for (const item of ships) {
-  const id = item.sprite;
-  if (!id) continue;
+  const id = item?.sprite;
+  if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) {
+    unplayable.push(String(id ?? '(sprite kimliği yok)')+' — güvenli/geçerli sprite kimliği yok');
+    continue;
+  }
+  if (item.playable !== true) {
+    unplayable.push(id+' — envanter kaydı playable:true olarak doğrulanmamış');
+    continue;
+  }
+  explicitlyPlayable++;
   const sheetPath = path.join(site, 'assets', 'har-light', 'ships', 'ship_'+id+'.json');
-  if (!(await exists(sheetPath))) { missing.push('/assets/har-light/ships/ship_'+id+'.json'); continue; }
+  if (!(await exists(sheetPath))) {
+    missing.push('/assets/har-light/ships/ship_'+id+'.json');
+    unplayable.push(id+' — animasyon JSON dosyası eksik');
+    continue;
+  }
   try {
     const sheet = await readJson(sheetPath);
     const animation = sheet.animations?.['har_ship_'+id];
     if (!Array.isArray(animation) || animation.length === 0) {
       missing.push('/assets/har-light/ships/ship_'+id+'.json :: animations.har_ship_'+id);
+      unplayable.push(id+' — beklenen animasyon dizisi yok');
       continue;
     }
-    shipSheets++;
-    playable++;
+    descriptorCount++;
+    // A descriptor alone is not proof that the referenced textures, directions,
+    // frame sequence and runtime behavior work. Keep this as a separate count.
+    validPlayable++;
   } catch (error) {
     missing.push('/assets/har-light/ships/ship_'+id+'.json :: geçersiz JSON ('+error.message+')');
+    unplayable.push(id+' — JSON okunamadı');
   }
 }
-add('Gerçek gemi animasyon atlasları', shipSheets === ships.length, shipSheets+'/'+ships.length+' gemi JSON atlası ve animasyon dizisi doğrulandı');
+add('Oynatılabilir olarak işaretlenmiş envanter kaydı', explicitlyPlayable === ships.length, explicitlyPlayable+'/'+ships.length+' kayıt playable:true');
+add('Gemi animasyon JSON tanımı', descriptorCount === ships.length && ships.length > 0, descriptorCount+'/'+ships.length+' beklenen JSON animasyon tanımı doğrulandı');
+add('Gerçek oynatılabilirlik kanıtı', false, 'JSON varlığı tek başına kare görsellerini, yönleri ve oyun içi animasyonu kanıtlamaz; görsel/runtime testi ayrıca gerekir');
 
 const critical = [
   '/map/maps.json',
@@ -71,6 +97,7 @@ if (await exists(monsterMetaPath)) {
     add('Canavar atlas görselleri', names.length > 0 && monsterCount === names.length, monsterCount+'/'+names.length+' atlas görseli mevcut');
   } catch (error) {
     add('Canavar atlas metaverisi', false, error.message);
+    missing.push('/atlas/monster-pixijs-frames.json :: geçersiz JSON');
   }
 } else {
   add('Canavar atlas görselleri', false, 'Kare metaverisi eksik');
@@ -82,23 +109,34 @@ for (const name of ['KrakenBoss.json','KrakenBoss.webp','KrakenTentacle.json','K
   if (!ok) missing.push('/atlas/monster-sheets/'+name);
 }
 
+const uniqueMissing = [...new Set(missing)];
 const lines = [
   'AN OLD LONGING 2014 — OYNATILABİLİRLİK KONTROLÜ',
-  'Bu rapor kaynak dosyaların gerçekten varlığını ve beklenen yapısını doğrular.',
+  'Envanter kaydı, JSON tanımı ve gerçek oynatılabilirlik birbirinden ayrı değerlendirilir.',
+  'Bir JSON dosyasının bulunması, sprite karelerinin/yönlerinin veya oyun içi animasyonun çalıştığını kanıtlamaz.',
   'Eksik öğeler oynatılabilir olarak işaretlenmez; sahte kare veya boş atlas üretilmez.',
   '',
-  ...checks.map(c => (c.ok ? '[OK] ' : '[EKSİK] ')+c.name+(c.detail ? ' — '+c.detail : '')),
+  ...checks.map(c => (c.ok ? '[OK] ' : '[EKSİK/DOĞRULANMADI] ')+c.name+(c.detail ? ' — '+c.detail : '')),
   '',
-  'Gemi envanteri: '+ships.length,
-  'Gerçek gemi animasyon atlası doğrulanan: '+playable,
-  'Eksik/bozuk kaynak yolu: '+missing.length,
+  'Envanter kaydı: '+ships.length,
+  'playable:true olarak işaretlenmiş: '+explicitlyPlayable,
+  'JSON animasyon tanımı doğrulanan: '+descriptorCount,
+  'Gerçek oynatılabilirliği kanıtlanan: 0 (otomatik dosya kontrolü bunu tek başına kanıtlayamaz)',
+  'Oynatılabilir olmadığı/doğrulanmadığı için listelenen kayıt: '+unplayable.length,
+  'Eksik/bozuk kaynak yolu: '+uniqueMissing.length,
+  '',
+  'Oynatılabilirliği doğrulanmayan ilk 100 kayıt:',
+  ...(unplayable.length ? unplayable.slice(0,100).map(x => '- '+x) : ['- Yok']),
   '',
   'Eksik veya bozuk yollar:',
-  ...(missing.length ? [...new Set(missing)].map(x => '- '+x) : ['- Yok']),
+  ...(uniqueMissing.length ? uniqueMissing.map(x => '- '+x) : ['- Yok']),
   '',
-  'Not: JSON atlasının varlığı tek başına oyunda oynatılabilirliği kanıtlamaz; tüm kare görselleri, yönler ve runtime bağlantıları ayrıca doğrulanmalıdır.'
+  'Not: Gerçek oynatılabilirlik için kaynak kareler, yönler, animasyon sırası, runtime yüklemesi ve oyun içi görsel test gerekir.'
 ];
 const report = lines.join('\n')+'\n';
 console.log(report);
 if (await exists(dist)) await fs.writeFile(path.join(dist, 'GAME-PLAYABILITY-REPORT.txt'), report);
-if (process.argv.includes('--strict') && missing.length) process.exitCode = 1;
+if (process.argv.includes('--strict') && (uniqueMissing.length > 0 || unplayable.length > 0 || ships.length === 0)) {
+  console.error('STRICT GAME ASSET GATE FAILED: eksik veya doğrulanmamış oyun varlıkları var.');
+  process.exitCode = 1;
+}
