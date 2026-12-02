@@ -1,10 +1,10 @@
-// An Old Longing 2014 site configuration.
+// Yeni site/sunucu bilgileri. Kendi domain ve API adreslerini buraya gir.
 window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
-  websiteUrl: 'https://an-old-longing-2014.vercel.app/',
+  websiteUrl: 'https://YOUR-NEW-DOMAIN.example',
   accountUrl: '/account/',
   launcherDownloadUrl: '#launcher-download',
   communityUrl: '',
-  serverStatusUrl: '',
+  serverStatusUrl: '', // Örn: https://api.YOUR-NEW-DOMAIN.example/status
   newsUrl: '#news'
 };
