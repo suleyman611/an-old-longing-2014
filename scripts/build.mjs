@@ -71,7 +71,7 @@ for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','
 }
 // Yeni oyuncu merkezindeki menü kartlarının /play/?portal=... hedefini gerçek portal bölümüne bağla.
 // Yalnızca tanımlı route kimlikleri kabul edilir; sunucuya bağlı işlemler oyun sunucusu yanıtı bekler.
-const portalStateMarker = 'let q="hunt",Z="winter",B="home",T="start",ae="chat",re=null,ge=null,S=xn,ie=null,f=null,D="",G=0,ne=0,L="",I="",J=null,U=0;';
+const portalStateMarker = 'let q="hunt",Z="winter",B="home",T="start",ae="chat",re=null,ge=null,S=xn(),ie=null,f=null,D="",G=0,ne=0,L="",I="",J=null,U=0;const __portalParams=new URLSearchParams(location.search),__portalParts=(__portalParams.get("portal")||"").split(":"),__portalAllowed=new Set(["home:start","home:news","home:overview","shipyard:manage","weapons:cannons","market:auction","market:event","market:aruba","pub:quests","pub:hof","fleet:info"]);if(__portalAllowed.has(__portalParts.slice(0,2).join(":"))){B=__portalParts[0];T=__portalParts[1];if(B==="home"&&T==="start"&&__portalParts[2]==="tips")ae="tips";}';
 const portalStateBridge = portalStateMarker + 'const __portalParams=new URLSearchParams(location.search),__portalParts=(__portalParams.get("portal")||"").split(":"),__portalAllowed=new Set(["home:start","home:news","home:overview","shipyard:manage","weapons:cannons","market:auction","market:event","market:aruba","pub:quests","pub:hof","fleet:info"]);if(__portalAllowed.has(__portalParts.slice(0,2).join(":"))){B=__portalParts[0];T=__portalParts[1];if(B==="home"&&T==="start"&&__portalParts[2]==="tips")ae="tips";}';
 if (!portalModule.includes(portalStateMarker)) throw new Error('Oyun portalı menü yönlendirme noktası bulunamadı; otomatik route köprüsü güvenle uygulanmadı.');
 portalModule = portalModule.replace(portalStateMarker,portalStateBridge);
@@ -114,6 +114,7 @@ await rewrite(dist);
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
+const builtPortalModule = await fs.readFile(path.join(dist,'assets/home-DL-p9wh--r3.js'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 if (!rootEntry.includes('/home/home-auth.js') || !rootEntry.includes('Kodla Kodlama') || rootEntry.includes('classic-portal-skin') || rootEntry.includes('RetroTahoma') || rootEntry.includes('id="authForm"')) {
   throw new Error('Yeni oyuncu merkezi eksik, eski tema içeriyor veya giriş ekranı yanlışlıkla köke kopyalanmış olabilir.');
