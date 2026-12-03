@@ -21,6 +21,7 @@ createServer(async(req,res)=>{
     else if(p==='/brand-mark.svg') p='/New-Site/brand-mark.svg';
     else if(p==='/account'||p==='/account/') p='/account/index.html';
     else if(p.startsWith('/account/')) p=p;
+    else if(p.startsWith('/game/')) p='/Vercel-Site'+p;
     else if(p.startsWith('/assets/')||p.startsWith('/map/')||p.startsWith('/atlas/')||p.startsWith('/ui/')||p.startsWith('/ru/')||p.startsWith('/es/')||p.startsWith('/de/')||p.startsWith('/en/')||p.startsWith('/legal/')||['/robots.txt','/sitemap.xml','/manifest.json','/vercel.json','/favicon.ico','/favicon.png','/apple-touch-icon.png','/404.html','/llms.txt','/ship-unverified.json','/dmca-validation.html'].includes(p)) p='/Vercel-Site'+p;
     const f=normalize(join(root,p));
     if(!f.startsWith(root)) throw Error('Invalid path');
