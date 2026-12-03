@@ -30,7 +30,7 @@ async function startLocalPlayground() {
   });
   engine.setMap("1-1");
   const player = engine.spawnPlayer({id:"local-captain",catalogId:"demo_sloop",mapId:"1-1",x:2048,y:2048,team:"captain",local:true,name:"Senin Gemin"});
-  let monsterSequence=0, selectedTarget=null, kills=0, gold=0, moving={x:0,y:0};
+  let monsterSequence=0, selectedTarget=null, kills=0, gold=0, frame=0;
   function spawnMonster(kind="scout",x=2440,y=2048) {
     const id="local-npc-"+(++monsterSequence);
     return engine.spawnMonster({id,catalogId:kind,mapId:engine.activeMap,x,y,team:"npc",name:kind==="raider"?"Yağmacı NPC":"Keşif NPC"});
@@ -73,6 +73,7 @@ async function startLocalPlayground() {
     $("lp-map-select").innerHTML=neighbors(p.mapId).map(n=>'<option value="'+n+'">'+n+'</option>').join("")||'<option value="">Komşu harita yok</option>';
   }
   function draw(){
+    frame++; if(frame%8===0) engine.tick(250);
     const p=engine.getEntity(player.id), layout=layouts.maps[p.mapId], w=canvas.width,h=canvas.height;
     ctx.clearRect(0,0,w,h);ctx.fillStyle="#0a3944";ctx.fillRect(0,0,w,h);
     ctx.strokeStyle="#4bb5a355";ctx.lineWidth=1;
@@ -126,15 +127,16 @@ async function startLocalPlayground() {
   });
   const keys=new Set(),ignored="INPUT,SELECT,TEXTAREA,BUTTON";
   window.addEventListener("keydown",event=>{
-    if(root.hidden||ignored.includes(event.target?.tagName))return;
+    if(!root.isConnected||ignored.split(",").includes(event.target?.tagName))return;
     const key=event.key.toLowerCase(),step=key.startsWith("arrow")?44:44;
     if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(key)){
       event.preventDefault();keys.add(key);
     }
   });
   window.addEventListener("keyup",event=>keys.delete(event.key.toLowerCase()));
+  window.addEventListener("blur",()=>keys.clear());
   const loop=()=>{let dx=0,dy=0;if(keys.has("w")||keys.has("arrowup"))dy-=44;if(keys.has("s")||keys.has("arrowdown"))dy+=44;if(keys.has("a")||keys.has("arrowleft"))dx-=44;if(keys.has("d")||keys.has("arrowright"))dx+=44;if(dx||dy)move(dx,dy);setTimeout(loop,90)};loop();
-  $("lp-close").addEventListener("click",()=>{root.remove();style.remove();});
+  $("lp-close").addEventListener("click",()=>{root.remove();style.remove();keys.clear();});
   // Drag the test window by its title bar; no browser APIs or production HUD hooks are touched.
   let drag=null;$("lp-head").addEventListener("pointerdown",event=>{if(event.target.closest("button"))return;drag={x:event.clientX,y:event.clientY,right:parseFloat(getComputedStyle(root).right),bottom:parseFloat(getComputedStyle(root).bottom)};$("lp-head").setPointerCapture(event.pointerId)});
   $("lp-head").addEventListener("pointermove",event=>{if(!drag)return;root.style.right=Math.max(0,drag.right-(event.clientX-drag.x))+"px";root.style.bottom=Math.max(0,drag.bottom-(event.clientY-drag.y))+"px"});
