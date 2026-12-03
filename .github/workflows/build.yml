@@ -54,6 +54,11 @@ jobs:
             console.error('Missing deployment files:', missing.join(', '));
             process.exit(1);
           }
+          const authApp = fs.readFileSync('dist/account/app.js', 'utf8');
+          const homeAuth = fs.readFileSync('dist/home/home-auth.js', 'utf8');
+          if (!authApp.includes("window.location.assign('/home/')")) throw new Error('Successful login does not redirect to /home/');
+          if (!homeAuth.includes("new URL('/account/', window.location.origin)")) throw new Error('Player portal does not return unauthenticated users to /account/');
+          if (homeAuth.includes("window.location.replace('/')")) throw new Error('Player portal contains a root redirect loop');
           const portal = fs.readFileSync('dist/index.html', 'utf8');
           const auth = fs.readFileSync('dist/account/index.html', 'utf8');
           const home = fs.readFileSync('dist/home/index.html', 'utf8');
