@@ -68,6 +68,40 @@ const portalModule = await fs.readFile(portalModulePath,'utf8');
 for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler']) {
   if (!portalModule.includes(label)) throw new Error('Özgün portal menü/içerik kaynağı eksik: '+label);
 }
+
+// Menülerin yalnızca görünmesi yetmez: tüm alt sayfaların derleme sırasında
+// portal modülünde ve yönlendirme tablosunda bulunmasını zorunlu tut.
+const requiredPortalEntries = [
+  ['Ana Sayfa','home:start'], ['Haberler','home:news'], ['Wiki','home:wiki'],
+  ['Başlangıç Rehberi','home:guide'],
+  ['Kişisel Bilgiler','home:overview'], ['Seyir Defteri','home:logbook'],
+  ['Posta Kutusu','home:mail'], ['Rütbeler & Başarılar','home:ranks'],
+  ['Yetenekler','skills:tree'],
+  ['Gemi Yönetimi','shipyard:manage'], ['Depo & Donanım','shipyard:depot'],
+  ['Gemi Tasarımları','shipyard:designs'], ['Gemi Kaleleri','shipyard:castles'],
+  ['Gemi Parçaları','shipyard:ships'],
+  ['Toplar','weapons:cannons'], ['Top Geliştirme','weapons:upgrade'],
+  ['Gülleler','weapons:ammo'], ['Zıpkınlar','weapons:harpoons'],
+  ['Savaş Malzemeleri','trader:supplies'], ['Korsan Ekipmanları','trader:gear'],
+  ['Atölye','weapons:shrapnel'], ['Mağaza · İnci & VIP','trader:vip'],
+  ['Açık Artırma','market:auction'], ['Aruba Kazanı','market:aruba'],
+  ['Bonus Haritalar','market:bonusmaps'], ['Kış Festivali','market:event'],
+  ['Görevler','pub:quests'], ['Korsan Sınavı','pub:exams'],
+  ['Korsanlar & Bordalama','pub:pirates'], ['Şeref Salonu','pub:hof'],
+  ['Casus','pub:spy'], ['Donanma','fleet:info'],
+  ['Filo Adaları','fleet:islands'], ['Filo Kasası','fleet:treasury']
+];
+for (const [label, route] of requiredPortalEntries) {
+  if (!portalModule.includes(label)) throw new Error('Portal alt menü etiketi eksik: '+label);
+  if (!portalModule.includes(route)) throw new Error('Portal alt menü yönlendirmesi eksik: '+route);
+}
+const portalStyle = await fs.readFile(portalStylePath,'utf8');
+for (const selector of ['.navgrp:hover .navmenu','.navgrp.open .navmenu','.navmenu button']) {
+  if (!portalStyle.includes(selector)) throw new Error('Portal açılır menü stili eksik: '+selector);
+}
+for (const handler of ['data-navgroup','data-goto','role="menuitem"']) {
+  if (!portalModule.includes(handler)) throw new Error('Portal menü etkileşimi eksik: '+handler);
+}
 // Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
 await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'index.html'));
 await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'home/index.html'));
