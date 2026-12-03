@@ -46,17 +46,12 @@ if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bul
 // nonce + sunucu bileti akışı, gerçek deniz haritasına girişte çalışır.
 await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
+// Hesap ekranı ayrı tutulur; ana sayfaya dönüş bağlantısı portal köküne gider.
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
-accountHtml = accountHtml.replace('href="/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön');
+accountHtml = accountHtml.replace('href="/">← Ana sayfaya dön','href="/">← Ana sayfaya dön');
 await fs.writeFile(path.join(dist,'account/index.html'),accountHtml);
 
-// İlk açılış giriş/kayıt; giriş sonrası oyuncu merkezi.
-let auth = await fs.readFile(path.join(account,'index.html'),'utf8');
-auth = auth.replace('src="./app.js"','src="/account/app.js"').replace('href="/"','href="/home/"');
-await fs.writeFile(path.join(dist,'index.html'),auth);
-await fs.writeFile(path.join(dist,'account/index.html'),auth.replace('src="/account/app.js"','src="./app.js"'));
-
-// account/app.js kendi içinde giriş ve mevcut oturum yönlendirmesini zaten yapıyor; kaynak dosya aynen korunur.
+// account/app.js giriş/kayıt ve mevcut oturum yönlendirmesini yönetir; kaynak dosya aynen korunur.
 
 // /home/ yeni bir tasarım değildir: oyunun özgün portalı kullanılır.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
@@ -73,6 +68,8 @@ const portalModule = await fs.readFile(portalModulePath,'utf8');
 for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler']) {
   if (!portalModule.includes(label)) throw new Error('Özgün portal menü/içerik kaynağı eksik: '+label);
 }
+// Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
+await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'index.html'));
 await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'home/index.html'));
 await fs.copyFile(path.join(nativeHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
 const config = `window.GAME_CONFIG = {
@@ -106,6 +103,14 @@ await rewrite(dist);
 
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
+const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
+const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
+if (!rootEntry.includes('/home/home-auth.js') || !rootEntry.includes('/assets/index-rjvsJT9h-r3.js') || rootEntry.includes('id="authForm"')) {
+  throw new Error('Ana adres özgün oyun portalını açmıyor; giriş ekranı yanlışlıkla köke kopyalanmış olabilir.');
+}
+if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
+  throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
+}
 
 const requiredPresentationAssets = [
   'favicon.ico','favicon.png','apple-touch-icon.png',
@@ -237,9 +242,9 @@ if (await exists(placementMap)) await fs.copyFile(placementMap,path.join(dist,'G
 
 await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   'An Old Longing 2014',
-  '/ = Giriş / Kayıt',
+  '/ = Windows-Client/bootstrap/app/home/index.html içindeki özgün oyun portalı',
   '/account/ = Giriş / Kayıt',
-  '/home/ = Windows-Client/bootstrap/app/home/index.html içindeki özgün oyun portalı',
+  '/home/ = Özgün oyun portalının uyumlu ikinci adresi',
   '/play/ = Oyun Ekranı',
   'Başarılı girişten sonra özgün oyun ana sayfası /home/ açılır.',
   'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
@@ -265,7 +270,7 @@ try {
 console.log('An Old Longing 2014 build tamamlandı.');
 console.log(`Kaynak: ${projectRoot}`);
 console.log(`Çıktı: ${finalDist}`);
-console.log('Ekranlar: / (Giriş/Kayıt), /home/ (Ana Sayfa), /play/ (Oyun)');
+console.log('Ekranlar: / (Ana Sayfa), /account/ (Giriş/Kayıt), /home/ (Ana Sayfa uyumlu adresi), /play/ (Oyun)');
 console.log(`Yayınlanan dosya: ${publishedCount}`);
 console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);
 console.log(`Kaynak dosyaları: ${sourceFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);
