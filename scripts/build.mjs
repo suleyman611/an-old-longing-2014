@@ -72,13 +72,25 @@ for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','
 await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'index.html'));
 await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'home/index.html'));
 await fs.copyFile(path.join(nativeHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
+// The live client accepts a secure WebSocket endpoint through GAME_CONFIG.
+// Leave AOL_GAME_SOCKET_URL empty until the compatible game server is deployed.
+const gameSocketUrl = (process.env.AOL_GAME_SOCKET_URL ?? '').trim();
+if (gameSocketUrl) {
+  let parsedGameSocketUrl;
+  try { parsedGameSocketUrl = new URL(gameSocketUrl); }
+  catch { throw new Error('AOL_GAME_SOCKET_URL geçerli bir URL değil.'); }
+  if (parsedGameSocketUrl.protocol !== 'wss:' || !parsedGameSocketUrl.hostname ||
+      parsedGameSocketUrl.username || parsedGameSocketUrl.password || parsedGameSocketUrl.hash) {
+    throw new Error('AOL_GAME_SOCKET_URL yalnızca kimlik bilgisi/hash içermeyen güvenli wss:// adresi olabilir.');
+  }
+}
 const config = `window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
   websiteUrl: '/',
   homeUrl: '/home/',
   accountUrl: '/account/',
   gameUrl: '/play/',
-  gameSocketUrl: '',
+  gameSocketUrl: ${JSON.stringify(gameSocketUrl)},
   launcherDownloadUrl: '#launcher-download',
   communityUrl: '',
   serverStatusUrl: '',
