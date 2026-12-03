@@ -56,10 +56,12 @@ jobs:
           const auth = fs.readFileSync('dist/index.html', 'utf8');
           const home = fs.readFileSync('dist/home/index.html', 'utf8');
           if (!auth.includes('/account/app.js')) throw new Error('Login page does not load account app from /account/app.js');
-          if (!home.includes('href="/play/"') && !home.includes("href='/play/'")) throw new Error('Player home has no direct game launch link');
+          if (!home.includes('/assets/index-rjvsJT9h-r3.js')) throw new Error('Original portal boot bundle is missing from /home/');
           if (!home.includes('/home/home-auth.js')) throw new Error('Player home does not load its Supabase session guard');
           const game = fs.readFileSync('dist/play/index.html', 'utf8');
-          if (!game.includes('/assets/')) throw new Error('Game entry does not reference root assets');
+          if (!game.includes('/assets/index-rjvsJT9h-r3.js')) throw new Error('Game entry does not load the original game client');
+          const gameBundle = fs.readFileSync('dist/assets/index-rjvsJT9h-r3.js', 'utf8');
+          if (!gameBundle.includes('new URL("/play/",location.origin)')) throw new Error('Homepage launch does not target the separate same-site /play/ client');
           console.log('Route smoke test passed: /, /account/, /home/, /play/.');
           NODE
       # Eski uygulamadan otomatik varlık alma/commit etme adımı kaldırıldı.
