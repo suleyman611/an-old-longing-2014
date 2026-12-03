@@ -20,6 +20,7 @@ export class LocalCombatEngine extends EventTarget {
     this.entities = new Map();
     this.projectiles = new Map();
     this.sparkles = new Map();
+    this.rewards = [];
     this.activeMap = null;
     this.localPlayerId = null;
     this.transport = null;
@@ -54,7 +55,9 @@ export class LocalCombatEngine extends EventTarget {
     for (const key of ["maxHp", "speed", "attackRange", "damage", "attackCooldown"]) finite(stats[key], key);
     if (stats.maxHp <= 0) throw new TypeError("maxHp must be positive");
     if (stats.attackCooldown <= 0) throw new TypeError("attackCooldown must be positive");
-    if (stats.repairPerSecond !== undefined) finite(stats.repairPerSecond, "repairPerSecond");
+    for (const key of ["repairPerSecond", "respawnDelay", "aggressionRange", "pickupRange"]) {
+      if (stats[key] !== undefined) finite(stats[key], key);
+    }
     return { ...stats };
   }
 
@@ -75,9 +78,9 @@ export class LocalCombatEngine extends EventTarget {
     return clone(entity);
   }
 
-  spawnPlayer(options) {
+  spawnPlayer(options = {}) {
     const player = this.#spawn("player", options);
-    if (options.local) this.localPlayerId = player.id;
+    if (options.local === true) this.localPlayerId = player.id;
     return player;
   }
 
@@ -129,6 +132,7 @@ export class LocalCombatEngine extends EventTarget {
     const victimId = targetId ?? attacker.targetId;
     if (!victimId) throw new Error("No target selected");
     const victim = this.#requireAlive(victimId);
+    if (attacker.id === victim.id) throw new Error("Cannot attack self");
     if (attacker.mapId !== victim.mapId) throw new Error("Target is on another map");
     if (attacker.team !== null && attacker.team === victim.team) throw new Error("Friendly fire is disabled");
     const now = this.now();
@@ -176,10 +180,14 @@ export class LocalCombatEngine extends EventTarget {
   }
 
   #awardLoot(sourceId, defeated) {
+    const recipient = this.entities.get(sourceId);
+    if (!recipient || recipient.kind !== "player") return;
     const tableId = defeated.stats.lootTableId;
     if (!tableId) return;
     const table = this.#catalogRecord("lootTables", tableId);
-    this.emit("loot:awarded", { playerId: sourceId, defeatedId: defeated.id, rewards: clone(table.rewards ?? []) });
+    const rewards = Array.isArray(table.rewards) ? clone(table.rewards) : [];
+    for (const reward of rewards) this.rewards.push({ playerId: sourceId, defeatedId: defeated.id, ...reward, awardedAt: this.now() });
+    this.emit("loot:awarded", { playerId: sourceId, defeatedId: defeated.id, rewards });
     for (const drop of table.sparkles ?? []) {
       this.spawnSparkle({ mapId: defeated.mapId, x: defeated.x, y: defeated.y, ...drop });
     }
@@ -188,6 +196,7 @@ export class LocalCombatEngine extends EventTarget {
   spawnSparkle({ id = this.#id("sparkle"), mapId = this.activeMap, x, y, rewardId, amount, asset = null, expiresAt = null }) {
     finite(x, "x"); finite(y, "y"); finite(amount, "amount");
     if (typeof rewardId !== "string" || !rewardId) throw new TypeError("rewardId is required");
+    if (this.sparkles.has(id)) throw new Error(`Duplicate sparkle id: ${id}`);
     const sparkle = { id, mapId, x, y, rewardId, amount, asset, expiresAt, collected: false };
     this.sparkles.set(id, sparkle);
     this.emit("sparkle:spawned", { sparkle: clone(sparkle) });
@@ -202,7 +211,9 @@ export class LocalCombatEngine extends EventTarget {
     if (distance(player, sparkle) > (player.stats.pickupRange ?? 0)) throw new Error("Sparkle is out of pickup range");
     sparkle.collected = true;
     this.sparkles.delete(sparkleId);
-    this.emit("sparkle:collected", { playerId, rewardId: sparkle.rewardId, amount: sparkle.amount });
+    const reward = { playerId, rewardId: sparkle.rewardId, amount: sparkle.amount, collectedAt: this.now() };
+    this.rewards.push(reward);
+    this.emit("sparkle:collected", reward);
     return { rewardId: sparkle.rewardId, amount: sparkle.amount };
   }
 
@@ -244,7 +255,13 @@ export class LocalCombatEngine extends EventTarget {
 
   transferMap(entityId, destinationMapId, { x, y } = {}) {
     const entity = this.#requireAlive(entityId);
-    this.#catalogRecord("maps", destinationMapId);
+    const destination = this.#catalogRecord("maps", destinationMapId);
+    const current = this.catalogs.maps?.[entity.mapId];
+    const exits = current?.adjacentMapIds ?? current?.connections;
+    if (Array.isArray(exits) && !exits.includes(destinationMapId)) {
+      throw new Error(`Map transition is not allowed: ${entity.mapId} -> ${destinationMapId}`);
+    }
+    if (destination.enabled === false) throw new Error(`Map is disabled: ${destinationMapId}`);
     entity.mapId = destinationMapId;
     if (x !== undefined) entity.x = finite(x, "x");
     if (y !== undefined) entity.y = finite(y, "y");
@@ -322,7 +339,7 @@ export class LocalCombatEngine extends EventTarget {
     return clone({
       activeMap: this.activeMap, localPlayerId: this.localPlayerId,
       entities: [...this.entities.values()], projectiles: [...this.projectiles.values()],
-      sparkles: [...this.sparkles.values()]
+      sparkles: [...this.sparkles.values()], rewards: this.rewards
     });
   }
 }
