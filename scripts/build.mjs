@@ -71,7 +71,9 @@ for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','
 }
 // Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'index.html'));
+await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.html'));
+await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'home/brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
 const config = `window.GAME_CONFIG = {
   gameName: 'Kodla Kodlama',
