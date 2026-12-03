@@ -93,12 +93,19 @@ if (!portalModule.includes(portalStateMarker)) throw new Error('Oyun portalı me
 portalModule = portalModule.replace(portalStateMarker,portalStateBridge);
 await fs.writeFile(portalModulePath,portalModule);
 // Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
-await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'index.html'));
-await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
-await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'play/brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.html'));
+await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'home/brand-mark.svg'));
+await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'play/brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
+
+// The requested entry flow is / (login/register), /home/ (new branded captain portal), /play/ (game).
+let rootLogin = await fs.readFile(path.join(account,'index.html'),'utf8');
+rootLogin = rootLogin
+  .replace('src="./app.js"','src="/account/app.js"')
+  .replace('href="/home/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön')
+  .replace('</head>','<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
+await fs.writeFile(path.join(dist,'index.html'),rootLogin);
 const config = `window.GAME_CONFIG = {
   gameName: 'Kodla Kodlama',
   websiteUrl: '/',
@@ -131,15 +138,19 @@ await rewrite(dist);
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
+const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
 const builtPortalModule = await fs.readFile(path.join(dist,'assets/home-DL-p9wh--r3.js'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
-if (!rootEntry.includes('/home/home-auth.js') || !rootEntry.includes('Kodla Kodlama') || rootEntry.includes('classic-portal-skin') || rootEntry.includes('RetroTahoma') || rootEntry.includes('id="authForm"')) {
-  throw new Error('Yeni oyuncu merkezi eksik, eski tema içeriyor veya giriş ekranı yanlışlıkla köke kopyalanmış olabilir.');
+if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('Kodla Kodlama')) {
+  throw new Error('/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
-for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) {
-  if (!rootEntry.includes(label)) throw new Error('Yeni oyuncu merkezinde menü eksik: '+label);
+if (!homeEntry.includes('/home/home-auth.js') || !homeEntry.includes('Kodla Kodlama') || homeEntry.includes('classic-portal-skin') || homeEntry.includes('RetroTahoma') || homeEntry.includes('id="authForm"')) {
+  throw new Error('/home/ yeni oyuncu merkezi eksik, eski tema içeriyor veya giriş ekranıyla karışmış olabilir.');
 }
-if (!rootEntry.includes('/assets/aruba-cauldron-feature.svg')) throw new Error('Aruba Kazanı görseli yeni ana sayfaya bağlanmamış.');
+for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barınak','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) {
+  if (!homeEntry.includes(label)) throw new Error('Yeni oyuncu merkezinde menü eksik: '+label);
+}
+if (!homeEntry.includes('/assets/aruba-cauldron-feature.svg')) throw new Error('Aruba Kazanı görseli yeni ana sayfaya bağlanmamış.');
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
