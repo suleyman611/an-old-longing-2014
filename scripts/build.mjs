@@ -265,7 +265,7 @@ async function countImages(dir) {
 }
 const imageCount=await countImages(site);
 const audit=[
-  'An Old Longing 2014 — Oyun varlıkları denetimi',
+  'Kodla Kodlama — Oyun varlıkları denetimi',
   'Kaynak kod dosyası (JS/CSS/HTML/XML): '+sourceFiles.length,
   'Kaynak sitedeki gerçek görsel dosyası: '+imageCount,
   'JS/CSS/HTML içindeki benzersiz statik görsel/veri yolu: '+assetRefs.size,
