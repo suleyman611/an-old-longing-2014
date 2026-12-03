@@ -57,6 +57,9 @@ const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvs
 if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ portalı korunamadı.');
 // /play/ doğrudan mevcut klasik oyun portalını açar. Portalın kendi seaTab
 // nonce + sunucu bileti akışı, gerçek deniz haritasına girişte çalışır.
+if (!playEntry.includes('/game/local-playground.js')) {
+  playEntry = playEntry.replace('</body>', '<script type="module" src="/game/local-playground.js"></script></body>');
+}
 await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 // Hesap ekranı ayrı tutulur; ana sayfaya dönüş bağlantısı portal köküne gider.
@@ -173,6 +176,7 @@ if (missingPresentationAssets.length) {
 const gameHtml = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 if (/SeaRetro|searetro|An Old Longing 2014/i.test(gameHtml)) throw new Error('Legacy brand remains in the /play/ game entry HTML.');
 if (!gameHtml.includes('Kodla Kodlama') || !gameHtml.includes('/brand-mark.svg')) throw new Error('New game page brand/icon was not applied.');
+if (!gameHtml.includes('/game/local-playground.js') || !(await exists(path.join(dist,'game/local-playground.js')))) throw new Error('Isolated local gameplay panel is missing from /play/.');
 const builtGameBundle = await fs.readFile(path.join(dist,'assets/index-rjvsJT9h-r3.js'),'utf8');
 if (!builtGameBundle.includes('new URL("/play/",location.origin)')) {
   throw new Error('Oyun ayrı sekmede aynı alan adının /play/ adresine bağlanmadı.');
@@ -287,9 +291,9 @@ if (await exists(placementMap)) await fs.copyFile(placementMap,path.join(dist,'G
 
 await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   'An Old Longing 2014',
-  '/ = New-Site/index.html içindeki yeni oyuncu merkezi',
+  '/ = Giriş / Kayıt (account/index.html)',
   '/account/ = Giriş / Kayıt',
-  '/home/ = Yeni oyuncu merkezinin oyun dönüş adresi',
+  '/home/ = Yeni tasarımlı oyuncu merkezi',
   '/play/ = Oyun Ekranı',
   'Başarılı girişten sonra yeni tasarımlı Kodla Kodlama oyuncu merkezi /home/ açılır.',
   'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
@@ -315,7 +319,7 @@ try {
 console.log('An Old Longing 2014 build tamamlandı.');
 console.log(`Kaynak: ${projectRoot}`);
 console.log(`Çıktı: ${finalDist}`);
-console.log('Ekranlar: / (Ana Sayfa), /account/ (Giriş/Kayıt), /home/ (Ana Sayfa uyumlu adresi), /play/ (Oyun)');
+console.log('Ekranlar: / (Giriş/Kayıt), /account/ (Giriş/Kayıt), /home/ (Yeni oyuncu merkezi), /play/ (Oyun + ?local=1 yerel test)');
 console.log(`Yayınlanan dosya: ${publishedCount}`);
 console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);
 console.log(`Kaynak dosyaları: ${sourceFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);
