@@ -34,8 +34,9 @@ test("prevents self attacks, friendly fire, cross-map attacks and cooldown bypas
   assert.throws(() => engine.attack("p1", "friend"), /friendly/i);
   engine.spawnMonster({ id: "far", catalogId: "crab", mapId: "1/2", x: 1, y: 0, team: "red" });
   assert.throws(() => engine.attack("p1", "far"), /another map/i);
-  engine.attack("p1", "m1");
-  assert.throws(() => engine.attack("p1", "m1"), /cooldown/i);
+  const tank = engine.spawnMonster({ id: "tank", catalogId: "crab", stats: { ...catalogs().monsters.crab.stats, maxHp: 50 }, mapId: "1/1", x: 5, y: 0, team: "red" });
+  engine.attack("p1", tank.id);
+  assert.throws(() => engine.attack("p1", tank.id), /cooldown/i);
 });
 
 test("combat awards catalog loot and creates collectible sparkle", () => {
