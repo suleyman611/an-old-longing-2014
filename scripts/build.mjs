@@ -65,10 +65,17 @@ const portalStylePath = path.join(dist,'assets/home-p8moULZz-r3.css');
 if (!(await exists(portalModulePath)) || !(await exists(portalStylePath))) {
   throw new Error('Özgün portalın menü/arayüz modülü veya stilleri dağıtımda eksik.');
 }
-const portalModule = await fs.readFile(portalModulePath,'utf8');
+let portalModule = await fs.readFile(portalModulePath,'utf8');
 for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler']) {
-  if (!portalModule.includes(label)) throw new Error('Özgün portal menü/içerik kaynağı eksik: '+label);
+  if (!portalModule.includes(label)) throw new Error('Oyun portalı menü/içerik kaynağı eksik: '+label);
 }
+// Yeni oyuncu merkezindeki menü kartlarının /play/?portal=... hedefini gerçek portal bölümüne bağla.
+// Yalnızca tanımlı route kimlikleri kabul edilir; sunucuya bağlı işlemler oyun sunucusu yanıtı bekler.
+const portalStateMarker = 'let q="hunt",Z="winter",B="home",T="start",ae="chat",re=null,ge=null,S=xn,ie=null,f=null,D="",G=0,ne=0,L="",I="",J=null,U=0;';
+const portalStateBridge = portalStateMarker + 'const __portalParams=new URLSearchParams(location.search),__portalParts=(__portalParams.get("portal")||"").split(":"),__portalAllowed=new Set(["home:start","home:news","home:overview","shipyard:manage","weapons:cannons","market:auction","market:event","market:aruba","pub:quests","pub:hof","fleet:info"]);if(__portalAllowed.has(__portalParts.slice(0,2).join(":"))){B=__portalParts[0];T=__portalParts[1];if(B==="home"&&T==="start"&&__portalParts[2]==="tips")ae="tips";}';
+if (!portalModule.includes(portalStateMarker)) throw new Error('Oyun portalı menü yönlendirme noktası bulunamadı; otomatik route köprüsü güvenle uygulanmadı.');
+portalModule = portalModule.replace(portalStateMarker,portalStateBridge);
+await fs.writeFile(portalModulePath,portalModule);
 // Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'index.html'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
