@@ -48,7 +48,7 @@ playEntry = playEntry
   .replaceAll('searetro', 'kodlakodlama')
   .replace(/<meta name="application-name"[^>]*>/i, '<meta name="application-name" content="Kodla Kodlama">')
   .replace(/<meta name="apple-mobile-web-app-title"[^>]*>/i, '<meta name="apple-mobile-web-app-title" content="Kodla Kodlama">')
-  .replace(/<title>[^<]*<\\/title>/i, '<title>Kodla Kodlama — Oyun</title>')
+  .replace(/<title>[^<]*<\/title>/i, '<title>Kodla Kodlama — Oyun</title>')
   .replace(/<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>/gi, '')
   .replace(/<link rel="manifest"[^>]*>/i, '');
 playEntry = playEntry.replace('</head>', '<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
