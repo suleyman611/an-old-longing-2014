@@ -103,6 +103,14 @@ await rewrite(dist);
 
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
+const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
+const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
+if (!rootEntry.includes('/home/home-auth.js') || !rootEntry.includes('/assets/index-rjvsJT9h-r3.js') || rootEntry.includes('id="authForm"')) {
+  throw new Error('Ana adres özgün oyun portalını açmıyor; giriş ekranı yanlışlıkla köke kopyalanmış olabilir.');
+}
+if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
+  throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
+}
 
 const requiredPresentationAssets = [
   'favicon.ico','favicon.png','apple-touch-icon.png',
