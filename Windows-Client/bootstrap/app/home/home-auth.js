@@ -15,7 +15,7 @@ function showSession(user) {
 
 const { data, error } = await client.auth.getSession();
 if (error || !data.session?.user) {
-  window.location.replace('/');
+  window.location.replace('/account/');
 } else {
   showSession(data.session.user);
 }
@@ -30,9 +30,9 @@ signOutLink?.addEventListener('click', async event => {
     signOutLink.removeAttribute('aria-disabled');
     return;
   }
-  window.location.replace('/');
+  window.location.replace('/account/');
 });
 
 client.auth.onAuthStateChange((event, session) => {
-  if (!session && event !== 'INITIAL_SESSION') window.location.replace('/');
+  if (!session && event !== 'INITIAL_SESSION') window.location.replace('/account/');
 });
