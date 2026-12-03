@@ -29,6 +29,8 @@ jobs:
           node --check Vercel-Site/assets/captured-ship-assets-L7mZEfzV-r3.js
           node --check Vercel-Site/assets/map-scene-DBS7AyKl-r3.js
           node --check Vercel-Site/assets/main-eynsI6iZ-r3.js
+      - name: Test local gameplay simulation and map data
+        run: npm run test:game
       - name: Build deployment package
         run: npm run build
       - name: Verify original game sprite, monster and map assets
