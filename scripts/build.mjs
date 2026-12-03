@@ -83,8 +83,11 @@ for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','
 }
 // Yeni oyuncu merkezindeki menü kartlarının /play/?portal=... hedefini gerçek portal bölümüne bağla.
 // Yalnızca tanımlı route kimlikleri kabul edilir; sunucuya bağlı işlemler oyun sunucusu yanıtı bekler.
-const portalStateMarker = 'let q="hunt",Z="winter",B="home",T="start",ae="chat",re=null,ge=null,S=xn(),ie=null,f=null,D="",G=0,ne=0,L="",I="",J=null,U=0;const __portalParams=new URLSearchParams(location.search),__portalParts=(__portalParams.get("portal")||"").split(":"),__portalAllowed=new Set(["home:start","home:news","home:overview","shipyard:manage","weapons:cannons","market:auction","market:event","market:aruba","pub:quests","pub:hof","fleet:info"]);if(__portalAllowed.has(__portalParts.slice(0,2).join(":"))){B=__portalParts[0];T=__portalParts[1];if(B==="home"&&T==="start"&&__portalParts[2]==="tips")ae="tips";}';
-const portalStateBridge = portalStateMarker + 'const __portalParams=new URLSearchParams(location.search),__portalParts=(__portalParams.get("portal")||"").split(":"),__portalAllowed=new Set(["home:start","home:news","home:overview","shipyard:manage","weapons:cannons","market:auction","market:event","market:aruba","pub:quests","pub:hof","fleet:info"]);if(__portalAllowed.has(__portalParts.slice(0,2).join(":"))){B=__portalParts[0];T=__portalParts[1];if(B==="home"&&T==="start"&&__portalParts[2]==="tips")ae="tips";}';
+const portalStateStart = portalModule.indexOf('let q="hunt"');
+const portalStateEnd = portalModule.indexOf(';const Y=', portalStateStart);
+if (portalStateStart < 0 || portalStateEnd < 0) throw new Error('Oyun portalının durum başlangıcı bulunamadı; route köprüsü güvenle uygulanmadı.');
+const portalStateMarker = portalModule.slice(portalStateStart, portalStateEnd + 1);
+const portalStateBridge = portalStateMarker + 'const __portalParams=new URLSearchParams(location.search),__portalParts=(__portalParams.get("portal")||"").split(":"),__portalAllowed=new Set(["home:start","home:news","home:overview","shipyard:manage","weapons:cannons","market:auction","market:event","market:aruba","pub:quests","pub:hof","fleet:info"]);if(__portalAllowed.has(__portalParts.slice(0,2).join(":"))){B=__portalParts[0];T=__portalParts[1];if(B==="home"&&T==="start"&&__portalParts[2]==="tips")ae="tips";}'
 if (!portalModule.includes(portalStateMarker)) throw new Error('Oyun portalı menü yönlendirme noktası bulunamadı; otomatik route köprüsü güvenle uygulanmadı.');
 portalModule = portalModule.replace(portalStateMarker,portalStateBridge);
 await fs.writeFile(portalModulePath,portalModule);
