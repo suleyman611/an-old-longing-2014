@@ -73,7 +73,7 @@
             },
             "logo": {
               "@type": "ImageObject",
-              "url": "https://an-old-longing-2014.vercel.app/assets/ui/2009/searetro-logo-integrated.png",
+              "url": "https://an-old-longing-2014.vercel.app/favicon.png",
               "width": 576,
               "height": 300
             }
@@ -206,7 +206,7 @@
       }
       /* TeX Gyre Pagella Bold (GUST Font License, from CTAN): free Palatino substitute for players without Palatino */
       @font-face {
-        font-family: 'SeaRetroPagella';
+        font-family: 'AOL2014Pagella';
         src: url('/assets/fonts/texgyrepagella-bold.otf') format('opentype');
         font-weight: 700;
         font-style: normal;
@@ -922,7 +922,30 @@
         #dock { width: min(390px, calc(100vw - 16px)); bottom: 116px; }
       }
     </style>
-    <script src="/config.js"></script>
+<script>
+      (function () {
+        function migrate(store) {
+          if (!store) return;
+          var keys = [];
+          try {
+            for (var i = 0; i < store.length; i++) {
+              var key = store.key(i);
+              if (key && key.indexOf('searetro.') === 0) keys.push(key);
+            }
+            keys.forEach(function (oldKey) {
+              var newKey = 'aol2014.' + oldKey.slice('searetro.'.length);
+              if (store.getItem(newKey) === null) store.setItem(newKey, store.getItem(oldKey));
+              store.removeItem(oldKey);
+            });
+          } catch (error) {
+            // Storage may be unavailable in private browsing; the game can still start.
+          }
+        }
+        try { migrate(window.localStorage); } catch (error) {}
+        try { migrate(window.sessionStorage); } catch (error) {}
+      })();
+    </script>
+        <script src="/config.js"></script>
     <script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-BZjNz-4I-r3.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-pixi-Doq0gW2U-r3.js">
