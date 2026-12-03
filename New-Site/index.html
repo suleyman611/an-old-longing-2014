@@ -26,6 +26,14 @@
 .main-nav-group:last-child .main-dropdown{left:auto;right:0}
 @media(max-width:900px){.main-nav{flex-wrap:wrap}.main-nav-group{flex:0 0 auto}.main-nav-group>a{font-size:11px}.main-dropdown{position:absolute;max-width:280px;max-height:60vh;overflow:auto}}
 @media(max-width:620px){.main-nav{gap:2px;padding:5px}.main-nav-group>a{padding:7px 6px;font-size:10px}}
+
+/* Accessible dropdown controls: hover on desktop, explicit tap target on touch screens. */
+.main-nav-group{display:flex;align-items:center}
+.main-nav-group>a{flex:1}
+.main-nav-group>a:after{content:none}
+.main-nav-group>.dropdown-toggle{flex:0 0 30px;min-width:30px;min-height:36px;padding:5px;border:0;border-radius:6px;background:transparent;color:var(--gold);font-weight:900;cursor:pointer}
+.main-nav-group>.dropdown-toggle:hover,.main-nav-group>.dropdown-toggle:focus-visible{background:#1b5558;color:var(--sea2);outline:2px solid #39c9c2;outline-offset:1px}
+.main-nav-group.is-open .main-dropdown{display:grid;gap:3px}
 </style>
 
 </head>
@@ -40,7 +48,8 @@
 <div class="main-nav-group"><a href="/play/?portal=shipyard%3Amanage" target="_blank" rel="noopener">Tersane</a><div class="main-dropdown"><a href="/play/?portal=shipyard%3Amanage" target="_blank" rel="noopener">Gemi Yönetimi</a><a href="/play/?portal=shipyard%3Adepot" target="_blank" rel="noopener">Depo & Donanım</a><a href="/play/?portal=shipyard%3Adesigns" target="_blank" rel="noopener">Gemi Tasarımları</a><a href="/play/?portal=shipyard%3Acastles" target="_blank" rel="noopener">Gemi Kaleleri</a><a href="/play/?portal=shipyard%3Aships" target="_blank" rel="noopener">Gemi Al</a><a href="/play/?portal=shipyard%3Adecks" target="_blank" rel="noopener">Güverte Al</a><a href="/play/?portal=shipyard%3Asails" target="_blank" rel="noopener">Yelken Al</a><a href="/play/?portal=shipyard%3Aextras" target="_blank" rel="noopener">Ek Donanım</a></div></div>
 <div class="main-nav-group"><a href="/play/?portal=weapons%3Acannons" target="_blank" rel="noopener">Tüccar</a><div class="main-dropdown"><a href="/play/?portal=weapons%3Acannons" target="_blank" rel="noopener">Toplar</a><a href="/play/?portal=weapons%3Aupgrade" target="_blank" rel="noopener">Top Geliştirme</a><a href="/play/?portal=weapons%3Aammo" target="_blank" rel="noopener">Gülleler</a><a href="/play/?portal=weapons%3Aharpoons" target="_blank" rel="noopener">Zıpkınlar</a><a href="/play/?portal=trader%3Asupplies" target="_blank" rel="noopener">Savaş Malzemeleri</a><a href="/play/?portal=trader%3Agear" target="_blank" rel="noopener">Korsan Ekipmanları</a><a href="/play/?portal=weapons%3Ashrapnel" target="_blank" rel="noopener">Atölye</a><a href="/play/?portal=trader%3Avip" target="_blank" rel="noopener">İnci & VIP Mağazası</a></div></div>
 <div class="main-nav-group"><a href="/play/?portal=market%3Aauction" target="_blank" rel="noopener">Pazar Yeri</a><div class="main-dropdown"><a href="/play/?portal=market%3Aauction" target="_blank" rel="noopener">Açık Artırma</a><a href="/play/?portal=market%3Apokor" target="_blank" rel="noopener">Pokor Kupası</a><a href="/play/?portal=market%3Aaruba" target="_blank" rel="noopener">Aruba Kazanı</a><a href="/play/?portal=market%3Abonusmaps" target="_blank" rel="noopener">Bonus Haritalar</a><a href="/play/?portal=market%3Aevent" target="_blank" rel="noopener">Etkinlik Mağazası</a></div></div>
-<div class="main-nav-group"><a href="/play/?portal=pub%3Aquests" target="_blank" rel="noopener">Taverna</a><div class="main-dropdown"><a href="/play/?portal=pub%3Aquests" target="_blank" rel="noopener">Görevler</a><a href="/play/?portal=pub%3Aexams" target="_blank" rel="noopener">Korsan Sınavı</a><a href="/play/?portal=pub%3Apirates" target="_blank" rel="noopener">Korsanlar & Bordalama</a><a href="/play/?portal=pub%3Ahof" target="_blank" rel="noopener">Şeref Salonu</a><a href="/play/?portal=pub%3Aspy" target="_blank" rel="noopener">Casus</a><a href="/play/?portal=hideaway%3Aspecialists" target="_blank" rel="noopener">Uzman Mürettebat</a><a href="/play/?portal=hideaway%3Apets" target="_blank" rel="noopener">Evcil Hayvanlar</a><a href="/play/?portal=hideaway%3Arepair" target="_blank" rel="noopener">Yelken Tamircisi</a></div></div>
+<div class="main-nav-group"><a href="/play/?portal=pub%3Aquests" target="_blank" rel="noopener">Taverna</a><div class="main-dropdown"><a href="/play/?portal=pub%3Aquests" target="_blank" rel="noopener">Görevler</a><a href="/play/?portal=pub%3Aexams" target="_blank" rel="noopener">Korsan Sınavı</a><a href="/play/?portal=pub%3Apirates" target="_blank" rel="noopener">Korsanlar & Bordalama</a><a href="/play/?portal=pub%3Ahof" target="_blank" rel="noopener">Şeref Salonu</a><a href="/play/?portal=pub%3Aspy" target="_blank" rel="noopener">Casus</a></div></div>
+<div class="main-nav-group"><a href="/play/?portal=hideaway%3Aspecialists" target="_blank" rel="noopener">Barınak</a><div class="main-dropdown"><a href="/play/?portal=hideaway%3Aspecialists" target="_blank" rel="noopener">Uzman Mürettebat</a><a href="/play/?portal=hideaway%3Apets" target="_blank" rel="noopener">Evcil Hayvanlar</a><a href="/play/?portal=hideaway%3Arepair" target="_blank" rel="noopener">Yelken Tamircisi</a></div></div>
 <div class="main-nav-group"><a href="/play/?portal=fleet%3Ainfo" target="_blank" rel="noopener">Donanma</a><div class="main-dropdown"><a href="/play/?portal=fleet%3Ainfo" target="_blank" rel="noopener">Filo Bilgisi & Üyeler</a><a href="/play/?portal=fleet%3Aislands" target="_blank" rel="noopener">Filo Adaları & Kuleler</a><a href="/play/?portal=fleet%3Atreasury" target="_blank" rel="noopener">Filo Kasası & Vergi</a></div></div>
 </nav>
 <div class="shell layout">
@@ -86,5 +95,49 @@
 </div>
 <footer><div class="shell">© <span id="year"></span> Kodla Kodlama · Kaptan Merkezi</div></footer>
 <script src="/config.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script type="module" src="/home/home-auth.js"></script>
+
+<script>
+(function(){
+  const groups=[...document.querySelectorAll('.main-nav-group')];
+  const close=except=>groups.forEach(group=>{
+    if(group===except)return;
+    group.classList.remove('is-open');
+    const button=group.querySelector('.dropdown-toggle');
+    if(button)button.setAttribute('aria-expanded','false');
+  });
+  groups.forEach((group,index)=>{
+    const link=group.querySelector(':scope > a');
+    const menu=group.querySelector(':scope > .main-dropdown');
+    if(!link||!menu)return;
+    const id='main-menu-'+(index+1);
+    menu.id=id;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='dropdown-toggle';
+    button.textContent='▾';
+    button.setAttribute('aria-label',link.textContent.trim()+' alt menüsünü aç/kapat');
+    button.setAttribute('aria-controls',id);
+    button.setAttribute('aria-expanded','false');
+    link.insertAdjacentElement('afterend',button);
+    button.addEventListener('click',()=>{
+      const opening=!group.classList.contains('is-open');
+      close(group);
+      group.classList.toggle('is-open',opening);
+      button.setAttribute('aria-expanded',String(opening));
+    });
+    menu.addEventListener('click',event=>{
+      if(event.target.closest('a')){group.classList.remove('is-open');button.setAttribute('aria-expanded','false');}
+    });
+  });
+  document.addEventListener('click',event=>{if(!event.target.closest('.main-nav-group'))close(null);});
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const open=groups.find(group=>group.classList.contains('is-open'));
+    if(!open)return;
+    close(null);
+    open.querySelector('.dropdown-toggle')?.focus();
+  });
+})();
+</script>
 </body>
 </html>
