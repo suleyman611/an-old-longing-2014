@@ -41,6 +41,18 @@ if (gameBundle.includes(configuredGameUrl)) {
 // /play yalnızca oyuncu merkezinin ürettiği tek kullanımlık deniz sekmesiyle açılır.
 // /play/ doğrudan mevcut portal girişini gösterir; deniz oturumu oyun içi el sıkışmayla açılır.
 let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
+// /play/ aynı oyun istemcisini korur; yalnızca eski site markası ve eski ikon/metadata temizlenir.
+playEntry = playEntry
+  .replaceAll('An Old Longing 2014', 'Kodla Kodlama')
+  .replaceAll('SeaRetro', 'Kodla Kodlama')
+  .replaceAll('searetro', 'kodlakodlama')
+  .replace(/<meta name="application-name"[^>]*>/i, '<meta name="application-name" content="Kodla Kodlama">')
+  .replace(/<meta name="apple-mobile-web-app-title"[^>]*>/i, '<meta name="apple-mobile-web-app-title" content="Kodla Kodlama">')
+  .replace(/<title>[^<]*<\\/title>/i, '<title>Kodla Kodlama — Oyun</title>')
+  .replace(/<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>/gi, '')
+  .replace(/<link rel="manifest"[^>]*>/i, '');
+playEntry = playEntry.replace('</head>', '<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
+await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'play/brand-mark.svg'));
 const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
 if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ portalı korunamadı.');
 // /play/ doğrudan mevcut klasik oyun portalını açar. Portalın kendi seaTab
@@ -79,6 +91,7 @@ await fs.writeFile(portalModulePath,portalModule);
 // Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'index.html'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
+await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'play/brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.html'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'home/brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
@@ -143,6 +156,8 @@ if (missingPresentationAssets.length) {
 }
 
 const gameHtml = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
+if (/SeaRetro|searetro|An Old Longing 2014/i.test(gameHtml)) throw new Error('Legacy brand remains in the /play/ game entry HTML.');
+if (!gameHtml.includes('Kodla Kodlama') || !gameHtml.includes('/brand-mark.svg')) throw new Error('New game page brand/icon was not applied.');
 const builtGameBundle = await fs.readFile(path.join(dist,'assets/index-rjvsJT9h-r3.js'),'utf8');
 if (!builtGameBundle.includes('new URL("/play/",location.origin)')) {
   throw new Error('Oyun ayrı sekmede aynı alan adının /play/ adresine bağlanmadı.');
