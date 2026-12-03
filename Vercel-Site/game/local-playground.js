@@ -73,6 +73,7 @@ async function startLocalPlayground() {
     $("lp-map-select").innerHTML=neighbors(p.mapId).map(n=>'<option value="'+n+'">'+n+'</option>').join("")||'<option value="">Komşu harita yok</option>';
   }
   function draw(){
+    if(!root.isConnected)return;
     frame++; if(frame%8===0) engine.tick(250);
     const p=engine.getEntity(player.id), layout=layouts.maps[p.mapId], w=canvas.width,h=canvas.height;
     ctx.clearRect(0,0,w,h);ctx.fillStyle="#0a3944";ctx.fillRect(0,0,w,h);
