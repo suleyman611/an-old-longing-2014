@@ -44,6 +44,8 @@ jobs:
             'dist/account/supabase-config.js',
             'dist/home/index.html',
             'dist/home/home-auth.js',
+            'dist/brand-mark.svg',
+            'dist/assets/aruba-cauldron-feature.svg',
             'dist/play/index.html',
             'dist/assets/index-rjvsJT9h-r3.js',
             'dist/GAME-ASSET-PLACEMENT-MAP.md',
@@ -63,9 +65,12 @@ jobs:
           const auth = fs.readFileSync('dist/account/index.html', 'utf8');
           const home = fs.readFileSync('dist/home/index.html', 'utf8');
           if (!auth.includes('id="authForm"') || !auth.includes('src="./app.js"')) throw new Error('Login/register screen is missing from /account/');
-          if (!portal.includes('/assets/index-rjvsJT9h-r3.js')) throw new Error('Original portal boot bundle is missing from /');
+          if (!portal.includes('Kodla Kodlama') || portal.includes('classic-portal-skin') || portal.includes('RetroTahoma')) throw new Error('New branded homepage is missing or contains the legacy portal skin');
+          for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) if (!portal.includes(label)) throw new Error(`Homepage menu missing: ${label}`);
+          for (const route of ['portal=home%3Aoverview','portal=shipyard%3Amanage','portal=weapons%3Acannons','portal=market%3Aauction','portal=pub%3Aquests','portal=fleet%3Ainfo','portal=market%3Aaruba']) if (!portal.includes(route)) throw new Error(`Homepage menu route missing: ${route}`);
+          if (!portal.includes('/assets/aruba-cauldron-feature.svg')) throw new Error('Aruba cauldron artwork is not linked from the homepage');
           if (!portal.includes('/home/home-auth.js')) throw new Error('Root portal does not load its Supabase session guard');
-          if (!home.includes('/assets/index-rjvsJT9h-r3.js')) throw new Error('Original portal boot bundle is missing from /home/');
+          if (!home.includes('Kodla Kodlama') || home.includes('classic-portal-skin')) throw new Error('The /home/ route is not the new branded homepage');
           if (!home.includes('/home/home-auth.js')) throw new Error('Player home does not load its Supabase session guard');
           const game = fs.readFileSync('dist/play/index.html', 'utf8');
           if (!game.includes('/assets/index-rjvsJT9h-r3.js')) throw new Error('Game entry does not load the original game client');
@@ -73,6 +78,7 @@ jobs:
           if (!fs.existsSync('dist/assets/game-skin-abyssal.css')) throw new Error('HUD skin stylesheet is missing from the deployment package');
           const gameBundle = fs.readFileSync('dist/assets/index-rjvsJT9h-r3.js', 'utf8');
           if (!gameBundle.includes('new URL("/play/",location.origin)')) throw new Error('Homepage launch does not target the separate same-site /play/ client');
+          if (!gameBundle.includes('__portalAllowed') || !gameBundle.includes('market:aruba')) throw new Error('New homepage menu routes are not bridged to the game portal');
           console.log('Route smoke test passed: portal /, login/register /account/, portal /home/, game /play/.');
           NODE
       # Eski uygulamadan otomatik varlık alma/commit etme adımı kaldırıldı.
