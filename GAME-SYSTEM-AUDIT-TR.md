@@ -137,3 +137,15 @@ Gemi çizimleri ve animasyonları için bu depoda tam, doğrulanmış özgün ka
 - `Vercel-Site/atlas/monster-sheets/index.json`
 - `INTEGRATION-STATUS.md`
 - `NEW-SERVER-CONNECTION-TEMPLATE.md`
+
+
+## 9. Önceden yüklenmiş arşiv ve video dosyalarının kontrolü
+
+Library'deki `bootstrap.zip`, `an-old-longing-portal-menu-demo.zip` ve üç Lens ekran kaydı açılıp incelendi.
+- `bootstrap.zip`: 471 arşiv girdisi; ağırlıklı olarak derlenmiş JS/CSS, HTML ve .NET çalışma zamanı dosyaları. Arşivde yalnızca 2 PNG bulundu (favicon/uygulama ikonu); `har-light/ships`, özgün gemi sprite atlası, canavar sheet'i, ada sprite'ı, bonus harita arka planı veya SWF kaynakları yok.
+- `an-old-longing-portal-menu-demo.zip`: derlenmiş istemci ve portal örneği; özgün oyun sprite arşivi değil.
+- Üç Lens MP4 dosyası ekran kaydıdır; özgün sprite/atlas kaynakları değildir. Kayıtlarda eski portalın Taverna > Casus sayfası, görev panosu, market ve deniz HUD'u görülür.
+- Casus ekran kaydındaki fiyat kartı şu değerleri doğrular: oyuncu adı/ID araması ücretsiz; denizde konumlandırma 200 İnci; gemi profili 1.000 İnci. Gemi profili bakiye ve cephane adetlerini göstermez.
+- Kayıt, Casus sayfasının Taverna sol menüsünde ve üst sekmelerinde bulunduğunu; görev panosunun aktif/alınabilir görevleri ve altın/TP maliyetlerini listelediğini gösterir.
+
+Bu nedenle önceki denetimdeki 583 doğrulanmamış gemi ve eksik özgün çizim sonucu değişmemiştir. Video ekran görüntüleri arayüz referansı olarak kullanılabilir; bunlar oyun içinde kullanılabilecek yüksek çözünürlüklü şeffaf gemi sprite'larının yerine konulamaz.
