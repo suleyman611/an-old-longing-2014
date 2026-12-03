@@ -58,7 +58,7 @@ async function startLocalPlayground() {
       <button id="lp-attack">Hedefe ateş et</button><button id="lp-target">Yakındaki NPC'yi seç</button><button id="lp-loot">Yakındaki ganimeti topla</button><button id="lp-repair">Tamir et</button>
       <label for="lp-map-select">Komşu harita:</label><select id="lp-map-select"></select><button id="lp-transfer">Geçiş yap</button>
     </div>
-    <div id="lp-help">Hareket: WASD veya ok tuşları. Fareyle haritaya tıklayarak rotanı belirle. NPC'ye tıkla, hedef seç ve ateş et. Pencereyi başlığından sürükleyebilirsin.</div>
+    <div id="lp-help">Hareket: WASD veya ok tuşları. Fareyle haritaya tıklayarak rotanı belirle. NPC'ye tıkla, hedef seç ve ateş et. Pencereyi başlığından sürükleyebilir veya Alt + ok tuşlarıyla taşıyabilirsin.</div>
     <div id="lp-log" role="status" aria-live="polite">Yerel test başladı. Gemi hareketini klavye veya fareyle dene.</div>`;
   document.body.append(root);
   const $=id=>root.querySelector("#"+id), canvas=$("lp-world"), ctx=canvas.getContext("2d");
@@ -136,6 +136,17 @@ async function startLocalPlayground() {
   });
   window.addEventListener("keyup",event=>keys.delete(event.key.toLowerCase()));
   window.addEventListener("blur",()=>keys.clear());
+  window.addEventListener("keydown",event=>{
+    if(!root.isConnected||!event.altKey||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
+    event.preventDefault();
+    const step=18;
+    const right=parseFloat(getComputedStyle(root).right)||0;
+    const bottom=parseFloat(getComputedStyle(root).bottom)||0;
+    if(event.key==="ArrowLeft")root.style.right=Math.max(0,right+step)+"px";
+    if(event.key==="ArrowRight")root.style.right=Math.max(0,right-step)+"px";
+    if(event.key==="ArrowUp")root.style.bottom=Math.max(0,bottom-step)+"px";
+    if(event.key==="ArrowDown")root.style.bottom=Math.max(0,bottom-step)+"px";
+  });
   const loop=()=>{let dx=0,dy=0;if(keys.has("w")||keys.has("arrowup"))dy-=44;if(keys.has("s")||keys.has("arrowdown"))dy+=44;if(keys.has("a")||keys.has("arrowleft"))dx-=44;if(keys.has("d")||keys.has("arrowright"))dx+=44;if(dx||dy)move(dx,dy);setTimeout(loop,90)};loop();
   $("lp-close").addEventListener("click",()=>{root.remove();style.remove();keys.clear();});
   // Drag the test window by its title bar; no browser APIs or production HUD hooks are touched.
