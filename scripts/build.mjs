@@ -13,7 +13,7 @@ const dist = path.join(repoRoot, '.dist-staging');
 const finalDist = path.join(repoRoot, 'dist');
 const backupDist = path.join(repoRoot, '.dist-backup');
 
-for (const rel of ['Vercel-Site/index.html','Windows-Client/bootstrap/app/home/index.html','Windows-Client/bootstrap/app/home/home-auth.js','account/index.html','account/app.js','account/supabase-config.js']) {
+for (const rel of ['Vercel-Site/index.html','Windows-Client/bootstrap/app/home/index.html','Windows-Client/bootstrap/app/home/home-auth.js','New-Site/index.html','New-Site/home-auth.js','New-Site/portal-deeplink.js','New-Site/favicon.svg','account/index.html','account/app.js','account/supabase-config.js']) {
   if (!(await exists(path.join(projectRoot, rel)))) throw new Error(`Gerekli kaynak dosya bulunamadı: ${rel}`);
 }
 // Önce geçici dizinde derle; mevcut çalışan dist klasörünü hata halinde koru.
@@ -68,10 +68,19 @@ const portalModule = await fs.readFile(portalModulePath,'utf8');
 for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler']) {
   if (!portalModule.includes(label)) throw new Error('Özgün portal menü/içerik kaynağı eksik: '+label);
 }
-// Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
-await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'index.html'));
-await fs.copyFile(path.join(nativeHome,'index.html'),path.join(dist,'home/index.html'));
-await fs.copyFile(path.join(nativeHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
+// Yeni tasarlanmış kaptan merkezi / ve /home/ adreslerinde kullanılır.
+// Eski portalın çalışan modülleri ve görselleri /play/ altında korunur.
+const newHomeHtml = await fs.readFile(path.join(projectRoot,'New-Site','index.html'),'utf8');
+for (const marker of ['id="kamara"','id="tersane"','id="tüccar"','id="pazar"','id="taverna"','id="donanma"','id="aruba-feature"']) {
+  if (!newHomeHtml.includes(marker)) throw new Error('Yeni ana sayfada zorunlu menü/özellik eksik: '+marker);
+}
+await fs.copyFile(path.join(projectRoot,'New-Site','index.html'),path.join(dist,'index.html'));
+await fs.copyFile(path.join(projectRoot,'New-Site','index.html'),path.join(dist,'home/index.html'));
+await fs.copyFile(path.join(projectRoot,'New-Site','home-auth.js'),path.join(dist,'home/home-auth.js'));
+await fs.copyFile(path.join(projectRoot,'New-Site','portal-deeplink.js'),path.join(dist,'portal-deeplink.js'));
+await fs.copyFile(path.join(projectRoot,'New-Site','favicon.svg'),path.join(dist,'favicon.svg'));
+// Menüden seçilen bölüm, mevcut portalın kendi data-goto düğmesi üzerinden açılır.
+playEntry = playEntry.replace('</body>','<script defer src="/portal-deeplink.js"></script>\\n</body>');
 const config = `window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
   websiteUrl: '/',
@@ -105,8 +114,12 @@ const critical = ['index.html','account/index.html','account/app.js','account/su
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
-if (!rootEntry.includes('/home/home-auth.js') || !rootEntry.includes('/assets/index-rjvsJT9h-r3.js') || rootEntry.includes('id="authForm"')) {
-  throw new Error('Ana adres özgün oyun portalını açmıyor; giriş ekranı yanlışlıkla köke kopyalanmış olabilir.');
+if (!rootEntry.includes('/home/home-auth.js') || !rootEntry.includes('id="aruba-feature"') || !rootEntry.includes('id="kamara"') || rootEntry.includes('/assets/index-rjvsJT9h-r3.js') || rootEntry.includes('id="authForm"')) {
+  throw new Error('Ana adres yeni kaptan merkezi değil veya oyun istemcisi yanlışlıkla ana sayfaya taşınmış.');
+}
+const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
+if (!homeEntry.includes('id="aruba-feature"') || !homeEntry.includes('/home/home-auth.js')) {
+  throw new Error('/home/ yeni kaptan merkezi eksik.');
 }
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
@@ -242,14 +255,15 @@ if (await exists(placementMap)) await fs.copyFile(placementMap,path.join(dist,'G
 
 await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   'An Old Longing 2014',
-  '/ = Windows-Client/bootstrap/app/home/index.html içindeki özgün oyun portalı',
-  '/account/ = Giriş / Kayıt',
-  '/home/ = Özgün oyun portalının uyumlu ikinci adresi',
-  '/play/ = Oyun Ekranı',
-  'Başarılı girişten sonra özgün oyun ana sayfası /home/ açılır.',
-  'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
-  'Deniz haritasına giriş, mevcut portalın seaTab nonce ve sunucu bileti akışıyla yapılır. Gerçek zamanlı oyun için uyumlu oyun sunucusu gereklidir.'
-].join('\n')+'\n');
+  '/ = Yeni tasarlanmış kaptan merkezi',
+  '/account/ = Kişisel hesap giriş / kayıt',
+  '/home/ = Yeni kaptan merkezinin uyumlu ikinci adresi',
+  '/play/ = Mevcut oyun portalı ve oyun ekranı; özgün oyun istemcisi korunur',
+  'Kaptan merkezi menüleri /play/?panel=... bağlantılarıyla mevcut portalın kendi gezinme menüsünü açar.',
+  'Aruba Kazanı görseli ve menü bağlantısı yeni kaptan merkezine eklidir.',
+  'Oyun sunucusu adresi bu dağıtımda bilerek boş bırakılmıştır; daha sonra yapılandırılacaktır.',
+  'Oyun bakiyesi ve envanter verileri sahte bir istemci sistemiyle üretilmez.'
+].join('\\n')+'\\n');
 const publishedCount = await count(dist);
 
 // Tamamlanan derlemeyi tek hamlede yayına hazır dist konumuna al.
