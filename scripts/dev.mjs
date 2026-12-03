@@ -25,7 +25,13 @@ createServer(async(req,res)=>{
     else if(p.startsWith('/assets/')||p.startsWith('/map/')||p.startsWith('/atlas/')||p.startsWith('/ui/')||p.startsWith('/ru/')||p.startsWith('/es/')||p.startsWith('/de/')||p.startsWith('/en/')||p.startsWith('/legal/')||['/robots.txt','/sitemap.xml','/manifest.json','/vercel.json','/favicon.ico','/favicon.png','/apple-touch-icon.png','/404.html','/llms.txt','/ship-unverified.json','/dmca-validation.html'].includes(p)) p='/Vercel-Site'+p;
     const f=normalize(join(root,p));
     if(!f.startsWith(root)) throw Error('Invalid path');
-    const d=await readFile(f);
+    let d=await readFile(f);
+    // In local preview, expose the isolated test panel only when ?local=1 is requested.
+    if(p==='/Vercel-Site/index.html' && new URL(req.url,'http://localhost').searchParams.get('local')==='1'){
+      let html=d.toString('utf8');
+      if(!html.includes('/game/local-playground.js')) html=html.replace('</body>','<script type="module" src="/game/local-playground.js"></script></body>');
+      d=Buffer.from(html,'utf8');
+    }
     res.writeHead(200,{'Content-Type':types[extname(f)]||'application/octet-stream'});
     res.end(d);
   }catch{
