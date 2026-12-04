@@ -1,7 +1,7 @@
 name: Build Windows installer and Android APK
 on:
   push:
-    branches: [apps/windows-installer-android-apk]
+    branches: [apps/windows-installer-android-apk, main]
     tags: ['v*']
   pull_request:
     branches: [main]
