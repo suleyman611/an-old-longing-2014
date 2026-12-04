@@ -101,7 +101,8 @@ Remove-Item -LiteralPath $TempRoot -Recurse -Force -ErrorAction SilentlyContinue
                 "-PidToWait", Environment.ProcessId.ToString(), "-Source", payload, "-Destination", root,
                 "-Executable", executable, "-TempRoot", temp })
                 start.ArgumentList.Add(arg);
-            Process.Start(start) ?? throw new InvalidOperationException("Güncelleme yardımcı işlemi başlatılamadı.");
+            var helperProcess = Process.Start(start);
+            if (helperProcess is null) throw new InvalidOperationException("Güncelleme yardımcı işlemi başlatılamadı.");
             Environment.Exit(0);
         }
         catch
