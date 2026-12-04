@@ -79,16 +79,15 @@ internal static class UpdateService
                 $ErrorActionPreference = 'Stop'
                 try {
                     Wait-Process -Id $ProcessId -ErrorAction SilentlyContinue
-                    $Backup = "$Target.update-backup"
-                    if (Test-Path $Backup) { Remove-Item $Backup -Recurse -Force }
-                    Move-Item -LiteralPath $Target -Destination $Backup
+                    $Launcher = Join-Path $Target 'AnOldLongingLauncher.exe'
+                    $NewLauncher = Join-Path $Stage 'AnOldLongingLauncher.exe'
+                    $Backup = Join-Path $TempRoot 'AnOldLongingLauncher.exe.backup'
+                    Copy-Item -LiteralPath $Launcher -Destination $Backup
                     try {
-                        Move-Item -LiteralPath $Stage -Destination $Target
-                        Start-Process -FilePath (Join-Path $Target 'AnOldLongingLauncher.exe')
-                        Remove-Item -LiteralPath $Backup -Recurse -Force
+                        Copy-Item -LiteralPath $NewLauncher -Destination $Launcher -Force
+                        Start-Process -FilePath $Launcher
                     } catch {
-                        if (Test-Path $Target) { Remove-Item $Target -Recurse -Force }
-                        Move-Item -LiteralPath $Backup -Destination $Target
+                        Copy-Item -LiteralPath $Backup -Destination $Launcher -Force
                         throw
                     }
                 } finally {
