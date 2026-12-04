@@ -146,11 +146,9 @@
   function dispatchRoute(game,route){
     try{
       if(!game||game.closed||game.location.origin!==window.location.origin)return false;
-      const gameNavReady=game.document.querySelector('#home .nav2009, #home [data-goto]');
-      if(!gameNavReady)return false;
-      const state=Object.assign({},game.history.state||{},{searetroPortal:route,searetroScroll:0});
-      game.history.replaceState(state,'','/play/');
-      game.dispatchEvent(new game.PopStateEvent('popstate',{state}));
+      const target=game.document.querySelector('#home [data-goto="'+route+'"]');
+      if(!target)return false;
+      target.click();
       return true;
     }catch(_){return false;}
   }
