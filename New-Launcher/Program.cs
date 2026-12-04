@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Drawing.Drawing2D;
 using System.Net;
+using System.IO.Compression;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace AnOldLonging.Launcher;
@@ -13,9 +15,10 @@ internal sealed class LauncherSettings
     public string CommunityUrl { get; set; } = "";
     public string NewsUrl { get; set; } = "";
     public string ServerStatusUrl { get; set; } = "";
+    public string UpdateManifestUrl { get; set; } = "https://github.com/suleyman611/an-old-longing-2014/releases/latest/download/launcher-manifest.json";
     public string GameExecutable { get; set; } = "../Windows-Client/SeaRetro.exe";
     public string GameArguments { get; set; } = "";
-    public bool EnableAutoUpdate { get; set; } = false;
+    public bool EnableAutoUpdate { get; set; } = true;
     public bool EnableGameLaunch { get; set; } = false;
     public bool LegacyEndpointsReplaced { get; set; } = false;
 }
@@ -37,6 +40,8 @@ internal sealed class LauncherForm : Form
     private readonly Label status = new();
     private readonly Button play = new();
     private readonly System.Windows.Forms.Timer pulse = new() { Interval = 5000 };
+    private bool updateCheckCompleted;
+    private bool updateInProgress;
 
     private static readonly Color Bg = Color.FromArgb(10, 18, 29);
     private static readonly Color Panel = Color.FromArgb(18, 32, 48);
@@ -59,7 +64,7 @@ internal sealed class LauncherForm : Form
         UpdateLaunchState();
         pulse.Tick += async (_, _) => await RefreshServerStatus();
         pulse.Start();
-        Shown += async (_, _) => await RefreshServerStatus();
+        Shown += async (_, _) => { await CheckForUpdatesAsync(); await RefreshServerStatus(); };
     }
 
     private void BuildUi()
@@ -86,7 +91,7 @@ internal sealed class LauncherForm : Form
 
         var settingsButton = new Button { Text = "AYARLAR", Location = new Point(34, 526), Size = new Size(130, 40), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(28, 47, 65), ForeColor = Color.White };
         settingsButton.FlatAppearance.BorderColor = Color.FromArgb(57, 86, 105); settingsButton.Click += (_, _) => OpenSettings(); Controls.Add(settingsButton);
-        var note = new Label { Text = "Otomatik güncelleme: KAPALI  |  Eski sunucuya yama isteği gönderilmez", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
+        var note = new Label { Text = "Güncellemeler launcher içinde kontrol edilir | Ayrı pencere açılmaz", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
     }
 
     private void AddLink(Control parent, string text, int x, Action action)
@@ -109,13 +114,93 @@ internal sealed class LauncherForm : Form
 
     private void UpdateLaunchState()
     {
-        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced && !settings.EnableAutoUpdate;
+        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced && updateCheckCompleted && !updateInProgress;
         play.Enabled = ready;
-        play.Text = ready ? "OYUNU BAŞLAT" : "SUNUCU BAĞLANTISI BEKLENİYOR";
-        if (!settings.LegacyEndpointsReplaced) status.Text = "SUNUCU DURUMU  •  Eski istemci bağlantıları henüz değiştirilmedi";
+        play.Text = ready ? "OYUNU BAŞLAT" : updateInProgress ? "GÜNCELLENİYOR…" : "SUNUCU BAĞLANTISI BEKLENİYOR";
+        if (updateInProgress) status.Text = "GÜNCELLEME • İndiriliyor ve hazırlanıyor…";
+        else if (!updateCheckCompleted) status.Text = "GÜNCELLEME • Kontrol ediliyor…";
+        else if (!settings.LegacyEndpointsReplaced) status.Text = "SUNUCU DURUMU  •  Eski istemci bağlantıları henüz değiştirilmedi";
         else if (!settings.EnableGameLaunch) status.Text = "SUNUCU DURUMU  •  Oyun başlatma ayarlardan etkinleştirilmeli";
         else status.Text = "SUNUCU DURUMU  •  Kontrol ediliyor…";
     }
+
+    private sealed class UpdateManifest
+    {
+        public string Version { get; set; } = "";
+        public string PackageUrl { get; set; } = "";
+        public string Sha256 { get; set; } = "";
+        public string Platform { get; set; } = "";
+    }
+
+    private async Task CheckForUpdatesAsync()
+    {
+        if (!settings.EnableAutoUpdate) { updateCheckCompleted = true; UpdateLaunchState(); return; }
+        try
+        {
+            status.Text = "GÜNCELLEME • Yeni sürüm kontrol ediliyor…";
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
+            using var response = await http.GetAsync(settings.UpdateManifestUrl);
+            response.EnsureSuccessStatusCode();
+            var manifest = JsonSerializer.Deserialize<UpdateManifest>(await response.Content.ReadAsStringAsync(),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (manifest is null || manifest.Platform != "win-x64" ||
+                !Uri.TryCreate(manifest.PackageUrl, UriKind.Absolute, out var packageUri) ||
+                packageUri.Scheme != Uri.UriSchemeHttps || manifest.Sha256.Length != 64)
+                throw new InvalidDataException("Güncelleme manifesti geçersiz.");
+            var current = Application.ProductVersion;
+            if (Version.TryParse(manifest.Version, out var remote) && Version.TryParse(current, out var local) && remote <= local)
+            {
+                status.Text = "GÜNCELLEME • Launcher güncel";
+                updateCheckCompleted = true; UpdateLaunchState(); return;
+            }
+            await DownloadAndApplyUpdateAsync(http, manifest, packageUri);
+        }
+        catch (Exception ex)
+        {
+            updateCheckCompleted = true;
+            status.Text = "GÜNCELLEME • Kontrol başarısız; oyun başlatılmadı";
+            play.Enabled = false;
+            MessageBox.Show("Güncelleme kontrolü tamamlanamadı. Güvenlik için oyun başlatılmadı.\n\n" + ex.Message,
+                "Güncelleme kontrolü", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private async Task DownloadAndApplyUpdateAsync(HttpClient http, UpdateManifest manifest, Uri packageUri)
+    {
+        updateInProgress = true; UpdateLaunchState();
+        var tempRoot = Path.Combine(Path.GetTempPath(), "AnOldLongingUpdate-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempRoot);
+        var zipPath = Path.Combine(tempRoot, "update.zip");
+        var extractPath = Path.Combine(tempRoot, "files");
+        Directory.CreateDirectory(extractPath);
+        status.Text = "GÜNCELLEME • Paket indiriliyor…";
+        var bytes = await http.GetByteArrayAsync(packageUri);
+        await File.WriteAllBytesAsync(zipPath, bytes);
+        var hash = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        if (!CryptographicOperations.FixedTimeEquals(System.Text.Encoding.ASCII.GetBytes(hash),
+            System.Text.Encoding.ASCII.GetBytes(manifest.Sha256.ToLowerInvariant())))
+            throw new InvalidDataException("Paket SHA-256 doğrulaması başarısız.");
+        status.Text = "GÜNCELLEME • Dosyalar hazırlanıyor…";
+        ZipFile.ExtractToDirectory(zipPath, extractPath, true);
+        if (!File.Exists(Path.Combine(extractPath, "AnOldLongingLauncher.exe")))
+            throw new InvalidDataException("Pakette launcher EXE bulunamadı.");
+        var installDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
+        var script = Path.Combine(tempRoot, "apply-update.cmd");
+        var lines = new[]
+        {
+            "@echo off",
+            "timeout /t 2 /nobreak >nul",
+            "robocopy " + Quote(extractPath) + " " + Quote(installDir) + " /E /R:2 /W:1 /XF launcher.settings.json",
+            "if errorlevel 8 exit /b 1",
+            "start " + Quote(Path.Combine(installDir, "AnOldLongingLauncher.exe")),
+            "rmdir /s /q " + Quote(tempRoot)
+        };
+        await File.WriteAllLinesAsync(script, lines, System.Text.Encoding.Default);
+        Process.Start(new ProcessStartInfo("cmd.exe", "/c " + Quote(script)) { UseShellExecute = false, CreateNoWindow = true });
+        Close();
+    }
+
+    private static string Quote(string value) => "\"" + value.Replace("\"", "\"\"") + "\"";
 
     private async Task RefreshServerStatus()
     {
@@ -175,7 +260,7 @@ internal sealed class SettingsForm : Form
     {
         Result = JsonSerializer.Deserialize<LauncherSettings>(JsonSerializer.Serialize(source)) ?? new();
         Text = "Launcher Ayarları"; Size = new Size(720, 650); StartPosition = FormStartPosition.CenterParent; BackColor = Color.FromArgb(13, 24, 36); ForeColor = Color.White; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
-        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi"), ("GameExecutable", "Oyun EXE yolu (göreli)"), ("GameArguments", "Oyun başlatma parametreleri") };
+        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi"), ("UpdateManifestUrl", "Güncelleme manifest adresi"), ("GameExecutable", "Oyun EXE yolu (göreli)"), ("GameArguments", "Oyun başlatma parametreleri") };
         int y = 20;
         foreach (var item in labels)
         {
@@ -185,12 +270,12 @@ internal sealed class SettingsForm : Form
         }
         enableLaunch.Location = new Point(22, y + 5); enableLaunch.AutoSize = true; enableLaunch.Checked = Result.EnableGameLaunch; Controls.Add(enableLaunch); y += 36;
         legacyReplaced.Location = new Point(22, y + 5); legacyReplaced.AutoSize = true; legacyReplaced.Checked = Result.LegacyEndpointsReplaced; Controls.Add(legacyReplaced); y += 48;
-        Controls.Add(new Label { Text = "Otomatik güncelleme bu yeni Launcher'da kapalı tutulur. Eski launcher kullanılmaz.", Location = new Point(22, y), Size = new Size(650, 28), ForeColor = Color.FromArgb(95, 205, 190) });
+        Controls.Add(new Label { Text = "Güncellemeler launcher içinde arka planda kontrol edilir; ayrı pencere açılmaz.", Location = new Point(22, y), Size = new Size(650, 28), ForeColor = Color.FromArgb(95, 205, 190) });
         var save = new Button { Text = "KAYDET", Location = new Point(535, 550), Size = new Size(145, 42), DialogResult = DialogResult.OK, BackColor = Color.FromArgb(25, 174, 190), ForeColor = Color.Black, FlatStyle = FlatStyle.Flat };
-        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = false; Result.EnableGameLaunch = enableLaunch.Checked; Result.LegacyEndpointsReplaced = legacyReplaced.Checked; };
+        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = true; Result.EnableGameLaunch = enableLaunch.Checked; Result.LegacyEndpointsReplaced = legacyReplaced.Checked; };
         Controls.Add(save); AcceptButton = save;
     }
 
-    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, "GameExecutable" => s.GameExecutable, "GameArguments" => s.GameArguments, _ => "" };
-    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "GameExecutable": s.GameExecutable = value; break; case "GameArguments": s.GameArguments = value; break; } }
+    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, "UpdateManifestUrl" => s.UpdateManifestUrl, "GameExecutable" => s.GameExecutable, "GameArguments" => s.GameArguments, _ => "" };
+    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "UpdateManifestUrl": s.UpdateManifestUrl = value; break; case "GameExecutable": s.GameExecutable = value; break; case "GameArguments": s.GameArguments = value; break; } }
 }
