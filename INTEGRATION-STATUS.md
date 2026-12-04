@@ -132,3 +132,42 @@ Kullanıcı onayıyla, orijinal ikili görseller bulunamayan alanlarda prosedür
 | Canlı oyuncu testi | Başlatılmadı | Kullanıcının son aşama doğrulaması |
 
 **Bu oranlar canlı oynanabilirlik yüzdesi değildir; kaynak koddaki entegrasyon seviyesinin tahminidir.** Orijinal oyun görselleri ve sunucu protokolü bulunmadan görev/market/filo/savaş işlemlerini tamamlandı olarak işaretlemek doğru olmaz.
+
+## 4 Aralık 2026 — gemi/harita ve mevcut oyun sistemleri yeniden denetimi
+
+Bu denetimde “özellik yok” ile “özellik kodda var ama sunucuya/varlığa bağlanması tamamlanmamış” ayrımı yapıldı.
+
+### Orijinal oyun sistemleri: kodda zaten mevcut
+- [x] Orijinal oyun giriş paketi `/assets/index-rjvsJT9h-r3.js`, Pixi istemciyi ve oyun arayüzünü başlatıyor.
+- [x] `portal-entry-Cw_I3ckv-r3.js`, orijinal oyun arayüzü ve portal oturum/bağlantı modüllerini yüklüyor.
+- [x] `winter-interface-Bcyw_pT1-r3.js` içinde gerçek istemci protokolü, WebSocket/MessagePort taşıması, hareket (`move`), saldırı (`attack`), top/zıpkın, onarım, görev ve portal işlem mesajları mevcut.
+- [x] Görev kabul/ödül akışları `acceptQuest` ve `claimQuestReward` isteklerini ve sunucu yanıtı/questGeneration doğrulamasını kullanıyor.
+- [x] Filo, filo adaları/kuleleri, pazar, açık artırma, tüccar, top/cephane, yetenek ve gemi geliştirme bölümleri orijinal portal paketinde mevcut.
+- [x] Yeni ana sayfa menüleri `/play/?portal=...` adresleriyle bu mevcut bölümlere yönlendiriliyor. Derleme betiği izinli rota listesini oyun portalı modülüne ekliyor.
+- [ ] Menü rotalarının hepsi tarayıcıda açılarak uçtan uca test edilmedi.
+- [ ] İşlemlerin gerçek sunucudan yanıt aldığı doğrulanmadı. Arayüz ve istemci protokolünün bulunması, sunucu tarafı hizmetin çalıştığı anlamına gelmez.
+
+**Sonuç:** Görev/filo/pazar/savaş sistemlerini sıfırdan yazmak gerekmiyor. Ana iş mevcut orijinal oyun modüllerini koruyarak portal menülerine bağlamak ve gerçek sunucu bağlantısı üzerinden doğrulamak.
+
+### Gemi, harita ve orijinal görseller: kod ile dosyalar ayrı
+- [x] Gemi yükleyicisi mevcut: `captured-ship-assets-L7mZEfzV-r3.js` ve `ship-library-CFTnIAT2-r3.js`.
+- [x] Gemi animasyonları için gerçek dosya yolu sözleşmesi mevcut: `/assets/har-light/ships/ship_{id}.json`, animasyon anahtarı `har_ship_{id}`.
+- [x] Gemi/nesne envanter manifesti 584 kayıt ve 21.942 kaynak kare metaverisi bekliyor.
+- [x] Harita yükleyicisi `map-scene-DBS7AyKl-r3.js`, harita/ada verilerini ağ üzerinden yüklemeye çalışıyor; klasik dünya haritası modülü de mevcut.
+- [ ] Depoda gemi animasyon JSON/atlas ikilileri ve 13 deniz texture paketi bulunmuyor.
+- [ ] `monster-sheets/index.json` boş (3 bayt); özgün Kraken/canavar atlas ikilileri yok.
+- [ ] `map/islands.json` ve `map/maps52/islands.json` dosyaları özgün ada görselleri değil, açıkça `procedural-island-fallback-masks` kaynağını belirten maske verileri.
+- [ ] `map/procedural-maps.json` da prosedürel harita yerleşimleri içeriyor; orijinal deniz/ada çizimleri yerine geçmez.
+- [ ] `optional-artwork-manifest.json` 680 dosya yolunu listeliyor ancak bu yolların hedefindeki 13 `sea-textures-*.json` paketi repoda bulunmuyor.
+- [ ] Bu nedenle kod ve yükleyiciler entegre olsa da orijinal görsel bütünlüğü henüz tamamlanmış sayılamaz.
+
+### Öncelikli, düzeltilmiş ilerleme
+| Öncelik | Alan | Kod/entegrasyon seviyesi | Açıklama |
+|---|---|---:|---|
+| 1 | Gemi, harita ve orijinal görseller | 30% | Yükleyici, atlas sözleşmesi, harita modülü ve manifestler var; asıl atlas/texture/animasyon dosyaları eksik |
+| 2 | Görev, filo, pazar, savaş ve diğer sistemler | 75% | Orijinal istemci ve portal bölümleri mevcut; yeni menü rota köprüsü var; tüm rotalar ve sunucu işlemleri canlı test edilmedi |
+| 3 | Orijinal oyun ekranı | 75% | Orijinal Pixi istemci ve portal modülleri korunmuş; eksik kaynak görselleri ve sunucu yüzünden tam açılış kanıtlanmadı |
+| 4 | Gerçek oyun sunucusu/WebSocket | 0% | Gerçek sunucu servisi ve doğrulanmış WSS endpoint bulunmuyor |
+| 5 | Web hesabı–oyun hesabı | 15% | Supabase web hesabı mevcut; oyun sunucusuna güvenli token köprüsü yok |
+
+**Öncelik kararı:** Yeni görev/filo/pazar/savaş motoru yazılmayacak. İlk olarak orijinal oyun paketinin eksik görsel/atlas/texture kaynakları bulunup mevcut yükleyicilerin beklediği tam yollara aktarılacak; aynı anda mevcut portal menülerinin oyun içindeki doğru bölümlere bağlanması korunacak. Ardından gerçek sunucu adresi ve kimlik doğrulama köprüsüyle işlemler doğrulanacak.
