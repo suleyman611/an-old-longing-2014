@@ -257,8 +257,10 @@ internal sealed class SettingsForm : Form
             fields[item.Key] = box; Controls.Add(box); y += 48;
         }
         Controls.Add(new Label { Text = "Gerçek oyun sunucusunun WSS adresini girin. HTTP web sitesi adresi burada kullanılamaz.", Location = new Point(22, y + 2), Size = new Size(650, 42), ForeColor = Color.FromArgb(95, 205, 190) });
+        var autoUpdate = new CheckBox { Text = "Kendi sunucumdaki manifest üzerinden otomatik güncellemeleri denetle", Location = new Point(22, y + 52), Size = new Size(650, 28), Checked = source.EnableAutoUpdate, ForeColor = Color.Gainsboro, BackColor = Color.FromArgb(13, 24, 36) };
+        Controls.Add(autoUpdate);
         var save = new Button { Text = "KAYDET", Location = new Point(535, 550), Size = new Size(145, 42), DialogResult = DialogResult.OK, BackColor = Color.FromArgb(25, 174, 190), ForeColor = Color.Black, FlatStyle = FlatStyle.Flat };
-        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = true; };
+        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = autoUpdate.Checked; };
         Controls.Add(save); AcceptButton = save;
     }
 
