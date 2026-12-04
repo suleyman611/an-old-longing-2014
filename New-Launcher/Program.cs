@@ -64,13 +64,28 @@ internal sealed class LauncherForm : Form
 
     private void BuildUi()
     {
-        var header = new Panel { Dock = DockStyle.Top, Height = 112, BackColor = Color.FromArgb(7, 14, 23), Padding = new Padding(34, 20, 30, 12) };
-        var title = new Label { Text = settings.GameTitle, Font = new Font("Segoe UI", 25, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(28, 18) };
-        var subtitle = new Label { Text = "YENİ OYUN MERKEZİ  •  ÖZEL SUNUCU", Font = new Font("Segoe UI", 9, FontStyle.Bold), AutoSize = true, ForeColor = Accent, Location = new Point(32, 64) };
-        header.Controls.Add(title); header.Controls.Add(subtitle); Controls.Add(header);
+        var header = new Panel { Dock = DockStyle.Top, Height = 124, BackColor = Color.FromArgb(7, 14, 23), Padding = new Padding(28, 18, 30, 12) };
+        header.Paint += (_, e) => { using var p = new Pen(Color.FromArgb(34, 67, 83)); e.Graphics.DrawLine(p, 0, header.Height - 1, header.Width, header.Height - 1); };
+        var emblem = new Panel { Location = new Point(28, 22), Size = new Size(68, 68), BackColor = Color.Transparent };
+        emblem.Paint += (_, e) => DrawBrandMark(e.Graphics, emblem.ClientRectangle);
+        var title = new Label { Text = "AN OLD LONGING", Font = new Font("Segoe UI", 23, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(112, 22) };
+        var year = new Label { Text = "2014", Font = new Font("Segoe UI", 11, FontStyle.Bold), AutoSize = true, ForeColor = Color.FromArgb(224, 184, 105), Location = new Point(342, 33) };
+        var subtitle = new Label { Text = "DENİZLERİN HİKÂYESİ  •  RESMÎ OYUN BAŞLATICISI", Font = new Font("Segoe UI", 9, FontStyle.Bold), AutoSize = true, ForeColor = Accent, Location = new Point(115, 67) };
+        header.Controls.Add(emblem); header.Controls.Add(title); header.Controls.Add(year); header.Controls.Add(subtitle); Controls.Add(header);
 
-        var hero = new Panel { Location = new Point(34, 142), Size = new Size(896, 245), BackColor = Panel };
-        hero.Paint += (_, e) => { using var p = new Pen(Color.FromArgb(42, 72, 91)); e.Graphics.DrawRectangle(p, 0, 0, hero.Width - 1, hero.Height - 1); };
+        var hero = new Panel { Location = new Point(34, 150), Size = new Size(896, 245), BackColor = Panel };
+        hero.Paint += (_, e) =>
+        {
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using var bg = new LinearGradientBrush(hero.ClientRectangle, Color.FromArgb(21, 47, 64), Color.FromArgb(12, 25, 40), 0f);
+            e.Graphics.FillRectangle(bg, hero.ClientRectangle);
+            using var border = new Pen(Color.FromArgb(55, 105, 119));
+            e.Graphics.DrawRectangle(border, 0, 0, hero.Width - 1, hero.Height - 1);
+            using var accentPen = new Pen(Color.FromArgb(224, 184, 105), 3);
+            e.Graphics.DrawLine(accentPen, 1, 1, 150, 1);
+            using var glow = new Pen(Color.FromArgb(28, 67, 83), 1);
+            for (int i = 0; i < 5; i++) e.Graphics.DrawArc(glow, hero.Width - 250 + i * 20, 18 + i * 18, 220, 150, 190, 155);
+        };
         var welcome = new Label { Text = "DENİZLER SENİ BEKLİYOR", Font = new Font("Segoe UI", 22, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(30, 28) };
         var info = new Label { Text = "Yeni sunucu bağlantısı hazırlanıyor. Sunucu ve web adreslerini ayarlardan tanımlayabilirsin.", Font = new Font("Segoe UI", 10), ForeColor = Muted, AutoSize = false, Size = new Size(780, 42), Location = new Point(34, 80) };
         status.Text = "SUNUCU DURUMU  •  Yapılandırılmadı"; status.ForeColor = Color.FromArgb(245, 190, 90); status.Font = new Font("Segoe UI", 10, FontStyle.Bold); status.AutoSize = true; status.Location = new Point(34, 143);
@@ -87,6 +102,30 @@ internal sealed class LauncherForm : Form
         var settingsButton = new Button { Text = "AYARLAR", Location = new Point(34, 526), Size = new Size(130, 40), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(28, 47, 65), ForeColor = Color.White };
         settingsButton.FlatAppearance.BorderColor = Color.FromArgb(57, 86, 105); settingsButton.Click += (_, _) => OpenSettings(); Controls.Add(settingsButton);
         var note = new Label { Text = "Launcher güncellemeleri GitHub üzerinden kontrol edilir  |  Oyun dosyaları korunur", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
+    }
+
+    private static void DrawBrandMark(Graphics graphics, Rectangle bounds)
+    {
+        graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        graphics.Clear(Color.Transparent);
+        float cx = bounds.Width / 2f, cy = bounds.Height / 2f;
+        using var gold = new Pen(Color.FromArgb(224, 184, 105), 2.2f);
+        using var teal = new Pen(Color.FromArgb(40, 190, 194), 2f);
+        using var dark = new SolidBrush(Color.FromArgb(10, 29, 43));
+        graphics.FillEllipse(dark, 3, 3, bounds.Width - 6, bounds.Height - 6);
+        graphics.DrawEllipse(gold, 4, 4, bounds.Width - 8, bounds.Height - 8);
+        graphics.DrawEllipse(teal, 9, 9, bounds.Width - 18, bounds.Height - 18);
+        graphics.DrawLine(gold, cx, 12, cx, bounds.Height - 12);
+        graphics.DrawLine(gold, 12, cy, bounds.Width - 12, cy);
+        PointF[] sail = { new(cx - 2, 17), new(cx - 2, 47), new(cx - 20, 44) };
+        PointF[] secondSail = { new(cx + 3, 23), new(cx + 3, 47), new(cx + 18, 43) };
+        using var sailBrush = new SolidBrush(Color.FromArgb(40, 190, 194));
+        graphics.FillPolygon(sailBrush, sail);
+        graphics.FillPolygon(Brushes.WhiteSmoke, secondSail);
+        using var hull = new Pen(Color.FromArgb(224, 184, 105), 3f);
+        graphics.DrawArc(hull, cx - 20, 39, 40, 15, 5, 170);
+        graphics.DrawLine(teal, cx, 13, cx - 5, 7);
+        graphics.DrawLine(teal, cx, 13, cx + 5, 7);
     }
 
     private void AddLink(Control parent, string text, int x, Action action)
