@@ -1,19 +1,25 @@
-# An Old Longing 2014 Launcher
+# An Old Longing 2014 — yeni Launcher
 
-Launcher, mevcut Windows oyun istemcisini tarayıcıya veya web sitesine yönlendirmeden doğrudan açar. Orijinal oyun EXE/DLL dosyaları ve oyun varlıkları korunur.
+Bu sürüm eski tarayıcıya yönlendiren BAT başlatıcısını ve GitHub Releases güncelleme akışını kullanmaz. Windows masaüstü Launcher, paket içindeki mevcut oyun istemcisini doğrudan başlatır. Orijinal oyun motoru, gemiler, haritalar, DLL ve oyun varlıkları korunur.
 
-## Sunucu bağlantısı
+## Site ve hesap portalı
 
-`launcher.settings.json` içindeki `GameSocketUrl` alanına gerçek oyun sunucusunun `wss://` adresi girilmelidir. Site adresi veya yalnızca HTTP sağlık kontrolü oyun sunucusu yerine geçmez. Ayarlardaki WSS alanı da aynı amaçla kullanılabilir.
+Varsayılan site: https://an-old-longing-2014.vercel.app/
 
-Başlat düğmesi, mevcut istemci EXE'si bulunduğunda ve geçerli bir WSS adresi tanımlandığında etkinleşir. Başlatma sırasında yalnızca `Windows-Client/bootstrap/app/config.js` dosyasındaki açık `gameSocketUrl` değeri güncellenir; istemci ikilileri, imzaları, DLL adları, hesap verileri ve diğer ayarlar değiştirilmez.
+Varsayılan hesap sayfası: https://an-old-longing-2014.vercel.app/account/
 
-**Önemli:** Mevcut istemci kodunda eski sunucu adresleri veya başka servis uçları gömülü olabilir. Bu değişiklik, istemcinin yalnızca bu `gameSocketUrl` alanını kullandığını kanıtlamaz ve eski tüm servisleri otomatik olarak değiştirmez. Gerçek sunucu protokolü, oturum açma ve oyun içi bağlantı testleri tamamlanmadan uyumluluk garantisi verilmez. WSS adresi henüz sağlanmadığı için varsayılan değer boş bırakılmıştır.
+Bu adresler launcher ayarlarından değiştirilebilir. Topluluk, haber ve durum API alanları boş bırakılmıştır; gerçek adresleri sağlandığında girilmelidir.
 
-## Windows paketi
+## Özel oyun sunucusu
 
-Kurulum EXE'si, Launcher ve mevcut `Windows-Client` klasörünü birlikte yükler. Launcher EXE'sini tek başına taşımayın. Otomatik Launcher güncellemesi, yayımlanmış ve SHA-256 özeti bulunan GitHub Release gerektirir.
+Launcher ayarlarında `GameSocketUrl` alanına gerçek oyun gateway adresi girilmelidir (`wss://...`). Bu alan boşsa oyun başlatılmaz; web sitesi adresi oyun sunucusu yerine kullanılmaz. Launcher yalnızca `Windows-Client/bootstrap/app/config.js` içindeki `gameSocketUrl` alanını günceller.
+
+**Önemli:** Eski istemcide gömülü başka SeaRetro servis adresleri bulunabilir. Tek bir WSS adresini ayarlamak tüm eski auth, patch, CDN veya oyun protokolü uçlarının değiştirildiğini kanıtlamaz. Gerçek sunucu protokolü, hesap oturumu ve oyun içi bağlantı test edilmeden tam uyumluluk iddiası verilmez.
+
+## Güncelleme
+
+GitHub Releases üzerinden harici otomatik güncelleme kapatılmıştır. Kendi sunucu/CDN manifesti ve hash doğrulama sözleşmesi sağlanana kadar Launcher otomatik dosya güncellemesi yapmaz.
 
 ## Android
 
-Android uygulaması ayrı bir WebView sarmalayıcıdır; Windows istemcisini çalıştırmaz ve yerel Android oyun motoru değildir. Android cihazlarda gerçek oyun oturumu ayrıca doğrulanmalıdır.
+Android paketi WebView sarmalayıcıdır; Windows oyun istemcisini çalıştırmaz ve native Android oyun portu değildir. Android oyun oturumu ayrıca doğrulanmalıdır.
