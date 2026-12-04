@@ -108,8 +108,11 @@ internal sealed class LauncherForm : Form
         var title = new Label { Text = settings.GameTitle, Font = new Font("Segoe UI", 25, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(28, 18) };
         var subtitle = new Label { Text = "", Font = new Font("Segoe UI", 9, FontStyle.Bold), AutoSize = true, ForeColor = Accent, Location = new Point(32, 64) };
         header.Controls.Add(title); Localize(subtitle, "subtitle"); header.Controls.Add(subtitle);
-        languageSelector.Items.AddRange(LauncherText.Languages.Select(x => x.Name).ToArray());\n        languageSelector.SelectedIndex = Math.Max(0, Array.FindIndex(LauncherText.Languages, x => x.Code == settings.Language));\n        languageSelector.Location = new Point(760, 38); languageSelector.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        languageSelector.SelectedIndexChanged += (_, _) => { if (languageSelector.SelectedIndex < 0) return; settings.Language = LauncherText.Languages[languageSelector.SelectedIndex].Code; SaveSettings(); ApplyLanguage(); };\n        header.Controls.Add(languageSelector); Controls.Add(header);
+        languageSelector.Items.AddRange(LauncherText.Languages.Select(x => x.Name).ToArray());
+        languageSelector.SelectedIndex = Math.Max(0, Array.FindIndex(LauncherText.Languages, x => x.Code == settings.Language));
+        languageSelector.Location = new Point(760, 38); languageSelector.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        languageSelector.SelectedIndexChanged += (_, _) => { if (languageSelector.SelectedIndex < 0) return; settings.Language = LauncherText.Languages[languageSelector.SelectedIndex].Code; SaveSettings(); ApplyLanguage(); };
+        header.Controls.Add(languageSelector); Controls.Add(header);
 
         var hero = new Panel { Location = new Point(34, 142), Size = new Size(896, 245), BackColor = Panel };
         hero.Paint += (_, e) => { using var p = new Pen(Color.FromArgb(42, 72, 91)); e.Graphics.DrawRectangle(p, 0, 0, hero.Width - 1, hero.Height - 1); };
@@ -182,7 +185,8 @@ internal sealed class LauncherForm : Form
             return;
         }
         var exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, settings.GameExecutable));
-        if (!File.Exists(exe)) { MessageBox.Show("Oyun dosyası bulunamadı:\n" + exe, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
+        if (!File.Exists(exe)) { MessageBox.Show("Oyun dosyası bulunamadı:
+" + exe, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
         try { var start = new ProcessStartInfo { FileName = exe, Arguments = settings.GameArguments, WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = false }; start.Environment["AOL_LANGUAGE"] = settings.Language; Process.Start(start); }
         catch (Exception ex) { MessageBox.Show("Oyun başlatılamadı: " + ex.Message, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); }
     }
