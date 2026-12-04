@@ -59,7 +59,7 @@ internal sealed class LauncherForm : Form
         UpdateLaunchState();
         pulse.Tick += async (_, _) => await RefreshServerStatus();
         pulse.Start();
-        Shown += async (_, _) => { await RefreshServerStatus(); await UpdateService.CheckAndOfferAsync(this); };
+        Shown += async (_, _) => await RefreshServerStatus();
     }
 
     private void BuildUi()
