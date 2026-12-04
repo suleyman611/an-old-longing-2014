@@ -55,10 +55,10 @@ playEntry = playEntry.replace('</head>', '<link rel="icon" type="image/svg+xml" 
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'play/brand-mark.svg'));
 const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
 if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ portalı korunamadı.');
-// /play/ doğrudan mevcut klasik oyun portalını açar. Portalın kendi seaTab
-// nonce + sunucu bileti akışı, gerçek deniz haritasına girişte çalışır.
-if (!playEntry.includes('/game/local-playground.js')) {
-  playEntry = playEntry.replace('</body>', '<script type="module" src="/game/local-playground.js"></script></body>');
+// /play/ yalnızca orijinal oyun istemcisini yükler. Yerel savaş simülasyonu
+// gerçek oyun ekranına bağlanmaz ve yayınlanan oyun girişine eklenmez.
+if (playEntry.includes('/game/local-playground.js')) {
+  throw new Error('Yerel test simülasyonu /play/ gerçek oyun girişine eklenemez.');
 }
 await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
@@ -176,7 +176,7 @@ if (missingPresentationAssets.length) {
 const gameHtml = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 if (/SeaRetro|searetro|An Old Longing 2014/i.test(gameHtml)) throw new Error('Legacy brand remains in the /play/ game entry HTML.');
 if (!gameHtml.includes('Kodla Kodlama') || !gameHtml.includes('/brand-mark.svg')) throw new Error('New game page brand/icon was not applied.');
-if (!gameHtml.includes('/game/local-playground.js') || !(await exists(path.join(dist,'game/local-playground.js')))) throw new Error('Isolated local gameplay panel is missing from /play/.');
+if (gameHtml.includes('/game/local-playground.js')) throw new Error('Yerel test simülasyonu gerçek /play/ oyun girişine bağlanmış.');
 const builtGameBundle = await fs.readFile(path.join(dist,'assets/index-rjvsJT9h-r3.js'),'utf8');
 if (!builtGameBundle.includes('new URL("/play/",location.origin)')) {
   throw new Error('Oyun ayrı sekmede aynı alan adının /play/ adresine bağlanmadı.');
@@ -319,7 +319,7 @@ try {
 console.log('An Old Longing 2014 build tamamlandı.');
 console.log(`Kaynak: ${projectRoot}`);
 console.log(`Çıktı: ${finalDist}`);
-console.log('Ekranlar: / (Giriş/Kayıt), /account/ (Giriş/Kayıt), /home/ (Yeni oyuncu merkezi), /play/ (Oyun + ?local=1 yerel test)');
+console.log('Ekranlar: / (Giriş/Kayıt), /account/ (Giriş/Kayıt), /home/ (Yeni oyuncu merkezi), /play/ (orijinal oyun istemcisi; yerel simülasyon bağlı değil)');
 console.log(`Yayınlanan dosya: ${publishedCount}`);
 console.log(`Oyun HTML referansları: ${refs.size}; eksik: ${missing.length}`);
 console.log(`Kaynak dosyaları: ${sourceFiles.length}; statik varlık yolları: ${assetRefs.size}; eksik: ${missingAssets.length}`);
