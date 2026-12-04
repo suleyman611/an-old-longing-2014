@@ -109,7 +109,7 @@ internal sealed class LauncherForm : Form
 
     private void UpdateLaunchState()
     {
-        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced && !settings.EnableAutoUpdate;
+        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced;
         play.Enabled = ready;
         play.Text = ready ? "OYUNU BAŞLAT" : "SUNUCU BAĞLANTISI BEKLENİYOR";
         if (!settings.LegacyEndpointsReplaced) status.Text = "SUNUCU DURUMU  •  Eski istemci bağlantıları henüz değiştirilmedi";
@@ -132,7 +132,7 @@ internal sealed class LauncherForm : Form
 
     private void StartGame()
     {
-        if (!settings.EnableGameLaunch || !settings.LegacyEndpointsReplaced || settings.EnableAutoUpdate)
+        if (!settings.EnableGameLaunch || !settings.LegacyEndpointsReplaced)
         {
             MessageBox.Show("Güvenlik için oyun başlatma kapalı. Önce özel sunucu adresleri ve oyun istemcisinin bağlantıları doğrulanmalı. Eski güncelleme sistemi etkinleştirilmeyecek.", "Sunucu kurulumu tamamlanmadı", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
