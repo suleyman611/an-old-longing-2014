@@ -119,6 +119,10 @@ const requiredGameRoutes = [
 for (const route of requiredGameRoutes) {
   if (!homeEntry.includes('data-game-route="'+route+'"')) throw new Error('Yeni ana sayfada oyun menü rotası eksik: '+route);
 }
+const gameHomeBundle = await fs.readFile(path.join(dist,'assets/home-DL-p9wh--r3.js'),'utf8');
+for (const route of requiredGameRoutes) {
+  if (!gameHomeBundle.includes('goto:"'+route+'"')) throw new Error('Orijinal oyun istemcisinde gerçek menü rotası bulunamadı: '+route);
+}
 if (!homeEntry.includes('gameNavReady') || !homeEntry.includes('searetroPortal:route')) {
   throw new Error('Yeni ana sayfa ile orijinal oyun arasında menü yönlendirme köprüsü eksik.');
 }
