@@ -69,7 +69,7 @@ jobs:
           if (!auth.includes('id="authForm"') || !auth.includes('src="./app.js"')) throw new Error('Login/register screen is missing from /account/');
           if (!home.includes('Kodla Kodlama') || home.includes('classic-portal-skin') || home.includes('RetroTahoma')) throw new Error('The /home/ branded portal is missing or contains the legacy portal skin');
           for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barınak','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) if (!home.includes(label)) throw new Error(`Homepage menu missing: ${label}`);
-          if (/href=["'][^"']*\\/play\\/\\?portal=/.test(home)) throw new Error('New homepage must not route menus into the game client');
+          if (home.includes('portal=')) throw new Error('New homepage must not route menus into the game client');
           for (const section of ['kamara','tersane','tüccar','pazar','taverna','barinak','donanma','seref-salonu','etkinlik-magazasi','gorev-ilerlemesi','haberler','oneriler','aruba-kazani']) {
             if (!home.includes('id="'+section+'"')) throw new Error(`Homepage section missing: ${section}`);
           }
