@@ -32,6 +32,11 @@ jobs:
         run: |
           Copy-Item New-Launcher/launcher.settings.json New-Launcher/publish/launcher.settings.json
           if (!(Test-Path New-Launcher/publish/AnOldLongingLauncher.exe)) { throw "Branded launcher EXE missing." }
+      - name: Download Microsoft Edge WebView2 Evergreen Bootstrapper
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile "New-Launcher/publish/MicrosoftEdgeWebView2Setup.exe"
+          if (!(Test-Path "New-Launcher/publish/MicrosoftEdgeWebView2Setup.exe")) { throw "WebView2 bootstrapper download failed." }
       - name: Create versioned update package and SHA-256 manifest
         shell: pwsh
         run: |
