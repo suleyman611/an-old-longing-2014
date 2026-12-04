@@ -61,11 +61,13 @@ jobs:
           if (!auth.includes('id="authForm"') || !auth.includes('src="./app.js"')) throw new Error('Login/register screen is missing from /account/');
           if (!home.includes('Kodla Kodlama') || home.includes('classic-portal-skin') || home.includes('RetroTahoma')) throw new Error('The /home/ branded portal is missing or contains the legacy portal skin');
           for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barınak','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) if (!home.includes(label)) throw new Error(`Homepage menu missing: ${label}`);
-          if (home.includes('portal=')) throw new Error('New homepage must not route menus into the game client');
-          for (const section of ['kamara','tersane','tüccar','pazar','taverna','barinak','donanma','seref-salonu','etkinlik-magazasi','gorev-ilerlemesi','haberler','oneriler','aruba-kazani']) {
-            if (!home.includes('id="'+section+'"')) throw new Error(`Homepage section missing: ${section}`);
-          }
-                    console.log('Route smoke test passed: login/register / and /account/, player portal /home/, original game client /play/ (local simulation kept separate).');
+          if (home.includes('class="side"') || home.includes('class="tile"') || home.includes('id="sections"')) throw new Error('Duplicate legacy sidebar or tile section remains on /home/');
+          if (!home.includes('brand-logo') || !home.includes('/brand-mark.svg')) throw new Error('Branded homepage logo is missing');
+          if (!home.includes('OYUNU BAŞLAT') || !home.includes('ARUBA KAZANI')) throw new Error('Quick launch or Aruba Cauldron shortcut is missing');
+          if (!home.includes("aolRoute") || !home.includes('data-game-route="market:aruba"')) throw new Error('Homepage game navigation bridge is missing');
+          const game = fs.readFileSync('dist/play/index.html', 'utf8');
+          if (!game.includes("params.get('aolRoute')") || !game.includes('target.click()')) throw new Error('Original game client route-resume bridge is missing');
+          console.log('Route smoke test passed: login/register / and /account/, branded portal /home/, original game client /play/, launch and Aruba shortcuts.');
           NODE
       # Eski uygulamadan otomatik varlık alma/commit etme adımı kaldırıldı.
       - name: Upload build package and verification report
