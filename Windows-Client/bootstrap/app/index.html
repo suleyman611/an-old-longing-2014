@@ -73,7 +73,7 @@
             },
             "logo": {
               "@type": "ImageObject",
-              "url": "https://an-old-longing-2014.vercel.app/assets/ui/2009/searetro-logo-integrated.png",
+              "url": "https://an-old-longing-2014.vercel.app/brand-mark.svg",
               "width": 576,
               "height": 300
             }
@@ -928,7 +928,11 @@
     <link rel="modulepreload" crossorigin href="/assets/vendor-pixi-Doq0gW2U-r3.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CColSzPc-r3.css">
     <link rel="stylesheet" href="/assets/game-skin-abyssal.css?v=1" />
-  </head>
+  
+<style id="aol-loading-screen-style">
+#aol-loading-screen{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#174653 0%,#0b2533 42%,#06121d 100%);color:#f5e6bf;font-family:Georgia,'Times New Roman',serif;transition:opacity .65s ease,visibility .65s ease}#aol-loading-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}#aol-loading-card{display:flex;flex-direction:column;align-items:center;gap:15px;padding:34px 42px;text-align:center}#aol-loading-mark{width:86px;height:86px;filter:drop-shadow(0 0 18px #4ad3c866);animation:aol-mark-float 2.8s ease-in-out infinite}#aol-loading-ring{width:124px;height:124px;position:absolute;border:1px solid #d9b87566;border-top-color:#9af0df;border-radius:50%;animation:aol-ring-spin 3.4s linear infinite}#aol-loading-name{font-size:clamp(20px,4vw,30px);font-weight:700;letter-spacing:.16em;text-shadow:0 2px 12px #000}#aol-loading-caption{font:11px/1.5 Arial,sans-serif;letter-spacing:.24em;color:#9ed6cc;text-transform:uppercase}#aol-loading-track{width:min(240px,65vw);height:3px;margin-top:7px;background:#ffffff20;overflow:hidden;border-radius:9px}#aol-loading-track:after{content:"";display:block;width:38%;height:100%;background:linear-gradient(90deg,#9af0df,#e8bd75);box-shadow:0 0 12px #9af0df;animation:aol-progress 1.7s ease-in-out infinite}@keyframes aol-ring-spin{to{transform:rotate(360deg)}}@keyframes aol-mark-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.04)}}@keyframes aol-progress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}@media(prefers-reduced-motion:reduce){#aol-loading-ring,#aol-loading-mark,#aol-loading-track:after{animation:none}}
+</style>
+</head>
   <body>
     <main id="seo-prerender" style="max-width:960px;margin:24px auto;padding:20px;color:#f3e2bc;font-family:Tahoma,Verdana,sans-serif;line-height:1.6;">
       <header>
@@ -1232,5 +1236,43 @@
     </noscript>
 
 
-  </body>
+  <script>
+(function(){
+  const params=new URLSearchParams(window.location.search);
+  const route=params.get('aolRoute');
+  if(!route||!/^[a-z-]+:[a-z0-9_-]+$/.test(route))return;
+  let completed=false;
+  const tryNavigate=()=>{
+    if(completed)return;
+    const home=document.querySelector('#home');
+    if(!home||!home.querySelector('.nav2009'))return;
+    const target=home.querySelector('[data-goto="'+route+'"]');
+    if(!target)return;
+    completed=true;
+    observer.disconnect();
+    target.click();
+    params.delete('aolRoute');
+    const query=params.toString();
+    history.replaceState(history.state,'',location.pathname+(query?'?'+query:'')+location.hash);
+  };
+  const observer=new MutationObserver(tryNavigate);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  tryNavigate();
+  window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+})();
+</script>
+
+<div id="aol-loading-screen" role="status" aria-live="polite" aria-label="An Old Longing 2014 yükleniyor"><div id="aol-loading-card"><div style="position:relative;width:124px;height:124px;display:grid;place-items:center"><div id="aol-loading-ring"></div><img id="aol-loading-mark" src="/brand-mark.svg" alt="An Old Longing 2014"></div><div id="aol-loading-name">AN OLD LONGING 2014</div><div id="aol-loading-caption">Açık denizlere hazırlanıyor</div><div id="aol-loading-track"></div></div></div>
+<script>
+(function(){
+ const screen=document.getElementById('aol-loading-screen');if(!screen)return;
+ let dismissed=false;
+ const dismiss=()=>{if(dismissed)return;dismissed=true;screen.classList.add('is-hidden');window.setTimeout(()=>screen.remove(),750);observer.disconnect();};
+ const ready=()=>Boolean(document.querySelector('canvas'));
+ const check=()=>{if(ready())window.setTimeout(dismiss,700);};
+ const observer=new MutationObserver(check);observer.observe(document.documentElement,{childList:true,subtree:true});
+ check();window.addEventListener('load',check,{once:true});window.setTimeout(dismiss,18000);
+})();
+</script>
+</body>
 </html>

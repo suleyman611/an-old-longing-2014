@@ -7,7 +7,8 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",
     "verify:game-assets": "node scripts/verify-game-assets.mjs",
-    "import:game-assets": "node scripts/import-game-assets.mjs"
+    "import:game-assets": "node scripts/import-game-assets.mjs",
+    "test:game": "node --test Vercel-Site/game/*.test.js"
   },
   "description": "An Old Longing 2014 static website with optional Supabase account portal"
 }
