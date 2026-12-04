@@ -24,7 +24,8 @@ jobs:
       - name: Publish self-contained launcher
         shell: pwsh
         run: |
-          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '1.0.0' }
+          $version = (Select-String -Path New-Launcher/AnOldLonging.Launcher.csproj -Pattern '<Version>([^<]+)</Version>').Matches.Groups[1].Value
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           dotnet publish New-Launcher/AnOldLonging.Launcher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true "/p:Version=$version" -o New-Launcher/publish
           if ($LASTEXITCODE -ne 0) { throw "Launcher publish failed." }
       - name: Include launcher settings
@@ -70,6 +71,40 @@ jobs:
             AnOldLonging-Windows-Portable.zip
             New-Launcher/publish/**
           if-no-files-found: error
+
+  deploy-own-website:
+    needs: windows-installer
+    if: github.event_name != 'pull_request' && needs.windows-installer.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download generated update package and manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: AnOldLonging-Launcher-Update
+          path: launcher-update
+      - name: Publish launcher updates to the existing Vercel site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::warning::Vercel secrets are missing. Update ZIP and manifest were built and uploaded as an artifact, but not published to the website."
+            exit 0
+          fi
+          npm install
+          mkdir -p .vercel
+          printf '{"orgId":"%s","projectId":"%s"}' "$VERCEL_ORG_ID" "$VERCEL_PROJECT_ID" > .vercel/project.json
+          npx vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx vercel build --prod --token="$VERCEL_TOKEN"
+          mkdir -p .vercel/output/static/launcher
+          cp launcher-update/manifest.json .vercel/output/static/launcher/manifest.json
+          cp launcher-update/AnOldLongingLauncher-win-x64.zip .vercel/output/static/launcher/AnOldLongingLauncher-win-x64.zip
+          npx vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
   android-apk:
     runs-on: ubuntu-latest
     steps:
