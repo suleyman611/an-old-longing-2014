@@ -1,25 +1,36 @@
-# An Old Longing 2014 — yeni Launcher
+# An Old Longing 2014 — Windows Launcher
 
-Bu sürüm eski tarayıcıya yönlendiren BAT başlatıcısını ve GitHub Releases güncelleme akışını kullanmaz. Windows masaüstü Launcher, paket içindeki mevcut oyun istemcisini doğrudan başlatır. Orijinal oyun motoru, gemiler, haritalar, DLL ve oyun varlıkları korunur.
+Yeni Launcher tek giriş noktasıdır. Eski SeaRetro masaüstü başlatıcısı/EXE'si kuruluma veya taşınabilir pakete dahil edilmez ve çalıştırılmaz. Launcher mevcut oyunun yayınlanmış web istemcisini kendi WebView2 penceresinde `/play/` adresinden açar; yeni oyun yapılmaz, mevcut oyun ekranı ve oyun varlıkları korunur.
 
 ## Site ve hesap portalı
 
-Varsayılan site: https://an-old-longing-2014.vercel.app/
+- Site: https://an-old-longing-2014.vercel.app/
+- Hesap: https://an-old-longing-2014.vercel.app/account/
+- Oyun: https://an-old-longing-2014.vercel.app/play/
 
-Varsayılan hesap sayfası: https://an-old-longing-2014.vercel.app/account/
+## Oyun sunucusu
 
-Bu adresler launcher ayarlarından değiştirilebilir. Topluluk, haber ve durum API alanları boş bırakılmıştır; gerçek adresleri sağlandığında girilmelidir.
+Ayarlar bölümünde gerçek `wss://` oyun gateway adresi girilmelidir. Boş veya geçersiz WSS adresiyle oyun başlatılmaz. Launcher, WebView2 belgesi oluşturulmadan önce `window.GAME_CONFIG.gameSocketUrl` değerini uygular. WSS adresi girilmesi, sunucunun oyun protokolüyle uyumlu olduğunu tek başına kanıtlamaz; gerçek giriş ve oyun oturumu testi gerekir.
 
-## Özel oyun sunucusu
+## Launcher güncellemeleri
 
-Launcher ayarlarında `GameSocketUrl` alanına gerçek oyun gateway adresi girilmelidir (`wss://...`). Bu alan boşsa oyun başlatılmaz; web sitesi adresi oyun sunucusu yerine kullanılmaz. Launcher yalnızca `Windows-Client/bootstrap/app/config.js` içindeki `gameSocketUrl` alanını günceller.
+Manifest adresi: `https://an-old-longing-2014.vercel.app/launcher/manifest.json`
 
-**Önemli:** Eski istemcide gömülü başka SeaRetro servis adresleri bulunabilir. Tek bir WSS adresini ayarlamak tüm eski auth, patch, CDN veya oyun protokolü uçlarının değiştirildiğini kanıtlamaz. Gerçek sunucu protokolü, hesap oturumu ve oyun içi bağlantı test edilmeden tam uyumluluk iddiası verilmez.
+Manifest biçimi:
+```json
+{
+  "version": "1.0.1",
+  "packageUrl": "https://an-old-longing-2014.vercel.app/launcher/AnOldLongingLauncher-win-x64.zip",
+  "sha256": "64-karakterlik-kucuk-harf-sha256"
+}
+```
 
-## Güncelleme
+Windows CI paketi sürümlü ZIP ve SHA-256 manifesti üretir. Launcher HTTPS, aynı host, sürüm, SHA-256 ve ZIP içindeki yolları doğrular; ayar dosyasını koruyarak güncellemeyi uygular. Otomatik güncelleme varsayılan olarak kapalıdır ve ancak manifest ile ZIP dosyaları kendi Vercel projesinde gerçekten yayımlandıktan sonra Ayarlar'dan açılmalıdır. Vercel dağıtımı için GitHub Actions `VERCEL_TOKEN`, `VERCEL_ORG_ID` ve `VERCEL_PROJECT_ID` secrets değerleri gerekir.
 
-GitHub Releases üzerinden harici otomatik güncelleme kapatılmıştır. Kendi sunucu/CDN manifesti ve hash doğrulama sözleşmesi sağlanana kadar Launcher otomatik dosya güncellemesi yapmaz.
+## Eski EXE ve mevcut oyun
+
+`SeaRetro.exe` eski masaüstü istemcisidir; yeni Launcher tarafından kullanılmaz ve yeni kurulum paketine konmaz. Web oyun istemcisinin kaynakları `Windows-Client/bootstrap/app` altındaki dosyalardır; bunlar yayın derlemesinde `/play/` olarak kullanılır ve korunur.
 
 ## Android
 
-Android paketi WebView sarmalayıcıdır; Windows oyun istemcisini çalıştırmaz ve native Android oyun portu değildir. Android oyun oturumu ayrıca doğrulanmalıdır.
+Android paketi WebView sarmalayıcıdır; native Android oyun portu değildir.
