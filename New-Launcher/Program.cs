@@ -16,7 +16,8 @@ internal sealed class LauncherSettings
     public string NewsUrl { get; set; } = "";
     public string ServerStatusUrl { get; set; } = "";
     public string GameSocketUrl { get; set; } = "";
-    public bool EnableAutoUpdate { get; set; } = false;
+    public string UpdateManifestUrl { get; set; } = "https://an-old-longing-2014.vercel.app/launcher/manifest.json";
+    public bool EnableAutoUpdate { get; set; } = true;
 }
 
 internal static class Program
@@ -201,10 +202,12 @@ internal sealed class GameWindow : Form
 {
     private readonly WebView2 browser = new() { Dock = DockStyle.Fill };
     private readonly Uri gameUri;
+    private readonly string gameSocketUrl;
 
-    public GameWindow(Uri uri)
+    public GameWindow(Uri uri, string socketUrl)
     {
         gameUri = uri;
+        gameSocketUrl = socketUrl;
         Text = "An Old Longing 2014";
         WindowState = FormWindowState.Maximized;
         BackColor = Color.FromArgb(10, 18, 29);
@@ -214,6 +217,14 @@ internal sealed class GameWindow : Form
             try
             {
                 await browser.EnsureCoreWebView2Async();
+                if (!string.IsNullOrWhiteSpace(gameSocketUrl))
+                {
+                    if (!Uri.TryCreate(gameSocketUrl, UriKind.Absolute, out var ws) || ws.Scheme != "wss")
+                        throw new InvalidOperationException("GameSocketUrl wss:// adresi olmalıdır.");
+                    var json = JsonSerializer.Serialize(gameSocketUrl);
+                    var script = "(() => { let current; Object.defineProperty(window, 'GAME_CONFIG', { configurable: true, get: () => current, set: value => { if (value && typeof value === 'object') value.gameSocketUrl = " + json + "; current = value; } }); })();";
+                    await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(script);
+                }
                 browser.CoreWebView2.Settings.AreDefaultContextMenusEnabled = true;
                 browser.CoreWebView2.Settings.IsStatusBarEnabled = false;
                 browser.Source = gameUri;
@@ -251,6 +262,6 @@ internal sealed class SettingsForm : Form
         Controls.Add(save); AcceptButton = save;
     }
 
-    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, _ => "" };
+    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, "GameSocketUrl" => s.GameSocketUrl, "UpdateManifestUrl" => s.UpdateManifestUrl, _ => "" };
     private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "GameSocketUrl": s.GameSocketUrl = value; break; case "UpdateManifestUrl": s.UpdateManifestUrl = value; break; } }
 }
