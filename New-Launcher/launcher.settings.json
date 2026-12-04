@@ -6,6 +6,6 @@
   "NewsUrl": "",
   "ServerStatusUrl": "",
   "GameSocketUrl": "",
-  "EnableAutoUpdate": true,
+  "EnableAutoUpdate": false,
   "UpdateManifestUrl": "https://an-old-longing-2014.vercel.app/launcher/manifest.json"
 }
