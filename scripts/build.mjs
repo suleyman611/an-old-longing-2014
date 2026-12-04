@@ -7,14 +7,13 @@ const exists = async p => { try { await fs.access(p); return true; } catch { ret
 const projectRoot = await exists(path.join(repoRoot, 'Vercel-Site/index.html'))
   ? repoRoot : path.join(repoRoot, 'release');
 const site = path.join(projectRoot, 'Vercel-Site');
-const nativeHome = path.join(projectRoot, 'Windows-Client','bootstrap','app','home');
 const newHome = path.join(repoRoot, 'New-Site');
 const account = path.join(projectRoot, 'account');
 const dist = path.join(repoRoot, '.dist-staging');
 const finalDist = path.join(repoRoot, 'dist');
 const backupDist = path.join(repoRoot, '.dist-backup');
 
-for (const rel of ['Vercel-Site/index.html','Windows-Client/bootstrap/app/home/index.html','Windows-Client/bootstrap/app/home/home-auth.js','account/index.html','account/app.js','account/supabase-config.js']) {
+for (const rel of ['Vercel-Site/index.html','account/index.html','account/app.js','account/supabase-config.js']) {
   if (!(await exists(path.join(projectRoot, rel)))) throw new Error(`Gerekli kaynak dosya bulunamadı: ${rel}`);
 }
 // Önce geçici dizinde derle; mevcut çalışan dist klasörünü hata halinde koru.
@@ -25,30 +24,7 @@ await fs.mkdir(dist,{recursive:true});
 await fs.cp(site,dist,{recursive:true});
 await fs.cp(site,path.join(dist,'play'),{recursive:true});
 
-// Orijinal oyun JavaScript paketi değiştirilmez; /play/ yalnızca mevcut istemciyi sunar.
-// /play yalnızca oyuncu merkezinin ürettiği tek kullanımlık deniz sekmesiyle açılır.
-// /play/ doğrudan mevcut portal girişini gösterir; deniz oturumu oyun içi el sıkışmayla açılır.
-let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
-// /play/ aynı oyun istemcisini korur; yalnızca eski site markası ve eski ikon/metadata temizlenir.
-playEntry = playEntry
-  .replaceAll('An Old Longing 2014', 'Kodla Kodlama')
-  .replaceAll('SeaRetro', 'Kodla Kodlama')
-  .replaceAll('searetro', 'kodlakodlama')
-  .replace(/<meta name="application-name"[^>]*>/i, '<meta name="application-name" content="Kodla Kodlama">')
-  .replace(/<meta name="apple-mobile-web-app-title"[^>]*>/i, '<meta name="apple-mobile-web-app-title" content="Kodla Kodlama">')
-  .replace(/<title>[^<]*<\/title>/i, '<title>Kodla Kodlama — Oyun</title>')
-  .replace(/<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>/gi, '')
-  .replace(/<link rel="manifest"[^>]*>/i, '');
-playEntry = playEntry.replace('</head>', '<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
-await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'play/brand-mark.svg'));
-const gameBundleTag = '<script type="module" crossorigin src="/assets/index-rjvsJT9h-r3.js"></script>';
-if (!playEntry.includes(gameBundleTag)) throw new Error('Oyun giriş betiği bulunamadı; /play/ portalı korunamadı.');
-// /play/ yalnızca orijinal oyun istemcisini yükler. Yerel savaş simülasyonu
-// gerçek oyun ekranına bağlanmaz ve yayınlanan oyun girişine eklenmez.
-if (playEntry.includes('/game/local-playground.js')) {
-  throw new Error('Yerel test simülasyonu /play/ gerçek oyun girişine eklenemez.');
-}
-await fs.writeFile(path.join(dist,'play/index.html'),playEntry);
+// /play/ ve oyun istemcisi kaynakları Vercel-Site kopyasından aynen korunur.
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 // Hesap ekranı ayrı tutulur; ana sayfaya dönüş bağlantısı portal köküne gider.
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
