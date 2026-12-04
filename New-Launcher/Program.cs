@@ -42,6 +42,7 @@ internal sealed class LauncherForm : Form
     private readonly System.Windows.Forms.Timer pulse = new() { Interval = 5000 };
     private bool updateCheckCompleted;
     private bool updateInProgress;
+    private bool updateFailed;
 
     private static readonly Color Bg = Color.FromArgb(10, 18, 29);
     private static readonly Color Panel = Color.FromArgb(18, 32, 48);
@@ -114,7 +115,7 @@ internal sealed class LauncherForm : Form
 
     private void UpdateLaunchState()
     {
-        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced && updateCheckCompleted && !updateInProgress;
+        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced && updateCheckCompleted && !updateInProgress && !updateFailed;
         play.Enabled = ready;
         play.Text = ready ? "OYUNU BAŞLAT" : updateInProgress ? "GÜNCELLENİYOR…" : "SUNUCU BAĞLANTISI BEKLENİYOR";
         if (updateInProgress) status.Text = "GÜNCELLEME • İndiriliyor ve hazırlanıyor…";
@@ -158,10 +159,10 @@ internal sealed class LauncherForm : Form
         catch (Exception ex)
         {
             updateCheckCompleted = true;
+            updateFailed = true;
+            updateInProgress = false;
             status.Text = "GÜNCELLEME • Kontrol başarısız; oyun başlatılmadı";
             play.Enabled = false;
-            MessageBox.Show("Güncelleme kontrolü tamamlanamadı. Güvenlik için oyun başlatılmadı.\n\n" + ex.Message,
-                "Güncelleme kontrolü", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 
