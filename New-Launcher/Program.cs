@@ -59,7 +59,7 @@ internal sealed class LauncherForm : Form
         UpdateLaunchState();
         pulse.Tick += async (_, _) => await RefreshServerStatus();
         pulse.Start();
-        Shown += async (_, _) => await RefreshServerStatus();
+        Shown += async (_, _) => { await RefreshServerStatus(); await UpdateService.CheckAndOfferAsync(this); };
     }
 
     private void BuildUi()
@@ -86,7 +86,7 @@ internal sealed class LauncherForm : Form
 
         var settingsButton = new Button { Text = "AYARLAR", Location = new Point(34, 526), Size = new Size(130, 40), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(28, 47, 65), ForeColor = Color.White };
         settingsButton.FlatAppearance.BorderColor = Color.FromArgb(57, 86, 105); settingsButton.Click += (_, _) => OpenSettings(); Controls.Add(settingsButton);
-        var note = new Label { Text = "Otomatik güncelleme: KAPALI  |  Eski sunucuya yama isteği gönderilmez", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
+        var note = new Label { Text = "Launcher güncellemeleri GitHub üzerinden kontrol edilir  |  Oyun dosyaları korunur", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
     }
 
     private void AddLink(Control parent, string text, int x, Action action)
@@ -185,9 +185,9 @@ internal sealed class SettingsForm : Form
         }
         enableLaunch.Location = new Point(22, y + 5); enableLaunch.AutoSize = true; enableLaunch.Checked = Result.EnableGameLaunch; Controls.Add(enableLaunch); y += 36;
         legacyReplaced.Location = new Point(22, y + 5); legacyReplaced.AutoSize = true; legacyReplaced.Checked = Result.LegacyEndpointsReplaced; Controls.Add(legacyReplaced); y += 48;
-        Controls.Add(new Label { Text = "Otomatik güncelleme bu yeni Launcher'da kapalı tutulur. Eski launcher kullanılmaz.", Location = new Point(22, y), Size = new Size(650, 28), ForeColor = Color.FromArgb(95, 205, 190) });
+        Controls.Add(new Label { Text = "Launcher güncellemeleri GitHub Releases üzerinden doğrulanarak alınır. Oyun sunucusu güncellemesi yapılmaz.", Location = new Point(22, y), Size = new Size(650, 28), ForeColor = Color.FromArgb(95, 205, 190) });
         var save = new Button { Text = "KAYDET", Location = new Point(535, 550), Size = new Size(145, 42), DialogResult = DialogResult.OK, BackColor = Color.FromArgb(25, 174, 190), ForeColor = Color.Black, FlatStyle = FlatStyle.Flat };
-        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = false; Result.EnableGameLaunch = enableLaunch.Checked; Result.LegacyEndpointsReplaced = legacyReplaced.Checked; };
+        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = true; Result.EnableGameLaunch = enableLaunch.Checked; Result.LegacyEndpointsReplaced = legacyReplaced.Checked; };
         Controls.Add(save); AcceptButton = save;
     }
 
