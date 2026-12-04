@@ -31,6 +31,9 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item New-Launcher/launcher.settings.json New-Launcher/publish/launcher.settings.json
+          if (!(Test-Path Windows-Client/SeaRetro.exe)) { throw "Existing Windows game client is missing." }
+          Copy-Item Windows-Client New-Launcher/publish/Windows-Client -Recurse -Force
+          if (!(Test-Path New-Launcher/publish/Windows-Client/SeaRetro.exe)) { throw "Game client packaging failed." }
       - name: Compile installer
         uses: Minionguyjpro/Inno-Setup-Action@v1.2.5
         with:
