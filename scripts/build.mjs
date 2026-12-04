@@ -25,19 +25,7 @@ await fs.mkdir(dist,{recursive:true});
 await fs.cp(site,dist,{recursive:true});
 await fs.cp(site,path.join(dist,'play'),{recursive:true});
 
-// Oyun sekmesini her durumda bu dağıtımın kendi /play/ adresinde aç.
-// Eski/harici GAME_CONFIG.gameUrl değerleri yeni portalı başka siteye taşıyamaz.
-const gameBundlePath = path.join(dist,'assets/index-rjvsJT9h-r3.js');
-let gameBundle = await fs.readFile(gameBundlePath,'utf8');
-const configuredGameUrl = 'const i=new URL(window.GAME_CONFIG&&window.GAME_CONFIG.gameUrl||location.href,location.href);if(i.hash="",i.searchParams.set("seaTab",n),Vl())';
-const sameSiteGameUrl = 'const i=new URL("/play/",location.origin);if(i.hash="",i.searchParams.set("seaTab",n),Vl())';
-if (!gameBundle.includes(configuredGameUrl) && !gameBundle.includes(sameSiteGameUrl)) {
-  throw new Error('Oyun sekmesi başlatma kodu bulunamadı; güvenli aynı-site entegrasyonu uygulanamadı.');
-}
-if (gameBundle.includes(configuredGameUrl)) {
-  gameBundle = gameBundle.replace(configuredGameUrl,sameSiteGameUrl);
-  await fs.writeFile(gameBundlePath,gameBundle);
-}
+// Orijinal oyun JavaScript paketi değiştirilmez; /play/ yalnızca mevcut istemciyi sunar.
 // /play yalnızca oyuncu merkezinin ürettiği tek kullanımlık deniz sekmesiyle açılır.
 // /play/ doğrudan mevcut portal girişini gösterir; deniz oturumu oyun içi el sıkışmayla açılır.
 let playEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
@@ -166,10 +154,7 @@ const gameHtml = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 if (/SeaRetro|searetro|An Old Longing 2014/i.test(gameHtml)) throw new Error('Legacy brand remains in the /play/ game entry HTML.');
 if (!gameHtml.includes('Kodla Kodlama') || !gameHtml.includes('/brand-mark.svg')) throw new Error('New game page brand/icon was not applied.');
 if (gameHtml.includes('/game/local-playground.js')) throw new Error('Yerel test simülasyonu gerçek /play/ oyun girişine bağlanmış.');
-const builtGameBundle = await fs.readFile(path.join(dist,'assets/index-rjvsJT9h-r3.js'),'utf8');
-if (!builtGameBundle.includes('new URL("/play/",location.origin)')) {
-  throw new Error('Oyun ayrı sekmede aynı alan adının /play/ adresine bağlanmadı.');
-}
+
 if (builtGameBundle.includes(configuredGameUrl)) {
   throw new Error('Eski/harici oyun adresi hâlâ oyun başlatma kodunda bulunuyor.');
 }
