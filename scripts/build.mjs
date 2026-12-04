@@ -34,6 +34,31 @@ const originalGameApp = path.join(projectRoot,'Windows-Client/bootstrap/app');
 if (!(await exists(path.join(originalGameApp,'index.html')))) throw new Error('Orijinal oyun istemcisi Windows-Client/bootstrap/app/index.html bulunamadı.');
 await fs.cp(originalGameApp,path.join(dist,'play'),{recursive:true});
 
+// The legacy transport ignored GAME_CONFIG.gameSocketUrl and only accepted SeaRetro hosts.
+// Bind the existing game's WebSocket transport to the owner's configured WSS endpoint.
+const transportPath = path.join(dist,'play/assets/winter-interface-Bcyw_pT1-r3.js');
+let transport = await fs.readFile(transportPath,'utf8');
+const transportReplacements = [
+  [
+    'const Me="ws.searetro.com",Te="searetro.wsDirectFailed",Xt=2200,ot=new Set(["searetro.com","www.searetro.com"]),Qt=new Set([...ot,Me]),ea=new Set(["localhost","127.0.0.1","[::1]"]);',
+    'const Me="",Te="aol.wsDirectFailed",Xt=2200,ot=new Set(),Qt=new Set(),ea=new Set(["localhost","127.0.0.1","[::1]"]);'
+  ],
+  [
+    'return ea.has(t)||e.protocol==="wss:"&&Qt.has(t)&&(e.port===""||e.port==="443")?e.href:null',
+    'return ea.has(t)||e.protocol==="wss:"?e.href:null'
+  ],
+  [
+    'n=ta(location,{configured:void 0,override:l,directFailed:d})',
+    'n=ta(location,{configured:typeof window<"u"&&window.GAME_CONFIG&&typeof window.GAME_CONFIG.gameSocketUrl==="string"?window.GAME_CONFIG.gameSocketUrl.trim():void 0,override:l,directFailed:d})'
+  ]
+];
+for (const [before,after] of transportReplacements) {
+  if (!transport.includes(before)) throw new Error('Oyun bağlantı katmanı beklenen eski sürümle eşleşmiyor; güvenli yama uygulanmadı: '+before.slice(0,90));
+  transport = transport.replace(before,after);
+}
+await fs.writeFile(transportPath,transport);
+
+
 // /play/ ve oyun istemcisi kaynakları Vercel-Site kopyasından aynen korunur.
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 // Hesap ekranı ayrı tutulur; ana sayfaya dönüş bağlantısı portal köküne gider.
@@ -86,6 +111,8 @@ const config = `window.GAME_CONFIG = {
 `;
 await fs.writeFile(path.join(dist,'config.js'),config);
 await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'home/config.js'));
+// The original game shell loads its own /play/config.js; keep it in sync with the root portal config.
+await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'play/config.js'));
 
 // Önceki Vercel alan adına sabitlenmiş bağlantıları mevcut alan adına çevir.
 async function rewrite(dir) {
