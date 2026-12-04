@@ -61,3 +61,41 @@ Kullanıcı onayıyla, orijinal ikili görseller bulunamayan alanlarda prosedür
 
 **Önemli:** [x] işaretleri alternatif uygulama kodunun depoya eklendiğini belirtir; orijinal sanat varlıklarının bulunduğunu veya animasyonların gerçek tarayıcı/Windows oyun oturumunda uçtan uca test edildiğini göstermez. Bu nedenle oyunun tamamen çalışır durumda olduğu henüz onaylanamaz. Derleme/CI başarısı tek başına gerçek oyun sunucusu, giriş, hareket, savaş, market işlemleri veya canlı dağıtımın çalıştığını kanıtlamaz. Sunucu adresi/protokolü ve gerçek istemci testi tamamlanmalıdır.
 
+## 4 Aralık 2026 — entegrasyon kontrolü ve yeni durum
+
+### Portal ile orijinal oyun istemcisi
+- [x] Yeni giriş/kayıt akışı, ayrı oyuncu merkezi ve oyun rotaları kaynakta mevcut: `/`, `/account/`, `/home/`, `/play/`.
+- [x] Orijinal Pixi oyun istemcisi, portal modülleri ve WebSocket istemci kodu dağıtım ağacında mevcut.
+- [x] Oyuncu merkezinden oyun portalına aynı alan adı üzerinden geçiş kodu mevcut.
+- [x] `scripts/build.mjs` düzeltildi: `/play/` girişine `game/local-playground.js` eklenmesi kaldırıldı; gerçek oyun rotası artık yerel savaş simülasyonunu yüklememeli.
+- [x] Derleme kontrolü, yerel simülasyonun gerçek `/play/` girişinde bulunmasını hata sayacak şekilde değiştirildi.
+- [ ] Bu son değişiklikten sonra GitHub Actions derlemesi henüz doğrulanmadı.
+- [ ] Tarayıcıda gerçek oyun oturumu, oturum bileti ve WebSocket el sıkışması uçtan uca denenmedi.
+
+### Mevcut kod ile gerçek sunucu arasındaki engel
+- `New-Site/config.js` içinde `gameSocketUrl` boş bırakılmış. İstemci yapılandırılmış bir WSS adresi verilmezse bulunduğu alan adında `/ws` yolunu dener.
+- İstemci paketinde eski `ws.searetro.com` adresi ve eski alan adı için yedek bağlantı mantığı da bulunuyor. Yeni sunucu adresi/protokolü doğrulanmadan bu adresi tahminî bir adresle değiştirmek güvenli değil.
+- `scripts/NEW-SERVER-CONNECTION-TEMPLATE.md` yalnızca örnek bağlantı sözleşmesidir; gerçek sunucu değildir.
+- Supabase tarafında yalnızca Auth kullanıcısına bağlı `player_profiles` tablosu ve RLS politikaları mevcut. Oyun sunucusu kimlik doğrulamasıyla token alışverişi yapan doğrulanmış bir köprü yok.
+- Ayrı oyun sunucusu, WebSocket gateway, `/api/ws-ticket` bileti üreten backend ve Render dağıtım yapılandırması bu dalda doğrulanmış değil.
+
+### Görsel ve oyun verisi
+- Orijinal istemci yükleyicileri/kod paketleri mevcut; bu, görsel dosyalarının da mevcut olduğu anlamına gelmiyor.
+- Önceki statik taramada 1.361 görsel/veri/font yolunun 1.357'si eksik görünüyordu. Kritik harita/atlas dosyaları ve orijinal gemi/canavar sprite paketleri hâlâ eksik olarak işaretli.
+- Prosedürel gemi/canavar/harita çizimleri orijinal oyun görsellerinin yerine geçmez; gerçek oyun ekranının orijinal varlıklarla doğrulanması bekleniyor.
+- Bu eksikler için sahte dosya veya uydurma sunucu yanıtı eklenmedi.
+
+### Güncel ilerleme tablosu
+| İş paketi | Durum | Kanıt / sonraki doğrulama |
+|---|---|---|
+| Giriş/kayıt ve web hesabı | Kod mevcut; canlı servis testi bekliyor | Supabase gerçek kayıt, doğrulama, giriş/çıkış |
+| Yeni ana sayfa ve portal menüleri | Kaynakta mevcut | Her menü hedefi ve oturum davranışı tarayıcıda test edilmeli |
+| Orijinal oyun istemcisinin bağlanması | Kod ve derleme rotası mevcut | Gerçek tarayıcıda Pixi sahnesi açılışı |
+| Yerel simülasyonun gerçek oyundan ayrılması | Derleme betiğinde düzeltildi | Yeni CI ve `/play/` çıktısı kontrolü |
+| Orijinal oyun görsel/harita dosyaları | Eksik | Kaynak oyun varlık paketleri gerekli |
+| Gerçek oyun sunucusu ve WebSocket | Bloke | Gerçek host, port, TLS, protokol ve ticket API gerekli |
+| Web hesabı–oyun hesabı köprüsü | Bloke | Sunucu tarafı kimlik doğrulama sözleşmesi gerekli |
+| Görev, filo, pazar, savaş ve ödül işlemleri | İstemci arayüz/kodları mevcut; canlı işlemler kanıtlanmadı | Gerçek sunucu yanıtlarıyla uçtan uca doğrulama |
+| Canlı oyuncu testi | Kullanıcı tarafından sonraki aşamaya bırakıldı | Entegrasyon ve otomatik kontroller bittikten sonra |
+
+**Tamamlanma ölçütü:** Yalnızca kodun veya menünün bulunması yeterli değildir. Gerçek oyun sunucusuna bağlanma, orijinal oyun sahnesinin açılması, hareket/savaş/harita geçişi, hesap eşleşmesi ve portal işlemlerinin sunucu yanıtlarıyla doğrulanması gerekir. Canlı oyuncu denemesi, bu teknik kontrollerin ardından kullanıcı tarafından yapılacaktır.
