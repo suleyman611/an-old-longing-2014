@@ -159,9 +159,9 @@ internal sealed class LauncherForm : Form
         bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced && !settings.EnableAutoUpdate;
         play.Enabled = ready;
         play.Text = ready ? LauncherText.Get(settings.Language, "start") : LauncherText.Get(settings.Language, "waiting");
-        if (!settings.LegacyEndpointsReplaced) status.Text = "SUNUCU DURUMU  •  Eski istemci bağlantıları henüz değiştirilmedi";
-        else if (!settings.EnableGameLaunch) status.Text = "SUNUCU DURUMU  •  Oyun başlatma ayarlardan etkinleştirilmeli";
-        else status.Text = "SUNUCU DURUMU  •  Kontrol ediliyor…";
+        if (!settings.LegacyEndpointsReplaced) status.Text = LauncherText.Get(settings.Language, "status") + "  •  " + (settings.Language == "tr" ? "Eski istemci bağlantıları henüz değiştirilmedi" : "Legacy client endpoints are not verified");
+        else if (!settings.EnableGameLaunch) status.Text = LauncherText.Get(settings.Language, "status") + "  •  " + (settings.Language == "tr" ? "Oyun başlatma ayarlardan etkinleştirilmeli" : "Game launch must be enabled in Settings");
+        else status.Text = LauncherText.Get(settings.Language, "status") + "  •  " + (settings.Language == "tr" ? "Kontrol ediliyor…" : "Checking…");
     }
 
     private async Task RefreshServerStatus()
