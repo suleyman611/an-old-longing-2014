@@ -46,13 +46,14 @@ if (!validConfig) {
     event.preventDefault();
     signOutLink.textContent = 'Çıkış yapılıyor…';
     signOutLink.setAttribute('aria-disabled', 'true');
-    const { error } = await client.auth.signOut();
-    if (error) {
+    try {
+      const { error } = await client.auth.signOut();
+      if (error) throw error;
+      goToAccount('signed-out');
+    } catch {
       signOutLink.textContent = 'Çıkış başarısız — tekrar dene';
       signOutLink.removeAttribute('aria-disabled');
-      return;
     }
-    goToAccount('signed-out');
   });
 
   client.auth.onAuthStateChange((event, session) => {
