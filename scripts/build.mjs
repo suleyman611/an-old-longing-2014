@@ -126,12 +126,14 @@ for (const route of requiredGameRoutes) {
 if (!homeEntry.includes("window.location.assign('/play/?aolRoute=')) || !gameEntry.includes('aolRoute') || !gameEntry.includes('target.click()')) {
   throw new Error('Yeni ana sayfa ile orijinal oyun arasında oturum sonrası menü yönlendirmesi eksik.');
 }
-for (const section of ['#kamara','#tersane','#tüccar','#pazar','#taverna','#barinak','#donanma','#seref-salonu','#etkinlik-magazasi','#gorev-ilerlemesi','#haberler','#oneriler','#aruba-kazani']) if (!homeEntry.includes('href="'+section+'"') && !homeEntry.includes('id="'+section.slice(1)+'"')) throw new Error('Yeni ana sayfa iç menü hedefi eksik: '+section);
+if (homeEntry.includes('class="side"') || homeEntry.includes('class="tile"') || homeEntry.includes('id="sections"')) {
+  throw new Error('Yeni ana sayfada kaldırılması istenen yinelenen sol menü veya hizmet kartları hâlâ var.');
+}
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
-if (!homeEntry.includes('href="/play/"') || !homeEntry.includes('Oyun Portalını Aç') || !homeEntry.includes('Denize Açıl')) {
-  throw new Error('Yeni ana sayfanın orijinal oyun ekranına geçiş bağlantısı eksik.');
+if (!homeEntry.includes('href="/play/"') || !homeEntry.includes('OYUNU BAŞLAT') || !homeEntry.includes('ARUBA KAZANI') || !homeEntry.includes('brand-logo') || !homeEntry.includes('/brand-mark.svg')) {
+  throw new Error('Yeni ana sayfada markalı oyun başlat veya Aruba Kazanı kısayolu eksik.');
 }
 if (!gameEntry.includes('src="/config.js"')) {
   throw new Error('Orijinal oyun girişinde ortak site/oyun yapılandırması yüklenmiyor.');
