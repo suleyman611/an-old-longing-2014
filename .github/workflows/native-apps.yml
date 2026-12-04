@@ -22,7 +22,11 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - name: Publish self-contained launcher
-        run: dotnet publish New-Launcher/AnOldLonging.Launcher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:Version=${{ github.ref_type == 'tag' && github.ref_name || '1.0.0' }} -o New-Launcher/publish
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '1.0.0' }
+          dotnet publish New-Launcher/AnOldLonging.Launcher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true "/p:Version=$version" -o New-Launcher/publish
+          if ($LASTEXITCODE -ne 0) { throw "Launcher publish failed." }
       - name: Include launcher settings and original game client
         shell: pwsh
         run: |
