@@ -89,6 +89,8 @@ internal sealed class LauncherWindow : Form
         {
             if (languagePicker.SelectedIndex < 0) return;
             currentLanguage = Languages[languagePicker.SelectedIndex].Code;
+            settings.DefaultLanguage = currentLanguage;
+            try { File.WriteAllText(settingsPath, JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true })); } catch { }
             NavigateWithLanguage();
         };
         status.Dock = DockStyle.Fill;
@@ -110,6 +112,30 @@ internal sealed class LauncherWindow : Form
             browser.CoreWebView2.Settings.AreDefaultContextMenusEnabled = true;
             browser.CoreWebView2.Settings.IsStatusBarEnabled = false;
             browser.CoreWebView2.Settings.AreDevToolsEnabled = false;
+            browser.CoreWebView2.WebMessageReceived += (_, e) =>
+            {
+                try
+                {
+                    using var message = JsonDocument.Parse(e.WebMessageAsJson);
+                    if (message.RootElement.TryGetProperty("type", out var type) && type.GetString() == "language" &&
+                        message.RootElement.TryGetProperty("code", out var codeElement))
+                    {
+                        var code = codeElement.GetString();
+                        if (Languages.Any(x => x.Code == code))
+                        {
+                            currentLanguage = code!;
+                            settings.DefaultLanguage = currentLanguage;
+                            File.WriteAllText(settingsPath, JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true }));
+                            var selected = Array.FindIndex(Languages, x => x.Code == currentLanguage);
+                            if (languagePicker.SelectedIndex != selected) languagePicker.SelectedIndex = selected;
+                        }
+                    }
+                }
+                catch { }
+            };
+            await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(
+                "window.addEventListener('aol:languagechange',e=>{try{chrome.webview.postMessage({type:'language',code:e.detail.language})}catch(_){}});" +
+                "window.addEventListener('DOMContentLoaded',()=>{try{chrome.webview.postMessage({type:'language',code:localStorage.getItem('aol.language')||document.documentElement.lang||'tr'})}catch(_){}});");
             browser.CoreWebView2.NavigationStarting += (_, e) =>
             {
                 if (Uri.TryCreate(e.Uri, UriKind.Absolute, out var target) &&
@@ -145,10 +171,6 @@ internal sealed class LauncherWindow : Form
                 (homeUri.Scheme != Uri.UriSchemeHttps && homeUri.Scheme != Uri.UriSchemeHttp))
                 throw new InvalidOperationException("launcher.settings.json içindeki HomeUrl geçerli bir HTTPS/HTTP adresi değil.");
 
-            var stored = await browser.CoreWebView2.ExecuteScriptAsync(
-                "(()=>{try{return localStorage.getItem('aol.language')||''}catch(e){return ''}})()");
-            var saved = stored.Trim('"');
-            if (Languages.Any(x => x.Code == saved)) currentLanguage = saved;
             NavigateWithLanguage();
         }
         catch (Exception ex)
