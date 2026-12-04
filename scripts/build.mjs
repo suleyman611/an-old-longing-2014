@@ -95,6 +95,8 @@ for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new 
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
 const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
+const gameEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
+const gameConfig = await fs.readFile(path.join(dist,'config.js'),'utf8');
 if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('Kodla Kodlama')) {
   throw new Error('/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
@@ -110,6 +112,16 @@ for (const section of ['#kamara','#tersane','#tüccar','#pazar','#taverna','#bar
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
+if (!homeEntry.includes('href="/play/"') || !homeEntry.includes('Oyun Portalını Aç') || !homeEntry.includes('Denize Açıl')) {
+  throw new Error('Yeni ana sayfanın orijinal oyun ekranına geçiş bağlantısı eksik.');
+}
+if (!gameEntry.includes('src="/config.js"')) {
+  throw new Error('Orijinal oyun girişinde ortak site/oyun yapılandırması yüklenmiyor.');
+}
+if (gameConfig.includes('\\\\n') || !gameConfig.endsWith('\n') || !gameConfig.includes("homeUrl: '/home/'") || !gameConfig.includes("gameUrl: '/play/'")) {
+  throw new Error('Ortak oyun yapılandırması hatalı veya ana sayfa/oyun rotaları eksik.');
+}
+new Function(gameConfig);
 
 const requiredPresentationAssets = [
   'favicon.ico','favicon.png','apple-touch-icon.png',
