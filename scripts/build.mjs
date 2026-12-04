@@ -72,7 +72,8 @@ const config = `window.GAME_CONFIG = {
   communityUrl: '',
   serverStatusUrl: ${JSON.stringify(serverStatusUrl)},
   newsUrl: '/home/#haberler'
-};\n`;
+};
+`;
 await fs.writeFile(path.join(dist,'config.js'),config);
 await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'home/config.js'));
 
@@ -118,7 +119,7 @@ if (!homeEntry.includes('href="/play/"') || !homeEntry.includes('Oyun Portalın�
 if (!gameEntry.includes('src="/config.js"')) {
   throw new Error('Orijinal oyun girişinde ortak site/oyun yapılandırması yüklenmiyor.');
 }
-if (gameConfig.includes('\\\\n') || !gameConfig.endsWith('\n') || !gameConfig.includes("homeUrl: '/home/'") || !gameConfig.includes("gameUrl: '/play/'")) {
+if (/\\n/.test(gameConfig) || !gameConfig.endsWith('\n') || !gameConfig.includes("homeUrl: '/home/'") || !gameConfig.includes("gameUrl: '/play/'")) {
   throw new Error('Ortak oyun yapılandırması hatalı veya ana sayfa/oyun rotaları eksik.');
 }
 new Function(gameConfig);
