@@ -146,8 +146,8 @@
   function dispatchRoute(game,route){
     try{
       if(!game||game.closed||game.location.origin!==window.location.origin)return false;
-      const portal=game.document.querySelector('#home .nav2009, #home [data-goto]');
-      if(!portal)return false;
+      const gameNavReady=game.document.querySelector('#home .nav2009, #home [data-goto]');
+      if(!gameNavReady)return false;
       const state=Object.assign({},game.history.state||{},{searetroPortal:route,searetroScroll:0});
       game.history.replaceState(state,'','/play/');
       game.dispatchEvent(new game.PopStateEvent('popstate',{state}));
