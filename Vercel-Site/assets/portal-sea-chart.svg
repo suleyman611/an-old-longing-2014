@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">An Old Longing 2014 sea chart</title><desc id="desc">A classic pirate game sea chart with islands, sailing ship, compass and navigation markings.</desc>
+<defs>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#1d5670"/><stop offset=".48" stop-color="#0d354e"/><stop offset="1" stop-color="#071e31"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#8bc3c5" stop-opacity=".22"/><stop offset="1" stop-color="#8bc3c5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f5dc91"/><stop offset="1" stop-color="#9b6a28"/></linearGradient>
+ <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#a6c6c2" stroke-opacity=".12" stroke-width="1"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#sea)"/><rect width="1200" height="760" fill="url(#glow)"/><rect width="1200" height="760" fill="url(#grid)"/>
+<g fill="none" stroke="#8bb7b4" stroke-opacity=".22"><path d="M-80 150C140 80 230 230 430 155S780 55 930 160 1120 260 1290 170" stroke-width="3"/><path d="M-60 190C150 120 240 270 450 195S780 95 940 200 1120 300 1290 210"/><path d="M-40 580C180 500 300 640 480 565S820 470 970 560 1130 670 1280 590"/><path d="M-20 620C190 540 310 680 500 605S830 510 980 600 1140 710 1300 630"/></g>
+<g opacity=".92">
+ <path d="M130 170l80-65 98 18 48 70-42 66-108 21-83-39z" fill="#274b3d" stroke="#c9ae69" stroke-width="5"/>
+ <path d="M165 177l65-38 73 18-28 54-83 22z" fill="#54734e"/><path d="M230 143l25-22 24 13-9 20z" fill="#9eaa69"/>
+ <path d="M870 475l72-70 100 10 50 62-30 82-98 35-88-43z" fill="#294a3a" stroke="#c9ae69" stroke-width="5"/>
+ <path d="M900 475l70-42 78 17-21 62-91 29z" fill="#597650"/>
+ <path d="M550 95l44-38 60 8 25 48-29 44-68 8-38-32z" fill="#294a3a" stroke="#c9ae69" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#d4c18c" stroke-opacity=".5" stroke-width="2" stroke-dasharray="7 9"><path d="M280 245Q430 350 600 360T920 480"/><path d="M600 160Q710 260 740 390T930 510"/></g>
+<g transform="translate(585 355) rotate(-18)">
+ <ellipse cx="8" cy="28" rx="110" ry="35" fill="#000" opacity=".35" filter="url(#shadow)"/>
+ <path d="M-8-110Q-48-45-48 40Q-5 120 36 40Q36-40-8-110Z" fill="#5b351a" stroke="#e0bd73" stroke-width="7"/>
+ <path d="M-8-105V85" stroke="#d7c18d" stroke-width="8"/>
+ <path d="M-8-95L-8 12  -76-8Z" fill="#eee2c4" stroke="#7c633d" stroke-width="3"/>
+ <path d="M2-75L2 0 70-8Z" fill="#d7c99f" stroke="#7c633d" stroke-width="3"/>
+ <path d="M-7 15L-7 85 52 36Z" fill="#e9dfc5" stroke="#7c633d" stroke-width="3"/>
+ <path d="M-20-112L-8-135 4-112" fill="none" stroke="#d6b56d" stroke-width="5"/>
+ <path d="M-8-128l24-10-12 21" fill="#b13a32" stroke="#e7c878" stroke-width="2"/>
+</g>
+<g transform="translate(1040 135)" opacity=".9"><circle r="62" fill="#071c2c" fill-opacity=".72" stroke="#d5b46b" stroke-width="3"/><circle r="48" fill="none" stroke="#d5b46b" stroke-opacity=".55"/><path d="M0-43L10-8 0 0-10-8Z" fill="#e5cc87"/><path d="M0 43L-10 8 0 0 10 8Z" fill="#75969a"/><path d="M-43 0L-8-10 0 0-8 10Z M43 0L8-10 0 0 8 10Z" fill="#b9904c"/><text y="-73" text-anchor="middle" fill="#f3dfaa" font-size="18" font-family="Georgia">N</text></g>
+<g font-family="Georgia,serif" fill="#f0d99c" opacity=".86"><text x="55" y="60" font-size="24" letter-spacing="4">AN OLD LONGING 2014</text><text x="58" y="91" font-size="13" letter-spacing="3">THE CLASSIC SEA CHART</text><text x="103" y="310" font-size="18">ISLA VERDE</text><text x="892" y="625" font-size="18">ARUBA</text></g>
+<g transform="translate(30 665)"><rect width="1140" height="58" rx="5" fill="#071827" fill-opacity=".88" stroke="#b88c48" stroke-width="2"/><g fill="#e9d08f" font-family="Georgia" font-size="15"><text x="22" y="35">SEA CHART  ·  MAP 01</text><text x="280" y="35">HP  100%</text><text x="440" y="35">VOODOO SHIELD  100%</text><text x="720" y="35">GOLD  —</text><text x="890" y="35">PEARLS  —</text></g></g>
+</svg>
