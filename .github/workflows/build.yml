@@ -26,6 +26,8 @@ jobs:
           node --check scripts/import-game-assets.mjs
           node --check account/app.js
           node --check New-Site/home-auth.js
+      - name: Run isolated game-module tests
+        run: npm run test:game
       - name: Build deployment package
         run: npm run build
       - name: Verify separated application routes
