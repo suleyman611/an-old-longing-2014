@@ -134,7 +134,7 @@ internal sealed class LauncherForm : Form
 
     private void AddLink(Control parent, string key, int x, Action action)
     {
-        var b = new Button { Text = text, Location = new Point(x, 24), Size = new Size(180, 44), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(27, 48, 66), ForeColor = Color.White, Font = new Font("Segoe UI", 9, FontStyle.Bold) };
+        var b = new Button { Text = LauncherText.Get(settings.Language, key), Location = new Point(x, 24), Size = new Size(180, 44), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(27, 48, 66), ForeColor = Color.White, Font = new Font("Segoe UI", 9, FontStyle.Bold) };
         Localize(b, key); b.FlatAppearance.BorderColor = Color.FromArgb(49, 78, 96); b.Click += (_, _) => action(); parent.Controls.Add(b);
     }
 
@@ -144,7 +144,7 @@ internal sealed class LauncherForm : Form
         {
             if (File.Exists(settingsPath)) settings = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(settingsPath)) ?? new();
             if (!LauncherText.Languages.Any(x => x.Code == settings.Language)) settings.Language = "tr";
-            else SaveSettings();
+            if (!File.Exists(settingsPath)) SaveSettings();
         }
         catch { MessageBox.Show("launcher.settings.json okunamadı. Varsayılan ayarlar kullanılacak.", "Launcher", MessageBoxButtons.OK, MessageBoxIcon.Warning); settings = new(); }
     }
@@ -204,7 +204,7 @@ internal sealed class LauncherForm : Form
     private void OpenSettings()
     {
         using var f = new SettingsForm(settings);
-        if (f.ShowDialog(this) == DialogResult.OK) { settings = f.Result; SaveSettings(); UpdateLaunchState(); _ = RefreshServerStatus(); }
+        if (f.ShowDialog(this) == DialogResult.OK) { settings = f.Result; SaveSettings(); languageSelector.SelectedIndex = Math.Max(0, Array.FindIndex(LauncherText.Languages, x => x.Code == settings.Language)); ApplyLanguage(); UpdateLaunchState(); _ = RefreshServerStatus(); }
     }
 }
 
