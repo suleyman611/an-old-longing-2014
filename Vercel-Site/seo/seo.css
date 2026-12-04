@@ -417,3 +417,25 @@ table.sr-table {
     color: #111111 !important;
   }
 }
+
+/* Unified classic harbor presentation, aligned with the captain home screen. */
+html,body{background:radial-gradient(ellipse at 50% -12%,#18364b 0%,#0b1b29 48%,#07111b 100%);color:#f0e5c8;font-family:Georgia,"Times New Roman",serif}
+.sr-wrap{width:min(1160px,calc(100% - 36px))}
+.sr-topbar{background:rgba(8,20,32,.96);border-bottom:2px solid #b98a38}
+.sr-topbar-in{min-height:72px;padding:10px 0}
+.sr-brand{font-size:21px;letter-spacing:.2px}.sr-brand img{width:38px;height:38px;object-fit:contain}
+.sr-nav{gap:8px 12px}.sr-nav a{padding:8px 9px;border-radius:4px}
+.sr-nav a:hover,.sr-nav a[aria-current="page"]{background:rgba(185,138,56,.12);border-bottom:2px solid #f4d176}
+.sr-nav .sr-cta{padding:9px 16px;color:#201303;background:linear-gradient(180deg,#f7d674,#c6861e);border:1px solid #ffe9a8}
+.sr-breadcrumb{display:none}
+.sr-hero{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:30px;margin:28px 0;padding:clamp(22px,3.2vw,38px);border:1px solid #b98a38;border-radius:9px;background:linear-gradient(135deg,rgba(20,45,65,.98),rgba(8,22,35,.98));box-shadow:0 18px 42px rgba(0,0,0,.42),inset 0 1px rgba(255,232,172,.08)}
+.sr-eyebrow{background:rgba(185,138,56,.13);color:#f4d176}
+.sr-hero h1{font-size:clamp(28px,3.4vw,42px);line-height:1.16}
+.sr-lead{max-width:62ch;color:#e6dcc4;font-family:Arial,sans-serif;line-height:1.75}
+.sr-hero-media{min-height:290px;display:grid;place-items:center;padding:28px;border:1px solid rgba(226,184,91,.55);border-radius:8px;background:radial-gradient(circle at 50% 38%,rgba(39,91,115,.5),rgba(5,15,24,.98) 70%)}
+.sr-hero-media img{width:min(78%,280px);height:250px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+.sr-section{margin:22px 0;padding:clamp(18px,2.5vw,28px);border:1px solid rgba(185,138,56,.32);border-radius:8px;background:linear-gradient(180deg,rgba(16,35,52,.96),rgba(10,24,37,.96));box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.sr-section h2{font-size:24px}.sr-card{border-radius:7px;background:linear-gradient(145deg,rgba(25,50,70,.9),rgba(12,28,43,.96));border-color:rgba(185,138,56,.32)}
+.sr-card p,.sr-faq details p{font-family:Arial,sans-serif;color:#ded4bd}
+.sr-faq details{border-radius:7px}.sr-footer{border-top:1px solid #9d762f}
+@media(max-width:760px){.sr-topbar{position:relative}.sr-topbar-in{align-items:flex-start}.sr-nav{width:100%;gap:5px 8px}.sr-nav a{font-size:13px}.sr-hero{grid-template-columns:1fr}.sr-hero-media{min-height:190px}.sr-hero-media img{height:160px}}
