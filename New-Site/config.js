@@ -1,6 +1,6 @@
 // Public routes stay on this deployment domain. The live game server can be configured later.
 window.GAME_CONFIG = {
-  gameName: 'Kodla Kodlama',
+  gameName: 'An Old Longing 2014',
   websiteUrl: '/',
   homeUrl: '/home/',
   accountUrl: '/account/',
