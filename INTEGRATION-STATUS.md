@@ -171,3 +171,31 @@ Bu denetimde “özellik yok” ile “özellik kodda var ama sunucuya/varlığa
 | 5 | Web hesabı–oyun hesabı | 15% | Supabase web hesabı mevcut; oyun sunucusuna güvenli token köprüsü yok |
 
 **Öncelik kararı:** Yeni görev/filo/pazar/savaş motoru yazılmayacak. İlk olarak orijinal oyun paketinin eksik görsel/atlas/texture kaynakları bulunup mevcut yükleyicilerin beklediği tam yollara aktarılacak; aynı anda mevcut portal menülerinin oyun içindeki doğru bölümlere bağlanması korunacak. Ardından gerçek sunucu adresi ve kimlik doğrulama köprüsüyle işlemler doğrulanacak.
+
+## 4 Aralık 2026 — kullanıcı talimatı: varlık yükleme yok, eski ana sayfa verisini bağla; hesap köprüsünü denetle
+
+### Gemi/harita/görseller için doğru yaklaşım
+- [x] Kullanıcı yeni gemi/harita/görsel dosyası yüklenmesini istemiyor; bu iş için yeni varlık üretimi veya yüklemesi yapılmayacak.
+- [x] Yeni ana sayfanın mevcut HTML/CSS'i kendi deniz haritası görsel alanını (SVG tabanlı dekoratif map-art) çiziyor; bu, oyunun gerçek harita sahnesi değildir.
+- [x] Orijinal oyun sahnesinin yükleyicileri zaten `portal-entry` tarafından çağrılıyor: `game-assets`, `map-scene`, `ship-view`, `worldmap-classic52-bridge`, `ship-library` ve HUD modülleri.
+- [x] Eski oyun portal paketi `home-DL-p9wh--r3.js` içinde gemi yönetimi, tersane, depo, top/cephane, harita ve görev/filo/pazar bölümleri ile bunlara ait durum/route tanımları mevcut.
+- [ ] Yeni ana sayfa görsel alanındaki SVG dekoru gerçek oyun haritasına bağlanmış değil. Bu alan gerçek harita gibi sunulmamalı; doğru entegrasyon, ilgili menünün mevcut orijinal oyun ekranındaki harita/oyun bölümüne yönlendirilmesidir.
+- [ ] Eski portal kodundaki bazı yerel oyuncu verileri `searetro.portal2009.v2:<player>` localStorage anahtarı altında tutuluyor. Bunlar eski portalın istemci tarafı verileridir; Supabase profili veya doğrulanmış sunucu envanteri değildir. Yeni markalı portalda eski marka varlıkları kopyalanmadan yalnızca gereken ekran/route işlevleri kullanılmalıdır.
+- [ ] Yeni ana sayfaya mevcut oyunun gemi/harita verileri için ayrıca dosya yükleme veya yeni atlas üretimi yapılmayacak. Var olan orijinal oyun yükleyicileri ve aynı origin altındaki dosyalar korunacak.
+
+### Hesap sistemi ile oyun hesabı — kesin kontrol
+- [x] Yeni web kayıt/giriş Supabase Auth kullanıyor; kayıt sırasında `user_metadata.player_name` gönderiliyor.
+- [x] `supabase/schema.sql` yeni Auth kullanıcısı için `player_profiles` satırı oluşturacak trigger tanımlıyor; oyuncu adı benzersiz ve 3–20 karakter.
+- [x] `/home/` oturum kontrolü Supabase `getSession()` ve `onAuthStateChange()` ile yapılıyor.
+- [x] Orijinal oyun istemcisinin ayrı oyun girişi hâlâ `login` mesajıyla `name` ve `password` gönderiyor; `searetro.name` yalnızca son kullanılan oyun kullanıcı adını hatırlıyor.
+- [x] Orijinal oyun WebSocket istemcisi kendi oyun sunucusu bağlantısını kuruyor. Supabase access token'ı oyun sunucusuna aktaran doğrulanmış bir ticket/token exchange akışı bulunmadı.
+- [x] `account/app.js` oturum mesajı açıkça “Bu web hesabı, oyun sunucusu kimlik doğrulamasına henüz bağlanmış değildir.” diyor.
+- [ ] Dolayısıyla mevcut durumda yeni sitede kayıt olmak, orijinal oyun sunucusunda aynı hesapla otomatik oturum açtırmıyor. İki hesap sistemi henüz birleşmiş değil.
+- [ ] Bunu güvenli biçimde birleştirmek için sunucu tarafında Supabase JWT doğrulayan bir ticket endpoint'i ve oyun sunucusunda bu bileti kabul eden doğrulanmış bir auth adapter gerekir. Tarayıcıya oyun şifresi, Supabase service-role anahtarı veya taklit token yazılmamalı.
+- [ ] Gerçek oyun sunucusu ve auth protokolü olmadan istemci tarafında sahte “tek hesap” bağlantısı eklenmeyecek. Mevcut oyun giriş ekranını korumak gerekiyor.
+
+### Güncellenen yaklaşım
+1. Orijinal oyun ekranı ve yükleyiciler korunacak; yeni ana sayfadaki menüler uygun mevcut oyun bölümlerine yönlendirilecek.
+2. Eski portalın menü/route/state davranışları incelenecek; eski marka, logo, metin ve site görünümü taşınmayacak.
+3. Görsel/harita için yeni dosya yüklenmeyecek; zaten mevcut orijinal oyun varlıkları ve yolları kullanılacak.
+4. Hesap birleştirme, gerçek sunucuya Supabase JWT -> kısa ömürlü oyun bileti -> oyun oturumu akışı eklenmeden tamamlandı sayılmayacak.
