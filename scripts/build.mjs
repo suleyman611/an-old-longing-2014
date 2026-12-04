@@ -13,7 +13,7 @@ const dist = path.join(repoRoot, '.dist-staging');
 const finalDist = path.join(repoRoot, 'dist');
 const backupDist = path.join(repoRoot, '.dist-backup');
 
-for (const rel of ['Vercel-Site/index.html','account/index.html','account/app.js','account/supabase-config.js']) {
+for (const rel of ['Vercel-Site/index.html','New-Site/index.html','New-Site/home-auth.js','New-Site/brand-mark.svg','account/index.html','account/app.js','account/supabase-config.js']) {
   if (!(await exists(path.join(projectRoot, rel)))) throw new Error(`Gerekli kaynak dosya bulunamadı: ${rel}`);
 }
 // Önce geçici dizinde derle; mevcut çalışan dist klasörünü hata halinde koru.
@@ -72,7 +72,7 @@ const config = `window.GAME_CONFIG = {
   communityUrl: '',
   serverStatusUrl: ${JSON.stringify(serverStatusUrl)},
   newsUrl: '/home/#haberler'
-};\\n`;
+};\n`;
 await fs.writeFile(path.join(dist,'config.js'),config);
 await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'home/config.js'));
 
