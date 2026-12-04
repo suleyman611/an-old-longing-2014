@@ -65,7 +65,7 @@ if (serverStatusUrl) {
   if (!['http:','https:'].includes(parsedStatusUrl.protocol)) throw new Error('GAME_SERVER_STATUS_URL http:// veya https:// olmalı.');
 }
 const config = `window.GAME_CONFIG = {
-  gameName: 'Kodla Kodlama',
+  gameName: 'An Old Longing 2014',
   websiteUrl: '/',
   homeUrl: '/home/',
   accountUrl: '/account/',
@@ -101,10 +101,10 @@ const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 const gameEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const gameConfig = await fs.readFile(path.join(dist,'config.js'),'utf8');
-if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('Kodla Kodlama')) {
+if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('An Old Longing 2014')) {
   throw new Error('/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
-if (!homeEntry.includes('/home/home-auth.js') || !homeEntry.includes('Kodla Kodlama') || homeEntry.includes('classic-portal-skin') || homeEntry.includes('RetroTahoma') || homeEntry.includes('id="authForm"')) {
+if (!homeEntry.includes('/home/home-auth.js') || !homeEntry.includes('An Old Longing 2014') || homeEntry.includes('classic-portal-skin') || homeEntry.includes('RetroTahoma') || homeEntry.includes('id="authForm"')) {
   throw new Error('/home/ yeni oyuncu merkezi eksik, eski tema içeriyor veya giriş ekranıyla karışmış olabilir.');
 }
 for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barınak','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) {
@@ -177,7 +177,7 @@ await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   '/account/ = Giriş / Kayıt',
   '/home/ = Yeni tasarımlı oyuncu merkezi',
   '/play/ = Oyun Ekranı',
-  'Başarılı girişten sonra yeni tasarımlı Kodla Kodlama oyuncu merkezi /home/ açılır.',
+  'Başarılı girişten sonra yeni tasarımlı An Old Longing 2014 oyuncu merkezi /home/ açılır.',
   'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
   'Menüden seçilen oyun bölümü aolRoute ile korunur ve mevcut oyun oturumu açıldıktan sonra orijinal istemcinin data-goto menüsü tetiklenir. Oyunun kendi kullanıcı girişi ve uyumlu oyun sunucusu gereklidir.'
 ].join('\n')+'\n');
