@@ -138,10 +138,10 @@ if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./ap
 if (!homeEntry.includes('href="/play/"') || !homeEntry.includes('OYUNU BAŞLAT') || !homeEntry.includes('ARUBA KAZANI') || !homeEntry.includes('brand-logo') || !homeEntry.includes('/brand-mark.svg')) {
   throw new Error('Yeni ana sayfada markalı oyun başlat veya Aruba Kazanı kısayolu eksik.');
 }
-if (!gameEntry.includes('src="/config.js"')) {
+if (!gameEntry.includes('src="/config.js"') || !gameEntry.includes('id="aol-loading-screen"') || !gameEntry.includes('AN OLD LONGING 2014') || !gameEntry.includes('/brand-mark.svg')) {
   throw new Error('Orijinal oyun girişinde ortak site/oyun yapılandırması yüklenmiyor.');
 }
-if (/\\n/.test(gameConfig) || !gameConfig.endsWith('\n') || !gameConfig.includes("homeUrl: '/home/'") || !gameConfig.includes("gameUrl: '/play/'")) {
+if (/\\n/.test(gameConfig) || !gameConfig.endsWith('\n') || !gameConfig.includes("gameName: 'An Old Longing 2014'") || !gameConfig.includes("homeUrl: '/home/'") || !gameConfig.includes("gameUrl: '/play/'")) {
   throw new Error('Ortak oyun yapılandırması hatalı veya ana sayfa/oyun rotaları eksik.');
 }
 new Function(gameConfig);
