@@ -123,7 +123,7 @@ const gameHomeBundle = await fs.readFile(path.join(dist,'assets/home-DL-p9wh--r3
 for (const route of requiredGameRoutes) {
   if (!gameHomeBundle.includes('goto:"'+route+'"')) throw new Error('Orijinal oyun istemcisinde gerçek menü rotası bulunamadı: '+route);
 }
-if (!homeEntry.includes("window.location.assign('/play/?aolRoute=')) || !gameEntry.includes('aolRoute') || !gameEntry.includes('target.click()')) {
+if (!homeEntry.includes(`window.location.assign('/play/?aolRoute='`) || !gameEntry.includes('aolRoute') || !gameEntry.includes('target.click()')) {
   throw new Error('Yeni ana sayfa ile orijinal oyun arasında oturum sonrası menü yönlendirmesi eksik.');
 }
 if (homeEntry.includes('class="side"') || homeEntry.includes('class="tile"') || homeEntry.includes('id="sections"')) {
