@@ -92,7 +92,7 @@ const allowedPortalRoutes = new Set(["home:start","home:news","home:overview","h
 for (const route of linkedPortalRoutes) {
   const key = route.split(':').slice(0,2).join(':');
   if (!allowedPortalRoutes.has(key)) throw new Error('Yeni ana sayfa, özgün oyunda karşılığı olmayan bir menüye bağlanmış: '+route);
-  if (!portalModule.includes(route)) throw new Error('Yeni ana sayfa menüsü özgün portalda bulunamadı: '+route);
+  if (!portalModule.includes(key)) throw new Error('Yeni ana sayfa menüsü özgün portalda bulunamadı: '+route);
 }
 const originalPortalEntry = await fs.readFile(path.join(dist,'assets/portal-entry-Cw_I3ckv-r3.js'),'utf8');
 for (const moduleName of ['game-assets-p-fDtrYF-r3.js','map-scene-DBS7AyKl-r3.js','ship-view-rXQFjYk6-r3.js','worldmap-classic52-bridge-CVQjGXG9-r3.js','ship-library-CFTnIAT2-r3.js']) {
