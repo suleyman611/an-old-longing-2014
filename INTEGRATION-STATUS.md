@@ -199,3 +199,18 @@ Bu denetimde “özellik yok” ile “özellik kodda var ama sunucuya/varlığa
 2. Eski portalın menü/route/state davranışları incelenecek; eski marka, logo, metin ve site görünümü taşınmayacak.
 3. Görsel/harita için yeni dosya yüklenmeyecek; zaten mevcut orijinal oyun varlıkları ve yolları kullanılacak.
 4. Hesap birleştirme, gerçek sunucuya Supabase JWT -> kısa ömürlü oyun bileti -> oyun oturumu akışı eklenmeden tamamlandı sayılmayacak.
+
+
+## 4 Aralık 2026 — son entegrasyon işi (integration dalı)
+
+- [x] Derleme betiğine yeni oyuncu merkezindeki `/play/?portal=...` bağlantılarını tarayan kontrol eklendi. Her bağlantının izinli portal rotası olması ve özgün portal modülünde karşılığının bulunması bekleniyor.
+- [x] Derleme, özgün portal girişinin Pixi oyun varlıkları, harita sahnesi, gemi görünümü, dünya haritası köprüsü ve gemi kütüphanesi modüllerini yüklediğini doğruluyor.
+- [x] Oyun sunucusu adresi için `GAME_SOCKET_URL` ve durum servisi için `GAME_SERVER_STATUS_URL` derleme ortamı değişkenleri eklendi. WSS/HTTPS biçimleri doğrulanıyor; canlı derlemede düz `ws://` reddediliyor. Değerler verilmezse boş kalır; hiçbir sunucu adresi uydurulmadı.
+- [ ] Bu yeni derleme kontrollerinin GitHub Actions üzerinde başarılı çalıştığı henüz doğrulanmadı.
+- [ ] Yeni ana sayfa bağlantılarının tarayıcıda tek tek açılması ve oyun sunucusu yanıtlarıyla doğrulanması henüz yapılmadı.
+- [ ] Yeni web hesabı ile oyun hesabı hâlâ birleştirilmedi. Supabase Auth oturumu var; oyun istemcisi ayrı oyun sunucusu `login` mesajıyla ad/parola bekliyor. Supabase oturumunu oyun sunucusunun kabul ettiği süreli bilete dönüştüren backend endpoint'i ve sunucu tarafı JWT doğrulaması bu depoda bulunmuyor.
+- [ ] Gerçek oyun sunucusu bağlantısı hâlâ tamamlanmadı. `GAME_SOCKET_URL` için gerçek WSS adresi ve protokol uyumlu sunucu gerekiyor; `/api/ws-ticket` endpoint'i de mevcut backend'de doğrulanmadı.
+- [ ] Gemi/harita ekranına erişim orijinal Pixi oyun istemcisi ve onun mevcut modülleri üzerinden korunuyor; ancak oyuncu oturumu açılarak deniz haritasına geçiş, gemi hareketi ve harita geçişleri canlı sunucuda test edilmedi.
+- [ ] Tersane, filo, pazar, görev ve savaş işlemlerinin her biri için gerçek sunucu yanıtı/işlem sonucu testi tamamlanmadı. Portalda mevcut arayüz ve protokol çağrılarının bulunması tek başına işlemlerin sunucuda çalıştığını kanıtlamaz.
+
+**Dal güvenliği:** Bu değişiklikler yalnızca `integration/all-game-systems-work` dalındadır. `main` dalına aktarılmadı ve canlıya dağıtılmadı. Orijinal oyun ekranı ve mevcut oyun varlıkları korunmuştur; yeni gemi/harita görseli yüklenmedi, yerel savaş simülasyonu gerçek oyun olarak kullanılmadı.
