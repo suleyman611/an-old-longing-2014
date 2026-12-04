@@ -1,54 +1,19 @@
-# Yeni An Old Longing 2014 Launcher — ilk altyapı
+# An Old Longing 2014 Launcher
 
-Bu klasör eski `SeaRetroLauncher.exe` dosyasını kullanmaz. Yeni Launcher kendi `launcher.settings.json` ayarını okur ve **otomatik güncelleme kapalı** gelir. Eski EXE/DLL dosyaları değiştirilmez veya silinmez.
+Launcher, mevcut Windows oyun istemcisini tarayıcıya veya web sitesine yönlendirmeden doğrudan açar. Orijinal oyun EXE/DLL dosyaları ve oyun varlıkları korunur.
 
-## Önemli tespit
+## Sunucu bağlantısı
 
-Eski `SeaRetroLauncher.dll` ve `SeaRetro.dll` içinde gömülü yapılandırma metni şu değerleri içeriyor:
+`launcher.settings.json` içindeki `GameSocketUrl` alanına gerçek oyun sunucusunun `wss://` adresi girilmelidir. Site adresi veya yalnızca HTTP sağlık kontrolü oyun sunucusu yerine geçmez. Ayarlardaki WSS alanı da aynı amaçla kullanılabilir.
 
-- `serverUrl`: `https://searetro.com`
-- `liveServerPatch`: `true`
+Başlat düğmesi, mevcut istemci EXE'si bulunduğunda ve geçerli bir WSS adresi tanımlandığında etkinleşir. Başlatma sırasında yalnızca `Windows-Client/bootstrap/app/config.js` dosyasındaki açık `gameSocketUrl` değeri güncellenir; istemci ikilileri, imzaları, DLL adları, hesap verileri ve diğer ayarlar değiştirilmez.
 
-Bu yüzden yalnızca Launcher'ı değiştirmek eski oyun istemcisinin bütün eski bağlantılarını kaldırmaz. Eski istemcinin içindeki bağlantılar, kaynak kod veya sunucu protokolü olmadan güvenli biçimde değiştirilemez. Bu ilk sürüm, eski Launcher'ı ve onun güncelleme akışını devreden çıkarır; oyunu başlatma seçeneği, eski istemci bağlantıları doğrulanana kadar bilerek kapalıdır.
+**Önemli:** Mevcut istemci kodunda eski sunucu adresleri veya başka servis uçları gömülü olabilir. Bu değişiklik, istemcinin yalnızca bu `gameSocketUrl` alanını kullandığını kanıtlamaz ve eski tüm servisleri otomatik olarak değiştirmez. Gerçek sunucu protokolü, oturum açma ve oyun içi bağlantı testleri tamamlanmadan uyumluluk garantisi verilmez. WSS adresi henüz sağlanmadığı için varsayılan değer boş bırakılmıştır.
 
-## Yeni bağlantıların girileceği yer
+## Windows paketi
 
-`launcher.settings.json` içindeki örnek/boş alanlar:
+Kurulum EXE'si, Launcher ve mevcut `Windows-Client` klasörünü birlikte yükler. Launcher EXE'sini tek başına taşımayın. Otomatik Launcher güncellemesi, yayımlanmış ve SHA-256 özeti bulunan GitHub Release gerektirir.
 
-- `WebsiteUrl`: yeni ana site
-- `AccountUrl`: yeni kayıt/giriş sayfası
-- `CommunityUrl`: Discord/topluluk adresi
-- `NewsUrl`: haberler sayfası
-- `ServerStatusUrl`: sunucu durumunu JSON/HTTP ile döndüren endpoint
-- `GameExecutable`: paket içindeki `Windows-Client/SeaRetro.exe` yolu
-- `EnableAutoUpdate`: daima `false` bırakılmalı; yeni updater ayrıca tasarlanacak
+## Android
 
-Şu iki güvenlik bayrağını, istemci gerçekten yeni sunucuya bağlanıp test edilmeden `true` yapmayın:
-
-- `LegacyEndpointsReplaced`
-- `EnableGameLaunch`
-
-## Windows'ta EXE üretme
-
-Windows 10/11 ve .NET 8 SDK kurulu bir bilgisayarda bu klasörde terminal açın:
-
-```powershell
-dotnet publish .\AnOldLonging.Launcher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
-```
-
-EXE şu klasörde oluşur:
-
-`bin\Release\net8.0-windows\win-x64\publish\AnOldLongingLauncher.exe`
-
-`BUILD-WINDOWS.bat` ayar dosyasını ve `Windows-Client` klasörünü publish klasörüne kopyalar. Dağıtırken EXE ile birlikte publish klasörünün tamamını verin; yalnızca EXE dosyasını taşımayın.
-
-## Yeni sunucu için gerekenler
-
-1. Oyun istemcisinin kaynak kodu veya en azından sunucu bağlantı/istemci yapılandırma dosyaları.
-2. Yeni oyun sunucusunun gerçek API ve WebSocket adresleri, portları ve TLS/sertifika bilgileri.
-3. Giriş/oturum açma ve hesap doğrulama API sözleşmesi.
-4. Oyun sürümü, dosya manifesti ve güncelleme paketi barındırma adresi.
-5. Sunucu durum endpoint'i ve döndüreceği JSON şeması.
-6. Yeni web sitesi domaini ve hesap portalı yönlendirmeleri.
-
-IP, port, API ve protokol bilinmeden rastgele adres yazmak oyunu bozabilir; bu nedenle yeni uç noktalar bilerek boş bırakıldı.
+Android uygulaması ayrı bir WebView sarmalayıcıdır; Windows istemcisini çalıştırmaz ve yerel Android oyun motoru değildir. Android cihazlarda gerçek oyun oturumu ayrıca doğrulanmalıdır.
