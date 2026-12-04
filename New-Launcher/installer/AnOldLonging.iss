@@ -1,6 +1,6 @@
-; Inno Setup 6 installer for the existing game client and branded launcher.
+; Inno Setup 6 installer for the branded WebView2 launcher.
 #define AppName "An Old Longing 2014"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define PublishDir "..\publish"
 [Setup]
 AppId={{AOL2014-NEW-LAUNCHER-2026}}
