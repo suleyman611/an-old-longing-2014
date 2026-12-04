@@ -105,7 +105,7 @@ for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barın
   if (!homeEntry.includes(label)) throw new Error('Yeni oyuncu merkezinde menü eksik: '+label);
 }
 if (!homeEntry.includes('/assets/aruba-cauldron-feature.svg')) throw new Error('Aruba Kazanı görseli yeni ana sayfaya bağlanmamış.');
-if (/href=[\"']\\/play\\/\\?portal=/.test(homeEntry)) throw new Error('Yeni ana sayfa menüleri oyun rotasına bağlanamaz.');
+if (homeEntry.includes('portal=')) throw new Error('Yeni ana sayfa menüleri oyun rotasına bağlanamaz.');
 for (const section of ['#kamara','#tersane','#tüccar','#pazar','#taverna','#barinak','#donanma','#seref-salonu','#etkinlik-magazasi','#gorev-ilerlemesi','#haberler','#oneriler','#aruba-kazani']) if (!homeEntry.includes('href="'+section+'"') && !homeEntry.includes('id="'+section.slice(1)+'"')) throw new Error('Yeni ana sayfa iç menü hedefi eksik: '+section);
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
