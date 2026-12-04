@@ -9,13 +9,13 @@ namespace AnOldLonging.Launcher;
 internal sealed class LauncherSettings
 {
     public string GameTitle { get; set; } = "An Old Longing 2014";
-    public string WebsiteUrl { get; set; } = "";
-    public string AccountUrl { get; set; } = "";
+    public string WebsiteUrl { get; set; } = "https://an-old-longing-2014.vercel.app/";
+    public string AccountUrl { get; set; } = "https://an-old-longing-2014.vercel.app/account/";
     public string CommunityUrl { get; set; } = "";
     public string NewsUrl { get; set; } = "";
     public string ServerStatusUrl { get; set; } = "";
     public string GameSocketUrl { get; set; } = "";
-    public string GameExecutable { get; set; } = "../Windows-Client/SeaRetro.exe";
+    public string GameExecutable { get; set; } = "Windows-Client/SeaRetro.exe";
     public string GameArguments { get; set; } = "";
     public bool EnableAutoUpdate { get; set; } = false;
 }
@@ -101,7 +101,7 @@ internal sealed class LauncherForm : Form
 
         var settingsButton = new Button { Text = "AYARLAR", Location = new Point(34, 526), Size = new Size(130, 40), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(28, 47, 65), ForeColor = Color.White };
         settingsButton.FlatAppearance.BorderColor = Color.FromArgb(57, 86, 105); settingsButton.Click += (_, _) => OpenSettings(); Controls.Add(settingsButton);
-        var note = new Label { Text = "Launcher güncellemeleri GitHub üzerinden kontrol edilir  |  Oyun dosyaları korunur", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
+        var note = new Label { Text = "Yeni Launcher  |  Mevcut oyun dosyaları korunur", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
     }
 
     private static void DrawBrandMark(Graphics graphics, Rectangle bounds)
@@ -150,12 +150,10 @@ internal sealed class LauncherForm : Form
     {
         var exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, settings.GameExecutable));
         bool hasClient = File.Exists(exe);
-        bool hasSocket = Uri.TryCreate(settings.GameSocketUrl, UriKind.Absolute, out var socket) && socket.Scheme == "wss";
-        play.Enabled = hasClient && hasSocket;
-        play.Text = play.Enabled ? "OYUNU BAŞLAT" : "SUNUCU ADRESİ BEKLENİYOR";
-        if (!hasClient) status.Text = "OYUN DURUMU  •  Oyun istemcisi bulunamadı";
-        else if (!hasSocket) status.Text = "SUNUCU DURUMU  •  Güvenli WSS oyun adresi ayarlanmamış";
-        else status.Text = "SUNUCU DURUMU  •  Bağlantı ayarlandı; oyun açıldığında bağlantı kurulacak";
+        play.Enabled = hasClient;
+        play.Text = hasClient ? "OYUNU BAŞLAT" : "OYUN DOSYASI BULUNAMADI";
+        if (!hasClient) status.Text = "OYUN DURUMU  •  Paket içindeki oyun istemcisi bulunamadı";
+        else status.Text = "OYUN DURUMU  •  Mevcut oyun istemcisi hazır";
     }
 
     private async Task RefreshServerStatus()
@@ -175,23 +173,31 @@ internal sealed class LauncherForm : Form
     {
         var exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, settings.GameExecutable));
         if (!File.Exists(exe)) { MessageBox.Show("Mevcut oyun istemcisi bulunamadı:\n" + exe, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
-        if (!Uri.TryCreate(settings.GameSocketUrl, UriKind.Absolute, out var socket) || socket.Scheme != "wss")
-        { MessageBox.Show("Önce Ayarlar bölümüne gerçek oyun sunucusunun güvenli WSS adresini girin. Site adresi oyun sunucusu adresi yerine kullanılamaz.", "Sunucu adresi eksik", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
-
         try
         {
+            var socketUrl = ResolveGameSocketUrl();
+            if (socketUrl is null) throw new InvalidOperationException("Web sitesi adresinden oyun WSS adresi oluşturulamadı. Ayarlara wss:// adresi girin.");
             // Update only the explicit socket setting in the bundled client configuration.
             var configPath = Path.Combine(Path.GetDirectoryName(exe)!, "bootstrap", "app", "config.js");
             if (!File.Exists(configPath)) throw new FileNotFoundException("Oyun istemcisinin bağlantı ayar dosyası bulunamadı.", configPath);
             var config = File.ReadAllText(configPath);
             var pattern = @"gameSocketUrl\s*:\s*(['""])(.*?)\1";
-            var replacement = "gameSocketUrl: " + JsonSerializer.Serialize(settings.GameSocketUrl.Trim());
+            var replacement = "gameSocketUrl: " + JsonSerializer.Serialize(socketUrl);
             var updated = Regex.Replace(config, pattern, _ => replacement, RegexOptions.Singleline, TimeSpan.FromSeconds(2));
             if (updated == config) throw new InvalidOperationException("gameSocketUrl alanı bulunamadı; oyun dosyası değiştirilmedi.");
             File.WriteAllText(configPath, updated);
             Process.Start(new ProcessStartInfo { FileName = exe, Arguments = settings.GameArguments, WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = true });
         }
         catch (Exception ex) { MessageBox.Show("Oyun başlatılamadı veya sunucu ayarı uygulanamadı:\n" + ex.Message, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+    }
+
+    private string? ResolveGameSocketUrl()
+    {
+        if (Uri.TryCreate(settings.GameSocketUrl, UriKind.Absolute, out var configured) && configured.Scheme == "wss")
+            return configured.ToString();
+        if (!Uri.TryCreate(settings.WebsiteUrl, UriKind.Absolute, out var site) || site.Scheme != "https")
+            return null;
+        return new UriBuilder(site) { Scheme = "wss", Port = -1, Path = "/ws", Query = "", Fragment = "" }.Uri.ToString();
     }
 
     private void OpenUrl(string url)
