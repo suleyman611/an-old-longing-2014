@@ -5,9 +5,8 @@
   "CommunityUrl": "",
   "NewsUrl": "",
   "ServerStatusUrl": "",
+  "GameSocketUrl": "",
   "GameExecutable": "Windows-Client/SeaRetro.exe",
   "GameArguments": "",
-  "EnableAutoUpdate": false,
-  "EnableGameLaunch": false,
-  "LegacyEndpointsReplaced": false
+  "EnableAutoUpdate": false
 }
