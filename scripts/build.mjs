@@ -33,7 +33,7 @@ await fs.writeFile(path.join(dist,'account/index.html'),accountHtml);
 
 // account/app.js giriş/kayıt ve mevcut oturum yönlendirmesini yönetir; kaynak dosya aynen korunur.
 
-// /home/ bağımsız yeni portalı kullanır; orijinal oyun istemcisine menü köprüsü eklenmez.
+// /home/ yeni portalı kullanır; menü tıklamaları /play/ içindeki mevcut istemciye yönlendirilir.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.html'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
@@ -108,6 +108,21 @@ for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barın
   if (!homeEntry.includes(label)) throw new Error('Yeni oyuncu merkezinde menü eksik: '+label);
 }
 if (!homeEntry.includes('/assets/aruba-cauldron-feature.svg')) throw new Error('Aruba Kazanı görseli yeni ana sayfaya bağlanmamış.');
+const requiredGameRoutes = [
+  'home:start','home:news','home:wiki','home:guide','home:overview','home:logbook','home:mail','home:ranks',
+  'skills:tree','shipyard:manage','shipyard:depot','shipyard:designs','shipyard:castles','shipyard:ships','shipyard:decks','shipyard:sails','shipyard:extras',
+  'weapons:cannons','weapons:upgrade','weapons:ammo','weapons:harpoons','weapons:shrapnel','weapons:sell_ammo','weapons:sell_cannons',
+  'trader:supplies','trader:gear','trader:vip','market:auction','market:pokor','market:aruba','market:bonusmaps','market:event',
+  'pub:quests','pub:exams','pub:pirates','pub:hof','pub:spy','hideaway:specialists','hideaway:pets','hideaway:repair',
+  'fleet:info','fleet:islands','fleet:treasury'
+];
+for (const route of requiredGameRoutes) {
+  if (!homeEntry.includes('data-game-route="'+route+'"')) throw new Error('Yeni ana sayfada oyun menü rotası eksik: '+route);
+}
+if (!homeEntry.includes('gameNavReady') || !homeEntry.includes('searetroPortal:route')) {
+  throw new Error('Yeni ana sayfa ile orijinal oyun arasında menü yönlendirme köprüsü eksik.');
+}
+
 if (homeEntry.includes('portal=')) throw new Error('Yeni ana sayfa menüleri oyun rotasına bağlanamaz.');
 for (const section of ['#kamara','#tersane','#tüccar','#pazar','#taverna','#barinak','#donanma','#seref-salonu','#etkinlik-magazasi','#gorev-ilerlemesi','#haberler','#oneriler','#aruba-kazani']) if (!homeEntry.includes('href="'+section+'"') && !homeEntry.includes('id="'+section.slice(1)+'"')) throw new Error('Yeni ana sayfa iç menü hedefi eksik: '+section);
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
