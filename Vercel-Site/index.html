@@ -1232,30 +1232,6 @@
     </noscript>
 
 
-  <script>
-(function(){
-  const params=new URLSearchParams(window.location.search);
-  const route=params.get('aolRoute');
-  if(!route||!/^[a-z-]+:[a-z0-9_-]+$/.test(route))return;
-  let completed=false;
-  const tryNavigate=()=>{
-    if(completed)return;
-    const home=document.querySelector('#home');
-    if(!home||!home.querySelector('.nav2009'))return;
-    const target=home.querySelector('[data-goto="'+route+'"]');
-    if(!target)return;
-    completed=true;
-    observer.disconnect();
-    target.click();
-    params.delete('aolRoute');
-    const query=params.toString();
-    history.replaceState(history.state,'',location.pathname+(query?'?'+query:'')+location.hash);
-  };
-  const observer=new MutationObserver(tryNavigate);
-  observer.observe(document.documentElement,{childList:true,subtree:true});
-  tryNavigate();
-  window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
-})();
-</script>
+  
 </body>
 </html>
