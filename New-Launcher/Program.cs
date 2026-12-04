@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Drawing.Drawing2D;
 using System.Net;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace AnOldLonging.Launcher;
 
@@ -13,11 +14,10 @@ internal sealed class LauncherSettings
     public string CommunityUrl { get; set; } = "";
     public string NewsUrl { get; set; } = "";
     public string ServerStatusUrl { get; set; } = "";
+    public string GameSocketUrl { get; set; } = "";
     public string GameExecutable { get; set; } = "../Windows-Client/SeaRetro.exe";
     public string GameArguments { get; set; } = "";
     public bool EnableAutoUpdate { get; set; } = false;
-    public bool EnableGameLaunch { get; set; } = false;
-    public bool LegacyEndpointsReplaced { get; set; } = false;
 }
 
 internal static class Program
@@ -148,12 +148,14 @@ internal sealed class LauncherForm : Form
 
     private void UpdateLaunchState()
     {
-        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced;
-        play.Enabled = ready;
-        play.Text = ready ? "OYUNU BAŞLAT" : "SUNUCU BAĞLANTISI BEKLENİYOR";
-        if (!settings.LegacyEndpointsReplaced) status.Text = "SUNUCU DURUMU  •  Eski istemci bağlantıları henüz değiştirilmedi";
-        else if (!settings.EnableGameLaunch) status.Text = "SUNUCU DURUMU  •  Oyun başlatma ayarlardan etkinleştirilmeli";
-        else status.Text = "SUNUCU DURUMU  •  Kontrol ediliyor…";
+        var exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, settings.GameExecutable));
+        bool hasClient = File.Exists(exe);
+        bool hasSocket = Uri.TryCreate(settings.GameSocketUrl, UriKind.Absolute, out var socket) && socket.Scheme == "wss";
+        play.Enabled = hasClient && hasSocket;
+        play.Text = play.Enabled ? "OYUNU BAŞLAT" : "SUNUCU ADRESİ BEKLENİYOR";
+        if (!hasClient) status.Text = "OYUN DURUMU  •  Oyun istemcisi bulunamadı";
+        else if (!hasSocket) status.Text = "SUNUCU DURUMU  •  Güvenli WSS oyun adresi ayarlanmamış";
+        else status.Text = "SUNUCU DURUMU  •  Bağlantı ayarlandı; oyun açıldığında bağlantı kurulacak";
     }
 
     private async Task RefreshServerStatus()
@@ -171,15 +173,25 @@ internal sealed class LauncherForm : Form
 
     private void StartGame()
     {
-        if (!settings.EnableGameLaunch || !settings.LegacyEndpointsReplaced)
-        {
-            MessageBox.Show("Güvenlik için oyun başlatma kapalı. Önce özel sunucu adresleri ve oyun istemcisinin bağlantıları doğrulanmalı. Eski güncelleme sistemi etkinleştirilmeyecek.", "Sunucu kurulumu tamamlanmadı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
         var exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, settings.GameExecutable));
-        if (!File.Exists(exe)) { MessageBox.Show("Oyun dosyası bulunamadı:\n" + exe, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
-        try { Process.Start(new ProcessStartInfo { FileName = exe, Arguments = settings.GameArguments, WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = true }); }
-        catch (Exception ex) { MessageBox.Show("Oyun başlatılamadı: " + ex.Message, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        if (!File.Exists(exe)) { MessageBox.Show("Mevcut oyun istemcisi bulunamadı:\n" + exe, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
+        if (!Uri.TryCreate(settings.GameSocketUrl, UriKind.Absolute, out var socket) || socket.Scheme != "wss")
+        { MessageBox.Show("Önce Ayarlar bölümüne gerçek oyun sunucusunun güvenli WSS adresini girin. Site adresi oyun sunucusu adresi yerine kullanılamaz.", "Sunucu adresi eksik", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+
+        try
+        {
+            // Update only the explicit socket setting in the bundled client configuration.
+            var configPath = Path.Combine(Path.GetDirectoryName(exe)!, "bootstrap", "app", "config.js");
+            if (!File.Exists(configPath)) throw new FileNotFoundException("Oyun istemcisinin bağlantı ayar dosyası bulunamadı.", configPath);
+            var config = File.ReadAllText(configPath);
+            var pattern = @"gameSocketUrl\s*:\s*(['""])(.*?)\1";
+            var replacement = "gameSocketUrl: " + JsonSerializer.Serialize(settings.GameSocketUrl.Trim());
+            var updated = Regex.Replace(config, pattern, _ => replacement, RegexOptions.Singleline, TimeSpan.FromSeconds(2));
+            if (updated == config) throw new InvalidOperationException("gameSocketUrl alanı bulunamadı; oyun dosyası değiştirilmedi.");
+            File.WriteAllText(configPath, updated);
+            Process.Start(new ProcessStartInfo { FileName = exe, Arguments = settings.GameArguments, WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = true });
+        }
+        catch (Exception ex) { MessageBox.Show("Oyun başlatılamadı veya sunucu ayarı uygulanamadı:\n" + ex.Message, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); }
     }
 
     private void OpenUrl(string url)
@@ -206,15 +218,13 @@ internal sealed class LauncherForm : Form
 internal sealed class SettingsForm : Form
 {
     private readonly Dictionary<string, TextBox> fields = new();
-    private readonly CheckBox enableLaunch = new() { Text = "Oyun başlatmaya izin ver (yalnızca özel sunucu bağlantıları doğrulandıktan sonra)" };
-    private readonly CheckBox legacyReplaced = new() { Text = "Eski oyun istemcisi URL'leri özel sunucu adresleriyle değiştirildi ve test edildi" };
     public LauncherSettings Result { get; private set; }
 
     public SettingsForm(LauncherSettings source)
     {
         Result = JsonSerializer.Deserialize<LauncherSettings>(JsonSerializer.Serialize(source)) ?? new();
         Text = "Launcher Ayarları"; Size = new Size(720, 650); StartPosition = FormStartPosition.CenterParent; BackColor = Color.FromArgb(13, 24, 36); ForeColor = Color.White; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
-        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi"), ("GameExecutable", "Oyun EXE yolu (göreli)"), ("GameArguments", "Oyun başlatma parametreleri") };
+        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi"), ("GameSocketUrl", "Oyun sunucusu WSS adresi"), ("GameExecutable", "Oyun EXE yolu (göreli)"), ("GameArguments", "Oyun başlatma parametreleri") };
         int y = 20;
         foreach (var item in labels)
         {
@@ -222,14 +232,12 @@ internal sealed class SettingsForm : Form
             var box = new TextBox { Location = new Point(235, y), Size = new Size(445, 27), Text = GetValue(Result, item.Key), BackColor = Color.FromArgb(25, 42, 58), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
             fields[item.Key] = box; Controls.Add(box); y += 48;
         }
-        enableLaunch.Location = new Point(22, y + 5); enableLaunch.AutoSize = true; enableLaunch.Checked = Result.EnableGameLaunch; Controls.Add(enableLaunch); y += 36;
-        legacyReplaced.Location = new Point(22, y + 5); legacyReplaced.AutoSize = true; legacyReplaced.Checked = Result.LegacyEndpointsReplaced; Controls.Add(legacyReplaced); y += 48;
-        Controls.Add(new Label { Text = "Launcher güncellemeleri GitHub Releases üzerinden doğrulanarak alınır. Oyun sunucusu güncellemesi yapılmaz.", Location = new Point(22, y), Size = new Size(650, 28), ForeColor = Color.FromArgb(95, 205, 190) });
+        Controls.Add(new Label { Text = "Gerçek oyun sunucusunun WSS adresini girin. HTTP web sitesi adresi burada kullanılamaz.", Location = new Point(22, y + 2), Size = new Size(650, 42), ForeColor = Color.FromArgb(95, 205, 190) });
         var save = new Button { Text = "KAYDET", Location = new Point(535, 550), Size = new Size(145, 42), DialogResult = DialogResult.OK, BackColor = Color.FromArgb(25, 174, 190), ForeColor = Color.Black, FlatStyle = FlatStyle.Flat };
-        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = true; Result.EnableGameLaunch = enableLaunch.Checked; Result.LegacyEndpointsReplaced = legacyReplaced.Checked; };
+        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = true; };
         Controls.Add(save); AcceptButton = save;
     }
 
-    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, "GameExecutable" => s.GameExecutable, "GameArguments" => s.GameArguments, _ => "" };
-    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "GameExecutable": s.GameExecutable = value; break; case "GameArguments": s.GameArguments = value; break; } }
+    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, "GameSocketUrl" => s.GameSocketUrl, "GameExecutable" => s.GameExecutable, "GameArguments" => s.GameArguments, _ => "" };
+    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "GameSocketUrl": s.GameSocketUrl = value; break; case "GameExecutable": s.GameExecutable = value; break; case "GameArguments": s.GameArguments = value; break; } }
 }
