@@ -111,7 +111,7 @@ internal sealed class LauncherForm : Form
         languageSelector.Items.AddRange(LauncherText.Languages.Select(x => x.Name).ToArray());
         languageSelector.SelectedIndex = Math.Max(0, Array.FindIndex(LauncherText.Languages, x => x.Code == settings.Language));
         languageSelector.Location = new Point(760, 38); languageSelector.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        languageSelector.SelectedIndexChanged += (_, _) => { if (languageSelector.SelectedIndex < 0) return; settings.Language = LauncherText.Languages[languageSelector.SelectedIndex].Code; SaveSettings(); ApplyLanguage(); };
+        languageSelector.SelectedIndexChanged += (_, _) => { if (languageSelector.SelectedIndex < 0) return; settings.Language = LauncherText.Languages[languageSelector.SelectedIndex].Code; SaveSettings(); ApplyLanguage(); UpdateLaunchState(); _ = RefreshServerStatus(); };
         header.Controls.Add(languageSelector); Controls.Add(header);
 
         var hero = new Panel { Location = new Point(34, 142), Size = new Size(896, 245), BackColor = Panel };
@@ -202,7 +202,11 @@ internal sealed class LauncherForm : Form
         }
         if (uri is null || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
         { MessageBox.Show("Önce Ayarlar bölümünden geçerli bir HTTPS web sitesi ve bağlantı adresi girin.", "Bağlantı", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
-        Process.Start(new ProcessStartInfo(uri.ToString()) { UseShellExecute = true });
+        var builder = new UriBuilder(uri);
+        var query = builder.Query.TrimStart('?');
+        var languageParameter = "lang=" + Uri.EscapeDataString(settings.Language);
+        builder.Query = string.IsNullOrEmpty(query) ? languageParameter : query + "&" + languageParameter;
+        Process.Start(new ProcessStartInfo(builder.Uri.ToString()) { UseShellExecute = true });
     }
 
     private void OpenSettings()
