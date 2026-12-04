@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text.Json;
 
@@ -97,7 +98,8 @@ internal static class UpdateService
             await File.WriteAllTextAsync(scriptPath, script);
             var start = new ProcessStartInfo("powershell.exe")
             {
-                UseShellExecute = false,
+                UseShellExecute = true,
+                Verb = "runas",
                 CreateNoWindow = true,
                 WindowStyle = ProcessWindowStyle.Hidden,
                 ArgumentList = { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", scriptPath, target, stage, Environment.ProcessId.ToString(), tempRoot }
