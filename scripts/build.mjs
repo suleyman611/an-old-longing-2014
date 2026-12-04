@@ -69,60 +69,11 @@ await fs.writeFile(path.join(dist,'account/index.html'),accountHtml);
 
 // account/app.js giriş/kayıt ve mevcut oturum yönlendirmesini yönetir; kaynak dosya aynen korunur.
 
-// /home/ yeni bir tasarım değildir: oyunun özgün portalı kullanılır.
+// /home/ bağımsız yeni portalı kullanır; orijinal oyun istemcisine menü köprüsü eklenmez.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
-const nativeHomeHtml = await fs.readFile(path.join(nativeHome,'index.html'),'utf8');
-if (!nativeHomeHtml.includes('/assets/index-rjvsJT9h-r3.js')) {
-  throw new Error('Özgün oyun ana sayfası giriş dosyası bulunamadı.');
-}
-const portalModulePath = path.join(dist,'assets/home-DL-p9wh--r3.js');
-const portalStylePath = path.join(dist,'assets/home-p8moULZz-r3.css');
-if (!(await exists(portalModulePath)) || !(await exists(portalStylePath))) {
-  throw new Error('Özgün portalın menü/arayüz modülü veya stilleri dağıtımda eksik.');
-}
-let portalModule = await fs.readFile(portalModulePath,'utf8');
-for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler']) {
-  if (!portalModule.includes(label)) throw new Error('Oyun portalı menü/içerik kaynağı eksik: '+label);
-}
-// Yeni ana sayfadaki her oyun menüsü, özgün portalın izinli bir bölümüne karşılık gelmeli.
-const newHomeRoutesHtml = await fs.readFile(path.join(newHome,'index.html'),'utf8');
-const linkedPortalRoutes = [...newHomeRoutesHtml.matchAll(/href=["'][^"']*portal=([^"'&#]+)["']/g)]
-  .map(match => decodeURIComponent(match[1]));
-const allowedPortalRoutes = new Set(["home:start","home:news","home:overview","home:logbook","home:mail","home:ranks","home:wiki","home:guide","shipyard:manage","shipyard:depot","shipyard:designs","shipyard:castles","shipyard:ships","shipyard:decks","shipyard:sails","shipyard:extras","weapons:cannons","weapons:upgrade","weapons:ammo","weapons:harpoons","weapons:shrapnel","trader:supplies","trader:gear","trader:vip","market:auction","market:pokor","market:aruba","market:bonusmaps","market:event","pub:quests","pub:exams","pub:pirates","pub:hof","pub:spy","hideaway:specialists","hideaway:pets","hideaway:repair","fleet:info","fleet:islands","fleet:treasury","skills:tree"]);
-for (const route of linkedPortalRoutes) {
-  const key = route.split(':').slice(0,2).join(':');
-  if (!allowedPortalRoutes.has(key)) throw new Error('Yeni ana sayfa, özgün oyunda karşılığı olmayan bir menüye bağlanmış: '+route);
-  if (!portalModule.includes(key)) throw new Error('Yeni ana sayfa menüsü özgün portalda bulunamadı: '+route);
-}
-const originalPortalEntry = await fs.readFile(path.join(dist,'assets/portal-entry-Cw_I3ckv-r3.js'),'utf8');
-for (const moduleName of ['game-assets-p-fDtrYF-r3.js','map-scene-DBS7AyKl-r3.js','ship-view-rXQFjYk6-r3.js','worldmap-classic52-bridge-CVQjGXG9-r3.js','ship-library-CFTnIAT2-r3.js']) {
-  if (!originalPortalEntry.includes(moduleName)) throw new Error('Orijinal oyun modülü yeni portala bağlanmamış: '+moduleName);
-}
-// Gerçek deniz ekranı, portalın sunucudan aldığı seaLaunch biletiyle açılır.
-const gameRuntimeBundle = await fs.readFile(path.join(dist,'assets/index-rjvsJT9h-r3.js'),'utf8');
-const gameSocketRuntime = await fs.readFile(path.join(dist,'assets/winter-interface-Bcyw_pT1-r3.js'),'utf8');
-for (const marker of ['seaTab','seaLaunch','map-scene-DBS7AyKl-r3.js']) {
-  if (!gameRuntimeBundle.includes(marker)) throw new Error('Orijinal oyun girişinde deniz/harita başlatma bağlantısı eksik: '+marker);
-}
-for (const marker of ['new WebSocket','/api/ws-ticket','seaLaunch']) {
-  if (!gameSocketRuntime.includes(marker)) throw new Error('Orijinal oyun sunucu el sıkışması eksik: '+marker);
-}
-// Yeni oyuncu merkezindeki menü kartlarının /play/?portal=... hedefini gerçek portal bölümüne bağla.
-// Yalnızca tanımlı route kimlikleri kabul edilir; sunucuya bağlı işlemler oyun sunucusu yanıtı bekler.
-const portalStateStart = portalModule.indexOf('let q="hunt"');
-const portalStateEnd = portalModule.indexOf(';const Y=', portalStateStart);
-if (portalStateStart < 0 || portalStateEnd < 0) throw new Error('Oyun portalının durum başlangıcı bulunamadı; route köprüsü güvenle uygulanmadı.');
-const portalStateMarker = portalModule.slice(portalStateStart, portalStateEnd + 1);
-const portalStateBridge = portalStateMarker + 'const __portalParams=new URLSearchParams(location.search),__portalParts=(__portalParams.get("portal")||"").split(":"),__portalAllowed=new Set(["home:start","home:news","home:overview","home:logbook","home:mail","home:ranks","home:wiki","home:guide","shipyard:manage","shipyard:depot","shipyard:designs","shipyard:castles","shipyard:ships","shipyard:decks","shipyard:sails","shipyard:extras","weapons:cannons","weapons:upgrade","weapons:ammo","weapons:harpoons","weapons:shrapnel","trader:supplies","trader:gear","trader:vip","market:auction","market:pokor","market:aruba","market:bonusmaps","market:event","pub:quests","pub:exams","pub:pirates","pub:hof","pub:spy","hideaway:specialists","hideaway:pets","hideaway:repair","fleet:info","fleet:islands","fleet:treasury","skills:tree"]);if(__portalAllowed.has(__portalParts.slice(0,2).join(":"))){B=__portalParts[0];T=__portalParts[1];if(B==="home"&&T==="start"&&__portalParts[2]==="tips")ae="tips";}'
-for (const route of ["home:start","home:news","home:overview","home:logbook","home:mail","home:ranks","home:wiki","home:guide","shipyard:manage","shipyard:depot","shipyard:designs","shipyard:castles","shipyard:ships","shipyard:decks","shipyard:sails","shipyard:extras","weapons:cannons","weapons:upgrade","weapons:ammo","weapons:harpoons","weapons:shrapnel","trader:supplies","trader:gear","trader:vip","market:auction","market:pokor","market:aruba","market:bonusmaps","market:event","pub:quests","pub:exams","pub:pirates","pub:hof","pub:spy","hideaway:specialists","hideaway:pets","hideaway:repair","fleet:info","fleet:islands","fleet:treasury","skills:tree"]) { if (!portalModule.includes(route)) throw new Error('Portal alt menü hedefi eksik: '+route); }
-if (!portalModule.includes(portalStateMarker)) throw new Error('Oyun portalı menü yönlendirme noktası bulunamadı; otomatik route köprüsü güvenle uygulanmadı.');
-portalModule = portalModule.replace(portalStateMarker,portalStateBridge);
-await fs.writeFile(portalModulePath,portalModule);
-// Özgün altın temalı portal ana adres ve /home/ için aynı kaynak dosyadan yayınlanır.
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.html'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'home/brand-mark.svg'));
-await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'play/brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
 
 // The requested entry flow is / (login/register), /home/ (new branded captain portal), /play/ (game).
@@ -179,7 +130,6 @@ const critical = ['index.html','account/index.html','account/app.js','account/su
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
 const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
-const builtPortalModule = await fs.readFile(path.join(dist,'assets/home-DL-p9wh--r3.js'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('Kodla Kodlama')) {
   throw new Error('/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
@@ -191,6 +141,8 @@ for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barın
   if (!homeEntry.includes(label)) throw new Error('Yeni oyuncu merkezinde menü eksik: '+label);
 }
 if (!homeEntry.includes('/assets/aruba-cauldron-feature.svg')) throw new Error('Aruba Kazanı görseli yeni ana sayfaya bağlanmamış.');
+if (/href=[\"']\\/play\\/\\?portal=/.test(homeEntry)) throw new Error('Yeni ana sayfa menüleri oyun rotasına bağlanamaz.');
+for (const section of ['#kamara','#tersane','#tüccar','#pazar','#taverna','#barinak','#donanma','#seref-salonu','#etkinlik-magazasi','#gorev-ilerlemesi','#haberler','#oneriler','#aruba-kazani']) if (!homeEntry.includes('href="'+section+'"') && !homeEntry.includes('id="'+section.slice(1)+'"')) throw new Error('Yeni ana sayfa iç menü hedefi eksik: '+section);
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
