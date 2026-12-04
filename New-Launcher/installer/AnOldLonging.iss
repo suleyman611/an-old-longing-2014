@@ -24,4 +24,18 @@ Name: "{autodesktop}\An Old Longing 2014"; Filename: "{app}\AnOldLongingLauncher
 [Tasks]
 Name: "desktopicon"; Description: "Masaüstü kısayolu oluştur"; GroupDescription: "Ek görevler:"
 [Run]
+Filename: "{app}\MicrosoftEdgeWebView2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "WebView2 Runtime kuruluyor..."; Flags: runhidden waituntilterminated; Check: not IsWebView2Installed
 Filename: "{app}\AnOldLongingLauncher.exe"; Description: "An Old Longing 2014 Launcher'ı başlat"; Flags: postinstall nowait skipifsilent
+
+
+[Code]
+function IsWebView2Installed(): Boolean;
+var
+  Version: String;
+begin
+  Result :=
+    RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F1E7E8A4-7B8B-4B8D-9C5A-7A7D9E5B8C2A}', 'pv', Version) and (Version <> '') and (Version <> '0.0.0.0');
+  if not Result then
+    Result :=
+      RegQueryStringValue(HKLM64, 'SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F1E7E8A4-7B8B-4B8D-9C5A-7A7D9E5B8C2A}', 'pv', Version) and (Version <> '') and (Version <> '0.0.0.0');
+end;
