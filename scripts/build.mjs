@@ -84,6 +84,20 @@ let portalModule = await fs.readFile(portalModulePath,'utf8');
 for (const label of ['Oyunu Başlat','Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler']) {
   if (!portalModule.includes(label)) throw new Error('Oyun portalı menü/içerik kaynağı eksik: '+label);
 }
+// Yeni ana sayfadaki her oyun menüsü, özgün portalın izinli bir bölümüne karşılık gelmeli.
+const newHomeRoutesHtml = await fs.readFile(path.join(newHome,'index.html'),'utf8');
+const linkedPortalRoutes = [...newHomeRoutesHtml.matchAll(/href=["'][^"']*portal=([^"'&#]+)["']/g)]
+  .map(match => decodeURIComponent(match[1]));
+const allowedPortalRoutes = new Set(["home:start","home:news","home:overview","home:logbook","home:mail","home:ranks","home:wiki","home:guide","shipyard:manage","shipyard:depot","shipyard:designs","shipyard:castles","shipyard:ships","shipyard:decks","shipyard:sails","shipyard:extras","weapons:cannons","weapons:upgrade","weapons:ammo","weapons:harpoons","weapons:shrapnel","trader:supplies","trader:gear","trader:vip","market:auction","market:pokor","market:aruba","market:bonusmaps","market:event","pub:quests","pub:exams","pub:pirates","pub:hof","pub:spy","hideaway:specialists","hideaway:pets","hideaway:repair","fleet:info","fleet:islands","fleet:treasury","skills:tree"]);
+for (const route of linkedPortalRoutes) {
+  const key = route.split(':').slice(0,2).join(':');
+  if (!allowedPortalRoutes.has(key)) throw new Error('Yeni ana sayfa, özgün oyunda karşılığı olmayan bir menüye bağlanmış: '+route);
+  if (!portalModule.includes(route)) throw new Error('Yeni ana sayfa menüsü özgün portalda bulunamadı: '+route);
+}
+const originalPortalEntry = await fs.readFile(path.join(dist,'assets/portal-entry-Cw_I3ckv-r3.js'),'utf8');
+for (const moduleName of ['game-assets-p-fDtrYF-r3.js','map-scene-DBS7AyKl-r3.js','ship-view-rXQFjYk6-r3.js','worldmap-classic52-bridge-CVQjGXG9-r3.js','ship-library-CFTnIAT2-r3.js']) {
+  if (!originalPortalEntry.includes(moduleName)) throw new Error('Orijinal oyun modülü yeni portala bağlanmamış: '+moduleName);
+}
 // Yeni oyuncu merkezindeki menü kartlarının /play/?portal=... hedefini gerçek portal bölümüne bağla.
 // Yalnızca tanımlı route kimlikleri kabul edilir; sunucuya bağlı işlemler oyun sunucusu yanıtı bekler.
 const portalStateStart = portalModule.indexOf('let q="hunt"');
@@ -109,18 +123,35 @@ rootLogin = rootLogin
   .replace('href="/home/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön')
   .replace('</head>','<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
 await fs.writeFile(path.join(dist,'index.html'),rootLogin);
+const gameSocketUrl = (process.env.GAME_SOCKET_URL || '').trim();
+if (gameSocketUrl) {
+  let parsedSocketUrl;
+  try { parsedSocketUrl = new URL(gameSocketUrl); } catch { throw new Error('GAME_SOCKET_URL geçerli bir WebSocket URL olmalı.'); }
+  if (!['ws:','wss:'].includes(parsedSocketUrl.protocol) || parsedSocketUrl.username || parsedSocketUrl.password) {
+    throw new Error('GAME_SOCKET_URL yalnızca ws:// veya wss:// adresi olabilir; kullanıcı adı/şifre içeremez.');
+  }
+  if (process.env.NODE_ENV === 'production' && parsedSocketUrl.protocol !== 'wss:') {
+    throw new Error('Canlı ortamda oyun bağlantısı için GAME_SOCKET_URL wss:// olmalı.');
+  }
+}
+const serverStatusUrl = (process.env.GAME_SERVER_STATUS_URL || '').trim();
+if (serverStatusUrl) {
+  let parsedStatusUrl;
+  try { parsedStatusUrl = new URL(serverStatusUrl); } catch { throw new Error('GAME_SERVER_STATUS_URL geçerli bir HTTP(S) URL olmalı.'); }
+  if (!['http:','https:'].includes(parsedStatusUrl.protocol)) throw new Error('GAME_SERVER_STATUS_URL http:// veya https:// olmalı.');
+}
 const config = `window.GAME_CONFIG = {
   gameName: 'Kodla Kodlama',
   websiteUrl: '/',
   homeUrl: '/home/',
   accountUrl: '/account/',
   gameUrl: '/play/',
-  gameSocketUrl: '',
+  gameSocketUrl: ${JSON.stringify(gameSocketUrl)},
   launcherDownloadUrl: '#launcher-download',
   communityUrl: '',
-  serverStatusUrl: '',
+  serverStatusUrl: ${JSON.stringify(serverStatusUrl)},
   newsUrl: '/home/#news'
-};\n`;
+};\\n`;
 await fs.writeFile(path.join(dist,'config.js'),config);
 await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'home/config.js'));
 
