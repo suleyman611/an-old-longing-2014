@@ -123,11 +123,9 @@ const gameHomeBundle = await fs.readFile(path.join(dist,'assets/home-DL-p9wh--r3
 for (const route of requiredGameRoutes) {
   if (!gameHomeBundle.includes('goto:"'+route+'"')) throw new Error('Orijinal oyun istemcisinde gerçek menü rotası bulunamadı: '+route);
 }
-if (!homeEntry.includes('gameNavReady') || !homeEntry.includes('searetroPortal:route')) {
-  throw new Error('Yeni ana sayfa ile orijinal oyun arasında menü yönlendirme köprüsü eksik.');
+if (!homeEntry.includes("window.location.assign('/play/?aolRoute=')) || !gameEntry.includes('aolRoute') || !gameEntry.includes('target.click()')) {
+  throw new Error('Yeni ana sayfa ile orijinal oyun arasında oturum sonrası menü yönlendirmesi eksik.');
 }
-
-if (homeEntry.includes('portal=')) throw new Error('Yeni ana sayfa menüleri oyun rotasına bağlanamaz.');
 for (const section of ['#kamara','#tersane','#tüccar','#pazar','#taverna','#barinak','#donanma','#seref-salonu','#etkinlik-magazasi','#gorev-ilerlemesi','#haberler','#oneriler','#aruba-kazani']) if (!homeEntry.includes('href="'+section+'"') && !homeEntry.includes('id="'+section.slice(1)+'"')) throw new Error('Yeni ana sayfa iç menü hedefi eksik: '+section);
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
@@ -176,7 +174,7 @@ await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   '/play/ = Oyun Ekranı',
   'Başarılı girişten sonra yeni tasarımlı Kodla Kodlama oyuncu merkezi /home/ açılır.',
   'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
-  'Deniz haritasına giriş, mevcut portalın seaTab nonce ve sunucu bileti akışıyla yapılır. Gerçek zamanlı oyun için uyumlu oyun sunucusu gereklidir.'
+  'Menüden seçilen oyun bölümü aolRoute ile korunur ve mevcut oyun oturumu açıldıktan sonra orijinal istemcinin data-goto menüsü tetiklenir. Oyunun kendi kullanıcı girişi ve uyumlu oyun sunucusu gereklidir.'
 ].join('\n')+'\n');
 const publishedCount = await count(dist);
 
