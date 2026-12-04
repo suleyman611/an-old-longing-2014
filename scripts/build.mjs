@@ -98,6 +98,15 @@ const originalPortalEntry = await fs.readFile(path.join(dist,'assets/portal-entr
 for (const moduleName of ['game-assets-p-fDtrYF-r3.js','map-scene-DBS7AyKl-r3.js','ship-view-rXQFjYk6-r3.js','worldmap-classic52-bridge-CVQjGXG9-r3.js','ship-library-CFTnIAT2-r3.js']) {
   if (!originalPortalEntry.includes(moduleName)) throw new Error('Orijinal oyun modülü yeni portala bağlanmamış: '+moduleName);
 }
+// Gerçek deniz ekranı, portalın sunucudan aldığı seaLaunch biletiyle açılır.
+const gameRuntimeBundle = await fs.readFile(path.join(dist,'assets/index-rjvsJT9h-r3.js'),'utf8');
+const gameSocketRuntime = await fs.readFile(path.join(dist,'assets/winter-interface-Bcyw_pT1-r3.js'),'utf8');
+for (const marker of ['seaTab','seaLaunch','map-scene-DBS7AyKl-r3.js']) {
+  if (!gameRuntimeBundle.includes(marker)) throw new Error('Orijinal oyun girişinde deniz/harita başlatma bağlantısı eksik: '+marker);
+}
+for (const marker of ['new WebSocket','/api/ws-ticket','seaLaunch']) {
+  if (!gameSocketRuntime.includes(marker)) throw new Error('Orijinal oyun sunucu el sıkışması eksik: '+marker);
+}
 // Yeni oyuncu merkezindeki menü kartlarının /play/?portal=... hedefini gerçek portal bölümüne bağla.
 // Yalnızca tanımlı route kimlikleri kabul edilir; sunucuya bağlı işlemler oyun sunucusu yanıtı bekler.
 const portalStateStart = portalModule.indexOf('let q="hunt"');
@@ -127,11 +136,8 @@ const gameSocketUrl = (process.env.GAME_SOCKET_URL || '').trim();
 if (gameSocketUrl) {
   let parsedSocketUrl;
   try { parsedSocketUrl = new URL(gameSocketUrl); } catch { throw new Error('GAME_SOCKET_URL geçerli bir WebSocket URL olmalı.'); }
-  if (!['ws:','wss:'].includes(parsedSocketUrl.protocol) || parsedSocketUrl.username || parsedSocketUrl.password) {
-    throw new Error('GAME_SOCKET_URL yalnızca ws:// veya wss:// adresi olabilir; kullanıcı adı/şifre içeremez.');
-  }
-  if (process.env.NODE_ENV === 'production' && parsedSocketUrl.protocol !== 'wss:') {
-    throw new Error('Canlı ortamda oyun bağlantısı için GAME_SOCKET_URL wss:// olmalı.');
+  if (parsedSocketUrl.protocol !== 'wss:' || parsedSocketUrl.username || parsedSocketUrl.password) {
+    throw new Error('GAME_SOCKET_URL yalnızca kimlik bilgisi içermeyen güvenli wss:// adresi olabilir.');
   }
 }
 const serverStatusUrl = (process.env.GAME_SERVER_STATUS_URL || '').trim();
