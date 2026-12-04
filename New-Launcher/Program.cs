@@ -17,7 +17,7 @@ internal sealed class LauncherSettings
     public string ServerStatusUrl { get; set; } = "";
     public string GameSocketUrl { get; set; } = "";
     public string UpdateManifestUrl { get; set; } = "https://an-old-longing-2014.vercel.app/launcher/manifest.json";
-    public bool EnableAutoUpdate { get; set; } = true;
+    public bool EnableAutoUpdate { get; set; } = false;
 }
 
 internal static class Program
