@@ -22,7 +22,10 @@ await fs.mkdir(dist,{recursive:true});
 
 // Oyun istemcisinin /assets ve /ui gibi mutlak yolları için ana dosyaları kökte tut.
 await fs.cp(site,dist,{recursive:true});
-await fs.cp(site,path.join(dist,'play'),{recursive:true});
+// /play/ eski pazarlama/giriş sayfası değil, Windows istemcisinin gerçek oyun kabuğudur.
+const originalGameApp = path.join(projectRoot,'Windows-Client/bootstrap/app');
+if (!(await exists(path.join(originalGameApp,'index.html')))) throw new Error('Orijinal oyun istemcisi Windows-Client/bootstrap/app/index.html bulunamadı.');
+await fs.cp(originalGameApp,path.join(dist,'play'),{recursive:true});
 
 // /play/ ve oyun istemcisi kaynakları Vercel-Site kopyasından aynen korunur.
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
