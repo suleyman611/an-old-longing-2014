@@ -58,7 +58,7 @@ internal sealed class LauncherForm : Form
         UpdateLaunchState();
         pulse.Tick += async (_, _) => await RefreshServerStatus();
         pulse.Start();
-        Shown += async (_, _) => await RefreshServerStatus();
+        Shown += async (_, _) => { await RefreshServerStatus(); if (settings.EnableAutoUpdate) await UpdateService.CheckAndApplyAsync(settings.UpdateManifestUrl, settings.WebsiteUrl); };
     }
 
     private void BuildUi()
@@ -173,7 +173,7 @@ internal sealed class LauncherForm : Form
             MessageBox.Show("Önce kendi sitenizin HTTPS adresini ayarlayın.", "Site adresi eksik", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
-        new GameWindow(new Uri(site, "play/")).Show(this);
+        new GameWindow(new Uri(site, "play/"), settings.GameSocketUrl).Show(this);
     }
 
     private void OpenUrl(string url)
@@ -237,7 +237,7 @@ internal sealed class SettingsForm : Form
     {
         Result = JsonSerializer.Deserialize<LauncherSettings>(JsonSerializer.Serialize(source)) ?? new();
         Text = "Launcher Ayarları"; Size = new Size(720, 650); StartPosition = FormStartPosition.CenterParent; BackColor = Color.FromArgb(13, 24, 36); ForeColor = Color.White; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
-        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi") };
+        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi"), ("GameSocketUrl", "Oyun sunucusu WSS adresi"), ("UpdateManifestUrl", "Güncelleme manifest adresi") };
         int y = 20;
         foreach (var item in labels)
         {
@@ -252,5 +252,5 @@ internal sealed class SettingsForm : Form
     }
 
     private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, _ => "" };
-    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; } }
+    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "GameSocketUrl": s.GameSocketUrl = value; break; case "UpdateManifestUrl": s.UpdateManifestUrl = value; break; } }
 }
