@@ -78,7 +78,7 @@ jobs:
           if (!home.includes('/home/home-auth.js')) throw new Error('Player home does not load its Supabase session guard');
           const game = fs.readFileSync('dist/play/index.html', 'utf8');
           if (!game.includes('/assets/index-rjvsJT9h-r3.js')) throw new Error('Game entry does not load the original game client');
-          if (!game.includes('/game/local-playground.js')) throw new Error('Game entry does not expose the isolated ?local=1 test mode');
+          if (game.includes('/game/local-playground.js')) throw new Error('Real /play/ entry must not load the isolated local simulation');
           if (!game.includes('/assets/game-skin-abyssal.css')) throw new Error('Game entry does not load the new HUD skin');
           if (!fs.existsSync('dist/assets/game-skin-abyssal.css')) throw new Error('HUD skin stylesheet is missing from the deployment package');
           const gameBundle = fs.readFileSync('dist/assets/index-rjvsJT9h-r3.js', 'utf8');
@@ -88,7 +88,7 @@ jobs:
           for (const route of ['home:overview','shipyard:manage','weapons:cannons','market:auction','market:event','pub:quests','pub:hof','fleet:info','home:news','home:start']) {
             if (!portalBundle.includes(route)) throw new Error(`Game portal route bridge missing: ${route}`);
           }
-          console.log('Route smoke test passed: login/register / and /account/, player portal /home/, game /play/, isolated local test mode.');
+          console.log('Route smoke test passed: login/register / and /account/, player portal /home/, original game client /play/ (local simulation kept separate).');
           NODE
       # Eski uygulamadan otomatik varlık alma/commit etme adımı kaldırıldı.
       - name: Upload build package and verification report
