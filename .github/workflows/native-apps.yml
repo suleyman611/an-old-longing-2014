@@ -2,6 +2,7 @@ name: Build Windows installer and Android APK
 on:
   push:
     branches: [apps/windows-installer-android-apk]
+    tags: ['v*']
   pull_request:
     branches: [main]
     paths:
@@ -10,8 +11,6 @@ on:
       - "android/**"
       - ".github/workflows/native-apps.yml"
   workflow_dispatch:
-  push:
-    tags: ['v*']
 permissions:
   contents: write
 jobs:
