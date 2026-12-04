@@ -218,7 +218,7 @@ internal sealed class LauncherForm : Form
 
     private void StartGame()
     {
-        if (!settings.EnableGameLaunch || !settings.LegacyEndpointsReplaced || settings.EnableAutoUpdate)
+        if (!settings.EnableGameLaunch || !settings.LegacyEndpointsReplaced || !updateCheckCompleted || updateFailed || updateInProgress)
         {
             MessageBox.Show("Güvenlik için oyun başlatma kapalı. Önce özel sunucu adresleri ve oyun istemcisinin bağlantıları doğrulanmalı. Eski güncelleme sistemi etkinleştirilmeyecek.", "Sunucu kurulumu tamamlanmadı", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
