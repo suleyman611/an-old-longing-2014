@@ -95,6 +95,7 @@ internal sealed class LauncherForm : Form
         MaximizeBox = false;
         LoadSettings();
         BuildUi();
+        ApplyLanguage();
         UpdateLaunchState();
         pulse.Tick += async (_, _) => await RefreshServerStatus();
         pulse.Start();
@@ -106,7 +107,9 @@ internal sealed class LauncherForm : Form
         var header = new Panel { Dock = DockStyle.Top, Height = 112, BackColor = Color.FromArgb(7, 14, 23), Padding = new Padding(34, 20, 30, 12) };
         var title = new Label { Text = settings.GameTitle, Font = new Font("Segoe UI", 25, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(28, 18) };
         var subtitle = new Label { Text = "", Font = new Font("Segoe UI", 9, FontStyle.Bold), AutoSize = true, ForeColor = Accent, Location = new Point(32, 64) };
-        header.Controls.Add(title); Localize(subtitle, "subtitle"); header.Controls.Add(subtitle);\n        languageSelector.Items.AddRange(LauncherText.Languages.Select(x => x.Name).ToArray());\n        languageSelector.SelectedIndex = Math.Max(0, Array.FindIndex(LauncherText.Languages, x => x.Code == settings.Language));\n        languageSelector.Location = new Point(760, 38); languageSelector.Anchor = AnchorStyles.Top | AnchorStyles.Right;\n        languageSelector.SelectedIndexChanged += (_, _) => { if (languageSelector.SelectedIndex < 0) return; settings.Language = LauncherText.Languages[languageSelector.SelectedIndex].Code; SaveSettings(); ApplyLanguage(); };\n        header.Controls.Add(languageSelector); Controls.Add(header);
+        header.Controls.Add(title); Localize(subtitle, "subtitle"); header.Controls.Add(subtitle);
+        languageSelector.Items.AddRange(LauncherText.Languages.Select(x => x.Name).ToArray());\n        languageSelector.SelectedIndex = Math.Max(0, Array.FindIndex(LauncherText.Languages, x => x.Code == settings.Language));\n        languageSelector.Location = new Point(760, 38); languageSelector.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        languageSelector.SelectedIndexChanged += (_, _) => { if (languageSelector.SelectedIndex < 0) return; settings.Language = LauncherText.Languages[languageSelector.SelectedIndex].Code; SaveSettings(); ApplyLanguage(); };\n        header.Controls.Add(languageSelector); Controls.Add(header);
 
         var hero = new Panel { Location = new Point(34, 142), Size = new Size(896, 245), BackColor = Panel };
         hero.Paint += (_, e) => { using var p = new Pen(Color.FromArgb(42, 72, 91)); e.Graphics.DrawRectangle(p, 0, 0, hero.Width - 1, hero.Height - 1); };
@@ -114,7 +117,8 @@ internal sealed class LauncherForm : Form
         var info = new Label { Text = "", Font = new Font("Segoe UI", 10), ForeColor = Muted, AutoSize = false, Size = new Size(780, 42), Location = new Point(34, 80) };
         status.Text = "SUNUCU DURUMU  •  Yapılandırılmadı"; status.ForeColor = Color.FromArgb(245, 190, 90); status.Font = new Font("Segoe UI", 10, FontStyle.Bold); status.AutoSize = true; status.Location = new Point(34, 143);
         play.Text = "OYUNU BAŞLAT"; play.Location = new Point(34, 177); play.Size = new Size(210, 48); play.FlatStyle = FlatStyle.Flat; play.FlatAppearance.BorderSize = 0; play.BackColor = Accent; play.ForeColor = Color.FromArgb(4, 18, 25); play.Font = new Font("Segoe UI", 11, FontStyle.Bold); play.Click += (_, _) => StartGame();
-        Localize(welcome, "welcome"); Localize(info, "info"); Localize(play, "start");\n        hero.Controls.Add(welcome); hero.Controls.Add(info); hero.Controls.Add(status); hero.Controls.Add(play); Controls.Add(hero);
+        Localize(welcome, "welcome"); Localize(info, "info"); Localize(play, "start");
+        hero.Controls.Add(welcome); hero.Controls.Add(info); hero.Controls.Add(status); hero.Controls.Add(play); Controls.Add(hero);
 
         var links = new Panel { Location = new Point(34, 410), Size = new Size(896, 92), BackColor = Panel };
         AddLink(links, "website", 24, () => OpenUrl(settings.WebsiteUrl));
@@ -128,7 +132,7 @@ internal sealed class LauncherForm : Form
         var note = new Label { Text = "", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Localize(note, "updateNote"); Controls.Add(note);
     }
 
-    private void AddLink(Control parent, string text, int x, Action action)
+    private void AddLink(Control parent, string key, int x, Action action)
     {
         var b = new Button { Text = text, Location = new Point(x, 24), Size = new Size(180, 44), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(27, 48, 66), ForeColor = Color.White, Font = new Font("Segoe UI", 9, FontStyle.Bold) };
         Localize(b, key); b.FlatAppearance.BorderColor = Color.FromArgb(49, 78, 96); b.Click += (_, _) => action(); parent.Controls.Add(b);
@@ -139,6 +143,7 @@ internal sealed class LauncherForm : Form
         try
         {
             if (File.Exists(settingsPath)) settings = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(settingsPath)) ?? new();
+            if (!LauncherText.Languages.Any(x => x.Code == settings.Language)) settings.Language = "tr";
             else SaveSettings();
         }
         catch { MessageBox.Show("launcher.settings.json okunamadı. Varsayılan ayarlar kullanılacak.", "Launcher", MessageBoxButtons.OK, MessageBoxIcon.Warning); settings = new(); }
