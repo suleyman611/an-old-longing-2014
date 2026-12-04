@@ -169,6 +169,11 @@ internal sealed class LauncherForm : Form
 
     private void StartGame()
     {
+        if (!Uri.TryCreate(settings.GameSocketUrl, UriKind.Absolute, out var socket) || socket.Scheme != "wss")
+        {
+            MessageBox.Show("Oyun sunucusu WSS adresi henüz tanımlanmamış. Ayarlar bölümüne gerçek wss:// adresini girin.", "Oyun sunucusu yapılandırılmadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
         if (!Uri.TryCreate(settings.WebsiteUrl, UriKind.Absolute, out var site) || site.Scheme != "https")
         {
             MessageBox.Show("Önce kendi sitenizin HTTPS adresini ayarlayın.", "Site adresi eksik", MessageBoxButtons.OK, MessageBoxIcon.Information);
