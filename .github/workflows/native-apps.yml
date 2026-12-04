@@ -31,18 +31,37 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item New-Launcher/launcher.settings.json New-Launcher/publish/launcher.settings.json
-          if (!(Test-Path Windows-Client/SeaRetro.exe)) { throw "Existing Windows game client is missing." }
-          Copy-Item Windows-Client New-Launcher/publish/Windows-Client -Recurse -Force
-          if (!(Test-Path New-Launcher/publish/Windows-Client/SeaRetro.exe)) { throw "Game client packaging failed." }
+          if (!(Test-Path New-Launcher/publish/AnOldLongingLauncher.exe)) { throw "Branded launcher EXE missing." }
+      - name: Create versioned update package and SHA-256 manifest
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path New-Launcher/AnOldLonging.Launcher.csproj -Pattern '<Version>([^<]+)</Version>').Matches.Groups[1].Value
+          $package = "New-Launcher/AnOldLongingLauncher-win-x64.zip"
+          Compress-Archive -Path New-Launcher/publish/* -DestinationPath $package -CompressionLevel Optimal
+          $hash = (Get-FileHash -Algorithm SHA256 $package).Hash.ToLowerInvariant()
+          New-Item -ItemType Directory -Force -Path New-Launcher/update-output | Out-Null
+          Copy-Item $package New-Launcher/update-output/AnOldLongingLauncher-win-x64.zip
+          $manifest = @{
+            version = $version
+            packageUrl = "https://an-old-longing-2014.vercel.app/launcher/AnOldLongingLauncher-win-x64.zip"
+            sha256 = $hash
+          } | ConvertTo-Json
+          Set-Content -Path New-Launcher/update-output/manifest.json -Value $manifest -Encoding utf8
+      - name: Upload own-site update payload
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnOldLonging-Launcher-Update
+          path: New-Launcher/update-output/**
+          if-no-files-found: error
       - name: Compile installer
         uses: Minionguyjpro/Inno-Setup-Action@v1.2.5
         with:
           path: New-Launcher/installer/AnOldLonging.iss
           options: /O+ /DPublishDir=../publish
-      - name: Create portable update archive
+      - name: Create portable launcher archive
         shell: pwsh
         run: Compress-Archive -Path New-Launcher/publish/* -DestinationPath AnOldLonging-Windows-Portable.zip -CompressionLevel Optimal
-      - name: Upload Windows installer and portable folder
+      - name: Upload Windows installer and portable launcher
         uses: actions/upload-artifact@v4
         with:
           name: AnOldLonging-Windows-Installer
@@ -51,14 +70,6 @@ jobs:
             AnOldLonging-Windows-Portable.zip
             New-Launcher/publish/**
           if-no-files-found: error
-      - name: Publish verified GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            New-Launcher/installer-output/AnOldLonging2014-Setup.exe
-            AnOldLonging-Windows-Portable.zip
-          generate_release_notes: true
   android-apk:
     runs-on: ubuntu-latest
     steps:
