@@ -2,7 +2,7 @@ name: Verify An Old Longing 2014 build
 
 on:
   push:
-    branches: [main, integration/site-build-settings]
+    branches: [main, integration/site-build-settings, integration/all-game-systems-work]
   pull_request:
     branches: [main]
   workflow_dispatch:
