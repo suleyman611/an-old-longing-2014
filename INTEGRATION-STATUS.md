@@ -99,3 +99,36 @@ Kullanıcı onayıyla, orijinal ikili görseller bulunamayan alanlarda prosedür
 | Canlı oyuncu testi | Kullanıcı tarafından sonraki aşamaya bırakıldı | Entegrasyon ve otomatik kontroller bittikten sonra |
 
 **Tamamlanma ölçütü:** Yalnızca kodun veya menünün bulunması yeterli değildir. Gerçek oyun sunucusuna bağlanma, orijinal oyun sahnesinin açılması, hareket/savaş/harita geçişi, hesap eşleşmesi ve portal işlemlerinin sunucu yanıtlarıyla doğrulanması gerekir. Canlı oyuncu denemesi, bu teknik kontrollerin ardından kullanıcı tarafından yapılacaktır.
+
+## 4 Aralık 2026 — ek kontrol: menü, hesap ve CI
+
+- [x] Ana sayfanın üst menüsünde Ana Sayfa, Kamara, Tersane, Tüccar, Pazar Yeri, Taverna, Barınak ve Donanma alt menüleri kodda mevcut.
+- [x] Ana sayfa kartları aynı alan adındaki `/play/?portal=...` hedeflerine bağlı; `scripts/build.mjs` izin verilen portal bölüm kimliklerini oyun portalı modülüne bağlıyor.
+- [ ] Bu bağlantıların her biri gerçek oyun oturumunda açılarak kontrol edilmiş değil. Kodda rota eşleşmesi olması sunucu işlemlerinin çalıştığını kanıtlamaz.
+- [x] Supabase kayıt/giriş/şifre sıfırlama ve profil oluşturma tetikleyicisi kaynakta mevcut.
+- [ ] `account/app.js` oturum mesajı açıkça web hesabının oyun sunucusu kimlik doğrulamasına henüz bağlı olmadığını söylüyor. Profil tablosu oyun hesabı değildir.
+- [ ] `New-Site/config.js` ve derleme çıktısındaki `gameSocketUrl` boş. İstemcinin beklediği WebSocket sunucusu ve bilet API'si yok; gerçek bağlantı kurulamaz.
+- [ ] Depoda gerçek Render sunucu projesi, Docker/Render yapılandırması veya oyun protokolünü uygulayan sunucu servisi doğrulanmadı.
+- [ ] Orijinal gemi/ada/deniz sprite dosyaları kaynak ağaçta yok. Statik varlık denetiminde 1.361 referansın 1.357'si eksik; prosedürel çizimler orijinal görseller değildir.
+
+### CI ve oyun girişindeki son düzeltmeler
+- [x] `/play/` girişinden `game/local-playground.js` yüklemesi kaldırıldı.
+- [x] Derleme betiği artık yerel simülasyonun gerçek oyun girişine eklenmesini hata sayıyor.
+- [x] GitHub Actions rota smoke testindeki eski “/play/ içinde local-playground bulunmalı” şartı kaldırıldı; gerçek oyun girişinin simülasyonsuz olması şartına çevrildi.
+- [x] Actions iş akışının push dal listesine `integration/all-game-systems-work` eklendi.
+- [ ] Bu son commit dizisi için yeni CI sonucu henüz tamamlanmış olarak doğrulanmadı. Önceki yeşil CI sonuçları yeni değişikliklerin testi yerine geçmez.
+
+### İlerleme değerlendirmesi — kod entegrasyonu / canlı çalışma ayrımı
+| Alan | Kod entegrasyonu | Canlı çalışma |
+|---|---|---|
+| Yeni ana sayfa ve portal | 90% — mevcut sayfa ve oturum kontrolü | Gerçek hesapla tarayıcı doğrulaması bekliyor |
+| Eski ana menülerin aktarımı | 95% — üst/yan menü, alt menü ve kartlar mevcut | Her hedefin oyun içinde açılması bekliyor |
+| Menülerin oyun portalına yönlendirilmesi | 90% — `portal=...` köprüsü ve izinli rota listesi mevcut | Oyun oturumunda bütün hedefler test edilmedi |
+| Orijinal oyun ekranı | 70% — orijinal Pixi istemci paketi ve boot zinciri korunuyor | Eksik varlıklar ve sunucu nedeniyle tam açılış kanıtlanmadı |
+| Gemi/harita/orijinal görseller | 20% — yükleyiciler ve metadata var, orijinal ikili dosyalar eksik | Gerçek görsel bütünlüğü sağlanmadı |
+| Görev/filo/pazar/savaş | 35% — istemci arayüzü ve bazı akışlar mevcut | Gerçek sunucu işlemleri kanıtlanmadı |
+| Web hesabı–oyun hesabı | 15% — Supabase web hesabı/profil var | Oyun sunucusu token köprüsü yok |
+| Gerçek sunucu/WebSocket | 0% — yalnızca istemci bağlantı noktaları/şablon var | Sunucu servisi ve endpoint yok |
+| Canlı oyuncu testi | Başlatılmadı | Kullanıcının son aşama doğrulaması |
+
+**Bu oranlar canlı oynanabilirlik yüzdesi değildir; kaynak koddaki entegrasyon seviyesinin tahminidir.** Orijinal oyun görselleri ve sunucu protokolü bulunmadan görev/market/filo/savaş işlemlerini tamamlandı olarak işaretlemek doğru olmaz.
