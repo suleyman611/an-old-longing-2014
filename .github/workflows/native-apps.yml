@@ -92,8 +92,8 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo "::warning::Vercel secrets are missing. Update ZIP and manifest were built and uploaded as an artifact, but not published to the website."
-            exit 0
+            echo "::error::Vercel secrets are missing. Update ZIP and manifest were built but cannot be published to the website."
+            exit 1
           fi
           npm install
           mkdir -p .vercel
@@ -115,9 +115,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build Android debug APK
+      - name: Build Android debug APK (retry transient Maven rate limits)
         working-directory: android
-        run: gradle --no-daemon assembleDebug
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "Android build attempt $attempt/3"
+            if gradle --no-daemon --max-workers=2 assembleDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Android build failed after 3 attempts. Check dependency repository availability and the Gradle log."
+          exit 1
       - name: Upload installable Android APK
         uses: actions/upload-artifact@v4
         with:
