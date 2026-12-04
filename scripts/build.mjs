@@ -22,6 +22,13 @@ await fs.mkdir(dist,{recursive:true});
 
 // Oyun istemcisinin /assets ve /ui gibi mutlak yolları için ana dosyaları kökte tut.
 await fs.cp(site,dist,{recursive:true});
+// Tüm tanıtım dilleri aynı yayın paketinde korunur; dil seçimi giriş ekranına değil ilgili tanıtım sayfasına gider.
+for (const locale of ['tr','en','de','fr','es','pt','ru']) {
+  const sourcePage = path.join(site,locale,'index.html');
+  if (!(await exists(sourcePage))) throw new Error(`Tanıtım dili kaynak dosyası eksik: ${locale}`);
+  await fs.mkdir(path.join(dist,locale),{recursive:true});
+  await fs.copyFile(sourcePage,path.join(dist,locale,'index.html'));
+}
 // /play/ eski pazarlama/giriş sayfası değil, Windows istemcisinin gerçek oyun kabuğudur.
 const originalGameApp = path.join(projectRoot,'Windows-Client/bootstrap/app');
 if (!(await exists(path.join(originalGameApp,'index.html')))) throw new Error('Orijinal oyun istemcisi Windows-Client/bootstrap/app/index.html bulunamadı.');
@@ -94,13 +101,19 @@ async function rewrite(dir) {
 }
 await rewrite(dist);
 
-const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
+const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js', ...['tr','en','de','fr','es','pt','ru'].map(locale => locale+'/index.html')];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
 const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 const gameEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const gameConfig = await fs.readFile(path.join(dist,'config.js'),'utf8');
+for (const locale of ['tr','en','de','fr','es','pt','ru']) {
+  const page = await fs.readFile(path.join(dist,locale,'index.html'),'utf8');
+  if (!page.includes('<html lang="'+locale+'"') || !page.includes('class="sr-nav"') || !page.includes('/account/')) {
+    throw new Error(locale+' tanıtım sayfasının dili, navigasyonu veya kayıt bağlantısı eksik.');
+  }
+}
 if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('An Old Longing 2014')) {
   throw new Error('/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
