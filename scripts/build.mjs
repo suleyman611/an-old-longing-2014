@@ -22,10 +22,42 @@ await fs.mkdir(dist,{recursive:true});
 
 // Oyun istemcisinin /assets ve /ui gibi mutlak yolları için ana dosyaları kökte tut.
 await fs.cp(site,dist,{recursive:true});
+// Tüm tanıtım dilleri aynı yayın paketinde korunur; dil seçimi giriş ekranına değil ilgili tanıtım sayfasına gider.
+for (const locale of ['tr','en','de','fr','es','pt','ru']) {
+  const sourcePage = path.join(site,locale,'index.html');
+  if (!(await exists(sourcePage))) throw new Error(`Tanıtım dili kaynak dosyası eksik: ${locale}`);
+  await fs.mkdir(path.join(dist,locale),{recursive:true});
+  await fs.copyFile(sourcePage,path.join(dist,locale,'index.html'));
+}
 // /play/ eski pazarlama/giriş sayfası değil, Windows istemcisinin gerçek oyun kabuğudur.
 const originalGameApp = path.join(projectRoot,'Windows-Client/bootstrap/app');
 if (!(await exists(path.join(originalGameApp,'index.html')))) throw new Error('Orijinal oyun istemcisi Windows-Client/bootstrap/app/index.html bulunamadı.');
 await fs.cp(originalGameApp,path.join(dist,'play'),{recursive:true});
+
+// The legacy transport ignored GAME_CONFIG.gameSocketUrl and only accepted SeaRetro hosts.
+// Bind the existing game's WebSocket transport to the owner's configured WSS endpoint.
+const transportPath = path.join(dist,'play/assets/winter-interface-Bcyw_pT1-r3.js');
+let transport = await fs.readFile(transportPath,'utf8');
+const transportReplacements = [
+  [
+    'const Me="ws.searetro.com",Te="searetro.wsDirectFailed",Xt=2200,ot=new Set(["searetro.com","www.searetro.com"]),Qt=new Set([...ot,Me]),ea=new Set(["localhost","127.0.0.1","[::1]"]);',
+    'const Me="",Te="aol.wsDirectFailed",Xt=2200,ot=new Set(),Qt=new Set(),ea=new Set(["localhost","127.0.0.1","[::1]"]);'
+  ],
+  [
+    'return ea.has(t)||e.protocol==="wss:"&&Qt.has(t)&&(e.port===""||e.port==="443")?e.href:null',
+    'return ea.has(t)||e.protocol==="wss:"?e.href:null'
+  ],
+  [
+    'n=ta(location,{configured:void 0,override:l,directFailed:d})',
+    'n=ta(location,{configured:typeof window<"u"&&window.GAME_CONFIG&&typeof window.GAME_CONFIG.gameSocketUrl==="string"?window.GAME_CONFIG.gameSocketUrl.trim():void 0,override:l,directFailed:d})'
+  ]
+];
+for (const [before,after] of transportReplacements) {
+  if (!transport.includes(before)) throw new Error('Oyun bağlantı katmanı beklenen eski sürümle eşleşmiyor; güvenli yama uygulanmadı: '+before.slice(0,90));
+  transport = transport.replace(before,after);
+}
+await fs.writeFile(transportPath,transport);
+
 
 // /play/ ve oyun istemcisi kaynakları Vercel-Site kopyasından aynen korunur.
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
@@ -79,6 +111,8 @@ const config = `window.GAME_CONFIG = {
 `;
 await fs.writeFile(path.join(dist,'config.js'),config);
 await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'home/config.js'));
+// The original game shell loads its own /play/config.js; keep it in sync with the root portal config.
+await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'play/config.js'));
 
 // Önceki Vercel alan adına sabitlenmiş bağlantıları mevcut alan adına çevir.
 async function rewrite(dir) {
@@ -94,13 +128,19 @@ async function rewrite(dir) {
 }
 await rewrite(dist);
 
-const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
+const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js', ...['tr','en','de','fr','es','pt','ru'].map(locale => locale+'/index.html')];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
 const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 const gameEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const gameConfig = await fs.readFile(path.join(dist,'config.js'),'utf8');
+for (const locale of ['tr','en','de','fr','es','pt','ru']) {
+  const page = await fs.readFile(path.join(dist,locale,'index.html'),'utf8');
+  if (!page.includes('<html lang="'+locale+'"') || !page.includes('class="sr-nav"') || !page.includes('/account/')) {
+    throw new Error(locale+' tanıtım sayfasının dili, navigasyonu veya kayıt bağlantısı eksik.');
+  }
+}
 if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('An Old Longing 2014')) {
   throw new Error('/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }

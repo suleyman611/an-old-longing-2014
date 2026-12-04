@@ -5,9 +5,7 @@
   "CommunityUrl": "",
   "NewsUrl": "",
   "ServerStatusUrl": "",
-  "GameExecutable": "Windows-Client/SeaRetro.exe",
-  "GameArguments": "",
+  "GameSocketUrl": "",
   "EnableAutoUpdate": false,
-  "EnableGameLaunch": false,
-  "LegacyEndpointsReplaced": false
+  "UpdateManifestUrl": "https://an-old-longing-2014.vercel.app/launcher/manifest.json"
 }

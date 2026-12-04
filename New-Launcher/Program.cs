@@ -2,22 +2,22 @@ using System.Diagnostics;
 using System.Drawing.Drawing2D;
 using System.Net;
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using Microsoft.Web.WebView2.WinForms;
 
 namespace AnOldLonging.Launcher;
 
 internal sealed class LauncherSettings
 {
     public string GameTitle { get; set; } = "An Old Longing 2014";
-    public string WebsiteUrl { get; set; } = "";
-    public string AccountUrl { get; set; } = "";
+    public string WebsiteUrl { get; set; } = "https://an-old-longing-2014.vercel.app/";
+    public string AccountUrl { get; set; } = "https://an-old-longing-2014.vercel.app/account/";
     public string CommunityUrl { get; set; } = "";
     public string NewsUrl { get; set; } = "";
     public string ServerStatusUrl { get; set; } = "";
-    public string GameExecutable { get; set; } = "../Windows-Client/SeaRetro.exe";
-    public string GameArguments { get; set; } = "";
-    public bool EnableAutoUpdate { get; set; } = false;
-    public bool EnableGameLaunch { get; set; } = false;
-    public bool LegacyEndpointsReplaced { get; set; } = false;
+    public string GameSocketUrl { get; set; } = "";
+    public string UpdateManifestUrl { get; set; } = "https://an-old-longing-2014.vercel.app/launcher/manifest.json";
+    public bool EnableAutoUpdate { get; set; } = true;
 }
 
 internal static class Program
@@ -59,18 +59,33 @@ internal sealed class LauncherForm : Form
         UpdateLaunchState();
         pulse.Tick += async (_, _) => await RefreshServerStatus();
         pulse.Start();
-        Shown += async (_, _) => await RefreshServerStatus();
+        Shown += async (_, _) => { await RefreshServerStatus(); if (settings.EnableAutoUpdate) await UpdateService.CheckAndApplyAsync(settings.UpdateManifestUrl, settings.WebsiteUrl); };
     }
 
     private void BuildUi()
     {
-        var header = new Panel { Dock = DockStyle.Top, Height = 112, BackColor = Color.FromArgb(7, 14, 23), Padding = new Padding(34, 20, 30, 12) };
-        var title = new Label { Text = settings.GameTitle, Font = new Font("Segoe UI", 25, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(28, 18) };
-        var subtitle = new Label { Text = "YENİ OYUN MERKEZİ  •  ÖZEL SUNUCU", Font = new Font("Segoe UI", 9, FontStyle.Bold), AutoSize = true, ForeColor = Accent, Location = new Point(32, 64) };
-        header.Controls.Add(title); header.Controls.Add(subtitle); Controls.Add(header);
+        var header = new Panel { Dock = DockStyle.Top, Height = 124, BackColor = Color.FromArgb(7, 14, 23), Padding = new Padding(28, 18, 30, 12) };
+        header.Paint += (_, e) => { using var p = new Pen(Color.FromArgb(34, 67, 83)); e.Graphics.DrawLine(p, 0, header.Height - 1, header.Width, header.Height - 1); };
+        var emblem = new Panel { Location = new Point(28, 22), Size = new Size(68, 68), BackColor = Color.Transparent };
+        emblem.Paint += (_, e) => DrawBrandMark(e.Graphics, emblem.ClientRectangle);
+        var title = new Label { Text = "AN OLD LONGING", Font = new Font("Segoe UI", 23, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(112, 22) };
+        var year = new Label { Text = "2014", Font = new Font("Segoe UI", 11, FontStyle.Bold), AutoSize = true, ForeColor = Color.FromArgb(224, 184, 105), Location = new Point(342, 33) };
+        var subtitle = new Label { Text = "DENİZLERİN HİKÂYESİ  •  RESMÎ OYUN BAŞLATICISI", Font = new Font("Segoe UI", 9, FontStyle.Bold), AutoSize = true, ForeColor = Accent, Location = new Point(115, 67) };
+        header.Controls.Add(emblem); header.Controls.Add(title); header.Controls.Add(year); header.Controls.Add(subtitle); Controls.Add(header);
 
-        var hero = new Panel { Location = new Point(34, 142), Size = new Size(896, 245), BackColor = Panel };
-        hero.Paint += (_, e) => { using var p = new Pen(Color.FromArgb(42, 72, 91)); e.Graphics.DrawRectangle(p, 0, 0, hero.Width - 1, hero.Height - 1); };
+        var hero = new Panel { Location = new Point(34, 150), Size = new Size(896, 245), BackColor = Panel };
+        hero.Paint += (_, e) =>
+        {
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using var bg = new LinearGradientBrush(hero.ClientRectangle, Color.FromArgb(21, 47, 64), Color.FromArgb(12, 25, 40), 0f);
+            e.Graphics.FillRectangle(bg, hero.ClientRectangle);
+            using var border = new Pen(Color.FromArgb(55, 105, 119));
+            e.Graphics.DrawRectangle(border, 0, 0, hero.Width - 1, hero.Height - 1);
+            using var accentPen = new Pen(Color.FromArgb(224, 184, 105), 3);
+            e.Graphics.DrawLine(accentPen, 1, 1, 150, 1);
+            using var glow = new Pen(Color.FromArgb(28, 67, 83), 1);
+            for (int i = 0; i < 5; i++) e.Graphics.DrawArc(glow, hero.Width - 250 + i * 20, 18 + i * 18, 220, 150, 190, 155);
+        };
         var welcome = new Label { Text = "DENİZLER SENİ BEKLİYOR", Font = new Font("Segoe UI", 22, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(30, 28) };
         var info = new Label { Text = "Yeni sunucu bağlantısı hazırlanıyor. Sunucu ve web adreslerini ayarlardan tanımlayabilirsin.", Font = new Font("Segoe UI", 10), ForeColor = Muted, AutoSize = false, Size = new Size(780, 42), Location = new Point(34, 80) };
         status.Text = "SUNUCU DURUMU  •  Yapılandırılmadı"; status.ForeColor = Color.FromArgb(245, 190, 90); status.Font = new Font("Segoe UI", 10, FontStyle.Bold); status.AutoSize = true; status.Location = new Point(34, 143);
@@ -86,7 +101,31 @@ internal sealed class LauncherForm : Form
 
         var settingsButton = new Button { Text = "AYARLAR", Location = new Point(34, 526), Size = new Size(130, 40), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(28, 47, 65), ForeColor = Color.White };
         settingsButton.FlatAppearance.BorderColor = Color.FromArgb(57, 86, 105); settingsButton.Click += (_, _) => OpenSettings(); Controls.Add(settingsButton);
-        var note = new Label { Text = "Otomatik güncelleme: KAPALI  |  Eski sunucuya yama isteği gönderilmez", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
+        var note = new Label { Text = "Yeni Launcher  |  Mevcut oyun dosyaları korunur", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9) }; Controls.Add(note);
+    }
+
+    private static void DrawBrandMark(Graphics graphics, Rectangle bounds)
+    {
+        graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        graphics.Clear(Color.Transparent);
+        float cx = bounds.Width / 2f, cy = bounds.Height / 2f;
+        using var gold = new Pen(Color.FromArgb(224, 184, 105), 2.2f);
+        using var teal = new Pen(Color.FromArgb(40, 190, 194), 2f);
+        using var dark = new SolidBrush(Color.FromArgb(10, 29, 43));
+        graphics.FillEllipse(dark, 3, 3, bounds.Width - 6, bounds.Height - 6);
+        graphics.DrawEllipse(gold, 4, 4, bounds.Width - 8, bounds.Height - 8);
+        graphics.DrawEllipse(teal, 9, 9, bounds.Width - 18, bounds.Height - 18);
+        graphics.DrawLine(gold, cx, 12, cx, bounds.Height - 12);
+        graphics.DrawLine(gold, 12, cy, bounds.Width - 12, cy);
+        PointF[] sail = { new(cx - 2, 17), new(cx - 2, 47), new(cx - 20, 44) };
+        PointF[] secondSail = { new(cx + 3, 23), new(cx + 3, 47), new(cx + 18, 43) };
+        using var sailBrush = new SolidBrush(Color.FromArgb(40, 190, 194));
+        graphics.FillPolygon(sailBrush, sail);
+        graphics.FillPolygon(Brushes.WhiteSmoke, secondSail);
+        using var hull = new Pen(Color.FromArgb(224, 184, 105), 3f);
+        graphics.DrawArc(hull, cx - 20, 39, 40, 15, 5, 170);
+        graphics.DrawLine(teal, cx, 13, cx - 5, 7);
+        graphics.DrawLine(teal, cx, 13, cx + 5, 7);
     }
 
     private void AddLink(Control parent, string text, int x, Action action)
@@ -109,12 +148,10 @@ internal sealed class LauncherForm : Form
 
     private void UpdateLaunchState()
     {
-        bool ready = settings.EnableGameLaunch && settings.LegacyEndpointsReplaced && !settings.EnableAutoUpdate;
-        play.Enabled = ready;
-        play.Text = ready ? "OYUNU BAŞLAT" : "SUNUCU BAĞLANTISI BEKLENİYOR";
-        if (!settings.LegacyEndpointsReplaced) status.Text = "SUNUCU DURUMU  •  Eski istemci bağlantıları henüz değiştirilmedi";
-        else if (!settings.EnableGameLaunch) status.Text = "SUNUCU DURUMU  •  Oyun başlatma ayarlardan etkinleştirilmeli";
-        else status.Text = "SUNUCU DURUMU  •  Kontrol ediliyor…";
+        bool siteReady = Uri.TryCreate(settings.WebsiteUrl, UriKind.Absolute, out var site) && site.Scheme == "https";
+        play.Enabled = siteReady;
+        play.Text = siteReady ? "OYUNU BAŞLAT" : "WEB SİTESİ AYARLANMALI";
+        status.Text = siteReady ? "PORTAL DURUMU  •  " + site!.Host : "PORTAL DURUMU  •  Geçerli HTTPS adresi bekleniyor";
     }
 
     private async Task RefreshServerStatus()
@@ -132,15 +169,17 @@ internal sealed class LauncherForm : Form
 
     private void StartGame()
     {
-        if (!settings.EnableGameLaunch || !settings.LegacyEndpointsReplaced || settings.EnableAutoUpdate)
+        if (!Uri.TryCreate(settings.GameSocketUrl, UriKind.Absolute, out var socket) || socket.Scheme != "wss")
         {
-            MessageBox.Show("Güvenlik için oyun başlatma kapalı. Önce özel sunucu adresleri ve oyun istemcisinin bağlantıları doğrulanmalı. Eski güncelleme sistemi etkinleştirilmeyecek.", "Sunucu kurulumu tamamlanmadı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Oyun sunucusu WSS adresi henüz tanımlanmamış. Ayarlar bölümüne gerçek wss:// adresini girin.", "Oyun sunucusu yapılandırılmadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
-        var exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, settings.GameExecutable));
-        if (!File.Exists(exe)) { MessageBox.Show("Oyun dosyası bulunamadı:\n" + exe, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
-        try { Process.Start(new ProcessStartInfo { FileName = exe, Arguments = settings.GameArguments, WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = true }); }
-        catch (Exception ex) { MessageBox.Show("Oyun başlatılamadı: " + ex.Message, "Başlatma hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        if (!Uri.TryCreate(settings.WebsiteUrl, UriKind.Absolute, out var site) || site.Scheme != "https")
+        {
+            MessageBox.Show("Önce kendi sitenizin HTTPS adresini ayarlayın.", "Site adresi eksik", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        new GameWindow(new Uri(site, "play/"), settings.GameSocketUrl).Show(this);
     }
 
     private void OpenUrl(string url)
@@ -164,18 +203,57 @@ internal sealed class LauncherForm : Form
     }
 }
 
+internal sealed class GameWindow : Form
+{
+    private readonly WebView2 browser = new() { Dock = DockStyle.Fill };
+    private readonly Uri gameUri;
+    private readonly string gameSocketUrl;
+
+    public GameWindow(Uri uri, string socketUrl)
+    {
+        gameUri = uri;
+        gameSocketUrl = socketUrl;
+        Text = "An Old Longing 2014";
+        WindowState = FormWindowState.Maximized;
+        BackColor = Color.FromArgb(10, 18, 29);
+        Controls.Add(browser);
+        Shown += async (_, _) =>
+        {
+            try
+            {
+                await browser.EnsureCoreWebView2Async();
+                if (!string.IsNullOrWhiteSpace(gameSocketUrl))
+                {
+                    if (!Uri.TryCreate(gameSocketUrl, UriKind.Absolute, out var ws) || ws.Scheme != "wss")
+                        throw new InvalidOperationException("GameSocketUrl wss:// adresi olmalıdır.");
+                    var json = JsonSerializer.Serialize(gameSocketUrl);
+                    var script = "(() => { let current; Object.defineProperty(window, 'GAME_CONFIG', { configurable: true, get: () => current, set: value => { if (value && typeof value === 'object') value.gameSocketUrl = " + json + "; current = value; } }); })();";
+                    await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(script);
+                }
+                browser.CoreWebView2.Settings.AreDefaultContextMenusEnabled = true;
+                browser.CoreWebView2.Settings.IsStatusBarEnabled = false;
+                browser.Source = gameUri;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Oyun ekranı açılamadı. Microsoft Edge WebView2 Runtime kurulu olmalı.\\n" + ex.Message,
+                    "Oyun başlatılamadı", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Close();
+            }
+        };
+    }
+}
+
 internal sealed class SettingsForm : Form
 {
     private readonly Dictionary<string, TextBox> fields = new();
-    private readonly CheckBox enableLaunch = new() { Text = "Oyun başlatmaya izin ver (yalnızca özel sunucu bağlantıları doğrulandıktan sonra)" };
-    private readonly CheckBox legacyReplaced = new() { Text = "Eski oyun istemcisi URL'leri özel sunucu adresleriyle değiştirildi ve test edildi" };
     public LauncherSettings Result { get; private set; }
 
     public SettingsForm(LauncherSettings source)
     {
         Result = JsonSerializer.Deserialize<LauncherSettings>(JsonSerializer.Serialize(source)) ?? new();
         Text = "Launcher Ayarları"; Size = new Size(720, 650); StartPosition = FormStartPosition.CenterParent; BackColor = Color.FromArgb(13, 24, 36); ForeColor = Color.White; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
-        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi"), ("GameExecutable", "Oyun EXE yolu (göreli)"), ("GameArguments", "Oyun başlatma parametreleri") };
+        var labels = new (string Key, string Label)[] { ("WebsiteUrl", "Yeni web sitesi"), ("AccountUrl", "Üyelik / giriş"), ("CommunityUrl", "Topluluk"), ("NewsUrl", "Haberler"), ("ServerStatusUrl", "Sunucu durum API adresi"), ("GameSocketUrl", "Oyun sunucusu WSS adresi"), ("UpdateManifestUrl", "Güncelleme manifest adresi") };
         int y = 20;
         foreach (var item in labels)
         {
@@ -183,14 +261,14 @@ internal sealed class SettingsForm : Form
             var box = new TextBox { Location = new Point(235, y), Size = new Size(445, 27), Text = GetValue(Result, item.Key), BackColor = Color.FromArgb(25, 42, 58), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
             fields[item.Key] = box; Controls.Add(box); y += 48;
         }
-        enableLaunch.Location = new Point(22, y + 5); enableLaunch.AutoSize = true; enableLaunch.Checked = Result.EnableGameLaunch; Controls.Add(enableLaunch); y += 36;
-        legacyReplaced.Location = new Point(22, y + 5); legacyReplaced.AutoSize = true; legacyReplaced.Checked = Result.LegacyEndpointsReplaced; Controls.Add(legacyReplaced); y += 48;
-        Controls.Add(new Label { Text = "Otomatik güncelleme bu yeni Launcher'da kapalı tutulur. Eski launcher kullanılmaz.", Location = new Point(22, y), Size = new Size(650, 28), ForeColor = Color.FromArgb(95, 205, 190) });
+        Controls.Add(new Label { Text = "Gerçek oyun sunucusunun WSS adresini girin. HTTP web sitesi adresi burada kullanılamaz.", Location = new Point(22, y + 2), Size = new Size(650, 42), ForeColor = Color.FromArgb(95, 205, 190) });
+        var autoUpdate = new CheckBox { Text = "Kendi sunucumdaki manifest üzerinden otomatik güncellemeleri denetle", Location = new Point(22, y + 52), Size = new Size(650, 28), Checked = source.EnableAutoUpdate, ForeColor = Color.Gainsboro, BackColor = Color.FromArgb(13, 24, 36) };
+        Controls.Add(autoUpdate);
         var save = new Button { Text = "KAYDET", Location = new Point(535, 550), Size = new Size(145, 42), DialogResult = DialogResult.OK, BackColor = Color.FromArgb(25, 174, 190), ForeColor = Color.Black, FlatStyle = FlatStyle.Flat };
-        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = false; Result.EnableGameLaunch = enableLaunch.Checked; Result.LegacyEndpointsReplaced = legacyReplaced.Checked; };
+        save.Click += (_, _) => { foreach (var pair in fields) SetValue(Result, pair.Key, pair.Value.Text.Trim()); Result.EnableAutoUpdate = autoUpdate.Checked; };
         Controls.Add(save); AcceptButton = save;
     }
 
-    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, "GameExecutable" => s.GameExecutable, "GameArguments" => s.GameArguments, _ => "" };
-    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "GameExecutable": s.GameExecutable = value; break; case "GameArguments": s.GameArguments = value; break; } }
+    private static string GetValue(LauncherSettings s, string key) => key switch { "WebsiteUrl" => s.WebsiteUrl, "AccountUrl" => s.AccountUrl, "CommunityUrl" => s.CommunityUrl, "NewsUrl" => s.NewsUrl, "ServerStatusUrl" => s.ServerStatusUrl, "GameSocketUrl" => s.GameSocketUrl, "UpdateManifestUrl" => s.UpdateManifestUrl, _ => "" };
+    private static void SetValue(LauncherSettings s, string key, string value) { switch (key) { case "WebsiteUrl": s.WebsiteUrl = value; break; case "AccountUrl": s.AccountUrl = value; break; case "CommunityUrl": s.CommunityUrl = value; break; case "NewsUrl": s.NewsUrl = value; break; case "ServerStatusUrl": s.ServerStatusUrl = value; break; case "GameSocketUrl": s.GameSocketUrl = value; break; case "UpdateManifestUrl": s.UpdateManifestUrl = value; break; } }
 }

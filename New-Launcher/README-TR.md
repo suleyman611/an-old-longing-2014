@@ -1,54 +1,36 @@
-# Yeni An Old Longing 2014 Launcher — ilk altyapı
+# An Old Longing 2014 — Windows Launcher
 
-Bu klasör eski `SeaRetroLauncher.exe` dosyasını kullanmaz. Yeni Launcher kendi `launcher.settings.json` ayarını okur ve **otomatik güncelleme kapalı** gelir. Eski EXE/DLL dosyaları değiştirilmez veya silinmez.
+Yeni Launcher tek giriş noktasıdır. Eski SeaRetro masaüstü başlatıcısı/EXE'si kuruluma veya taşınabilir pakete dahil edilmez ve çalıştırılmaz. Launcher mevcut oyunun yayınlanmış web istemcisini kendi WebView2 penceresinde `/play/` adresinden açar; yeni oyun yapılmaz, mevcut oyun ekranı ve oyun varlıkları korunur.
 
-## Önemli tespit
+## Site ve hesap portalı
 
-Eski `SeaRetroLauncher.dll` ve `SeaRetro.dll` içinde gömülü yapılandırma metni şu değerleri içeriyor:
+- Site: https://an-old-longing-2014.vercel.app/
+- Hesap: https://an-old-longing-2014.vercel.app/account/
+- Oyun: https://an-old-longing-2014.vercel.app/play/
 
-- `serverUrl`: `https://searetro.com`
-- `liveServerPatch`: `true`
+## Oyun sunucusu
 
-Bu yüzden yalnızca Launcher'ı değiştirmek eski oyun istemcisinin bütün eski bağlantılarını kaldırmaz. Eski istemcinin içindeki bağlantılar, kaynak kod veya sunucu protokolü olmadan güvenli biçimde değiştirilemez. Bu ilk sürüm, eski Launcher'ı ve onun güncelleme akışını devreden çıkarır; oyunu başlatma seçeneği, eski istemci bağlantıları doğrulanana kadar bilerek kapalıdır.
+Ayarlar bölümünde gerçek `wss://` oyun gateway adresi girilmelidir. Boş veya geçersiz WSS adresiyle oyun başlatılmaz. Launcher, WebView2 belgesi oluşturulmadan önce `window.GAME_CONFIG.gameSocketUrl` değerini uygular. WSS adresi girilmesi, sunucunun oyun protokolüyle uyumlu olduğunu tek başına kanıtlamaz; gerçek giriş ve oyun oturumu testi gerekir.
 
-## Yeni bağlantıların girileceği yer
+## Launcher güncellemeleri
 
-`launcher.settings.json` içindeki örnek/boş alanlar:
+Manifest adresi: `https://an-old-longing-2014.vercel.app/launcher/manifest.json`
 
-- `WebsiteUrl`: yeni ana site
-- `AccountUrl`: yeni kayıt/giriş sayfası
-- `CommunityUrl`: Discord/topluluk adresi
-- `NewsUrl`: haberler sayfası
-- `ServerStatusUrl`: sunucu durumunu JSON/HTTP ile döndüren endpoint
-- `GameExecutable`: paket içindeki `Windows-Client/SeaRetro.exe` yolu
-- `EnableAutoUpdate`: daima `false` bırakılmalı; yeni updater ayrıca tasarlanacak
-
-Şu iki güvenlik bayrağını, istemci gerçekten yeni sunucuya bağlanıp test edilmeden `true` yapmayın:
-
-- `LegacyEndpointsReplaced`
-- `EnableGameLaunch`
-
-## Windows'ta EXE üretme
-
-Windows 10/11 ve .NET 8 SDK kurulu bir bilgisayarda bu klasörde terminal açın:
-
-```powershell
-dotnet publish .\AnOldLonging.Launcher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
+Manifest biçimi:
+```json
+{
+  "version": "1.0.1",
+  "packageUrl": "https://an-old-longing-2014.vercel.app/launcher/AnOldLongingLauncher-win-x64.zip",
+  "sha256": "64-karakterlik-kucuk-harf-sha256"
+}
 ```
 
-EXE şu klasörde oluşur:
+Windows CI paketi sürümlü ZIP ve SHA-256 manifesti üretir. Launcher HTTPS, aynı host, sürüm, SHA-256 ve ZIP içindeki yolları doğrular; ayar dosyasını koruyarak güncellemeyi uygular. Otomatik güncelleme varsayılan olarak kapalıdır ve ancak manifest ile ZIP dosyaları kendi Vercel projesinde gerçekten yayımlandıktan sonra Ayarlar'dan açılmalıdır. Vercel dağıtımı için GitHub Actions `VERCEL_TOKEN`, `VERCEL_ORG_ID` ve `VERCEL_PROJECT_ID` secrets değerleri gerekir.
 
-`bin\Release\net8.0-windows\win-x64\publish\AnOldLongingLauncher.exe`
+## Eski EXE ve mevcut oyun
 
-`BUILD-WINDOWS.bat` ayar dosyasını ve `Windows-Client` klasörünü publish klasörüne kopyalar. Dağıtırken EXE ile birlikte publish klasörünün tamamını verin; yalnızca EXE dosyasını taşımayın.
+`SeaRetro.exe` eski masaüstü istemcisidir; yeni Launcher tarafından kullanılmaz ve yeni kurulum paketine konmaz. Web oyun istemcisinin kaynakları `Windows-Client/bootstrap/app` altındaki dosyalardır; bunlar yayın derlemesinde `/play/` olarak kullanılır ve korunur.
 
-## Yeni sunucu için gerekenler
+## Android
 
-1. Oyun istemcisinin kaynak kodu veya en azından sunucu bağlantı/istemci yapılandırma dosyaları.
-2. Yeni oyun sunucusunun gerçek API ve WebSocket adresleri, portları ve TLS/sertifika bilgileri.
-3. Giriş/oturum açma ve hesap doğrulama API sözleşmesi.
-4. Oyun sürümü, dosya manifesti ve güncelleme paketi barındırma adresi.
-5. Sunucu durum endpoint'i ve döndüreceği JSON şeması.
-6. Yeni web sitesi domaini ve hesap portalı yönlendirmeleri.
-
-IP, port, API ve protokol bilinmeden rastgele adres yazmak oyunu bozabilir; bu nedenle yeni uç noktalar bilerek boş bırakıldı.
+Android paketi WebView sarmalayıcıdır; native Android oyun portu değildir.
