@@ -34,7 +34,8 @@ internal sealed class LauncherForm : Form
     {
         ("tr","Türkçe"),("en","English"),("de","Deutsch"),("fr","Français"),("es","Español"),
         ("pt","Português"),("ru","Русский"),("nl","Nederlands"),("pl","Polski"),("it","Italiano"),
-        ("el","Ελληνικά"),("uk","Українська"),("cs","Čeština"),("sv","Svenska"),("ja","日本語")
+        ("el","Ελληνικά"),("uk","Українська"),("cs","Čeština"),("sv","Svenska"),("ja","日本語"),
+        ("hi","हिन्दी"),("hit","𒀀𒈾 · Hititçe")
     };
 
     private readonly string settingsPath = Path.Combine(
