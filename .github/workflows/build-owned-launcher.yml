@@ -35,25 +35,9 @@ jobs:
           if (!(Test-Path "$publish/AnOldLongingLauncher.exe")) { throw "AnOldLongingLauncher.exe was not produced" }
           Copy-Item New-Launcher/launcher.settings.json "$publish/launcher.settings.json" -Force
           $publishedFiles = Get-ChildItem $publish -Recurse -File
-          $retiredNames = $publishedFiles | Where-Object { $_.Name -match "^(legacy|old)[-_]?(launcher|client)\.(exe|dll)$|^SeaRetro(\..+)?$" }
+          $retiredNames = $publishedFiles | Where-Object { $_.Name -match '^(legacy|old)[-_]?(launcher|client)\.(exe|dll)$|^SeaRetro(\..+)?$' }
           if ($retiredNames) { throw "Retired launcher or SeaRetro binary found in launcher output: $($retiredNames.FullName -join ', ')" }
-          $trackedRetired = git ls-files | Select-String -Pattern '(^|/)(SeaRetro(\..+)?|legacy[-_]?launcher\.(exe|dll))
-      - name: Build setup installer
-        shell: pwsh
-        run: |
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" New-Launcher/installer.iss
-          if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
-          if (!(Test-Path "New-Launcher/dist/YeniKurulum.exe")) { throw "YeniKurulum.exe was not produced" }
-      - name: Upload launcher and installer
-        uses: actions/upload-artifact@v4
-        with:
-          name: AnOldLonging-Windows-Launcher-and-Setup
-          path: |
-            New-Launcher/bin/Release/net8.0-windows/win-x64/publish/
-            New-Launcher/dist/YeniKurulum.exe
-          if-no-files-found: error
-          retention-days: 30
-
+          $trackedRetired = git ls-files | Select-String -Pattern '(^|/)(SeaRetro(\..+)?|legacy[-_]?launcher\.(exe|dll))$'
           if ($trackedRetired) { throw "Retired SeaRetro/launcher binary remains tracked in repository: $($trackedRetired -join ', ')" }
       - name: Build setup installer
         shell: pwsh
