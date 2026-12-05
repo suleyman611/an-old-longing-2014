@@ -5,11 +5,16 @@
   'use strict';
   const LANGUAGES = [
     ['tr','Türkçe','🇹🇷'],['en','English','🇬🇧'],['de','Deutsch','🇩🇪'],
-    ['fr','Français','🇫🇷'],['es','Español','🇪🇸'],['pt','Português','🇵🇹'],
-    ['ru','Русский','🇷🇺'],['nl','Nederlands','🇳🇱'],['pl','Polski','🇵🇱'],
-    ['it','Italiano','🇮🇹'],['el','Ελληνικά','🇬🇷'],['uk','Українська','🇺🇦'],
-    ['cs','Čeština','🇨🇿'],['sv','Svenska','🇸🇪'],['ja','日本語','🇯🇵'],
-    ['hi','हिन्दी','🇮🇳'],['hit','Hititçe','🏺']
+    ['fr','Français','🇫🇷'],['es','Español','🇪🇸'],['ru','Русский','🇷🇺'],
+    ['pt','Português','🇵🇹'],['it','Italiano','🇮🇹'],['pl','Polski','🇵🇱'],
+    ['nl','Nederlands','🇳🇱'],['ar','العربية','🇸🇦'],['zh','简体中文','🇨🇳'],
+    ['ja','日本語','🇯🇵'],['ko','한국어','🇰🇷'],['hi','हिन्दी','🇮🇳'],
+    ['el','Ελληνικά','🇬🇷'],['ro','Română','🇷🇴'],['cs','Čeština','🇨🇿'],
+    ['sk','Slovenčina','🇸🇰'],['hu','Magyar','🇭🇺'],['bg','Български','🇧🇬'],
+    ['uk','Українська','🇺🇦'],['sv','Svenska','🇸🇪'],['da','Dansk','🇩🇰'],
+    ['no','Norsk','🇳🇴'],['fi','Suomi','🇫🇮'],['az','Azərbaycanca','🇦🇿'],
+    ['fa','فارسی','🇮🇷'],['id','Bahasa Indonesia','🇮🇩'],['vi','Tiếng Việt','🇻🇳'],
+    ['th','ไทย','🇹🇭'],['hr','Hrvatski','🇭🇷'],['sr','Српски','🇷🇸']
   ];
   const SUPPORTED = new Set(LANGUAGES.map(([code]) => code));
   const KEY = 'aol.language';
