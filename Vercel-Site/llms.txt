@@ -1,6 +1,6 @@
 # An Old Longing 2014
 
-> An Old Longing 2014 (searetro.com), An Old Longing 2014 tarafından sıfırdan geliştirilen, bağımsız ve özgün bir klasik izometrik korsan MMORPG ve gerçek zamanlı deniz savaşı oyunudur. Herhangi bir üçüncü taraf oyun, marka veya yayıncıyla ilişkili değildir.
+> An Old Longing 2014, An Old Longing 2014 tarafından sıfırdan geliştirilen, bağımsız ve özgün bir klasik izometrik korsan MMORPG ve gerçek zamanlı deniz savaşı oyunudur. Herhangi bir üçüncü taraf oyun, marka veya yayıncıyla ilişkili değildir.
 
 ## Overview (English)
 
@@ -22,7 +22,3 @@ An Old Longing 2014 (https://an-old-longing-2014.vercel.app/) is an independent,
 - Português: https://an-old-longing-2014.vercel.app/pt/
 - Русский: https://an-old-longing-2014.vercel.app/ru/
 - DMCA & Intellectual Property Policy: https://an-old-longing-2014.vercel.app/legal/dmca.html
-
-## Contact
-
-- Official Email: iletisim@searetro.com
