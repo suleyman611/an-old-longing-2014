@@ -1,14 +1,13 @@
-# An Old Longing 2014 — kendi Windows Launcher'ımız
+# An Old Longing 2014 — Windows Launcher
 
-Bu proje mevcut özel WinForms Launcher arayüzünü korur; eski SeaRetro Launcher veya ayrı eski oyun EXE'si çalıştırılmaz.
+Bu proje oyuna özel Windows başlatıcısını ve kurulum paketini içerir.
 
-- Launcher: `AnOldLongingLauncher.exe`
-- Kurulum: Inno Setup 6 ile `YeniKurulum.exe`
-- Oyun: mevcut web oyununun HTTPS `/play/` adresi, Launcher içindeki WebView2 penceresinde açılır.
-- Eski `SeaRetro.exe`, `SeaRetroLauncher.exe`, eski DLL/runtime ve updater pakete eklenmez.
+- Başlatıcı: `AnOldLongingLauncher.exe`
+- Kurulum: Inno Setup 6 ile oluşturulan `YeniKurulum.exe`
+- Oyun: mevcut web oyununun HTTPS `/play/` adresi, başlatıcı içindeki WebView2 penceresinde açılır.
 - Dil seçimi 15 dil arasında yapılır ve kullanıcı ayarlarında saklanır.
-- Mevcut oyun, hesap ve web içerikleri korunur.
+- Mevcut oyun, hesap ve web içerikleri korunur; ayrı bir oyun EXE'si başlatılmaz.
 
 Windows 10/11 üzerinde .NET 8 SDK ile `BUILD-WINDOWS.bat` çalıştırılır. Hedef bilgisayarda Microsoft Edge WebView2 Runtime gerekir. Inno Setup 6 kuruluysa `installer.iss` ile `dist/YeniKurulum.exe` oluşturulur.
 
-Oyun sunucusunun gerçek WSS/API adresi web oyununun yapılandırmasında ayrıca tanımlanmalıdır. Gerçek adres bilinmeden sahte bir sunucu adresi eklenmez.
+Oyun sunucusunun gerçek WSS/API adresi web oyununun yapılandırmasında ayrıca tanımlanmalıdır. Gerçek adres bilinmeden sunucu adresi uydurulmaz.
