@@ -1,0 +1,10 @@
+{
+  "applicationId": "com.searetro.prime2014.preview.native",
+  "channel": "native-preview",
+  "versionCode": 1102021,
+  "versionName": "1.1.2-mobile.21",
+  "sha256": "7d17c40b983b7978737df1ce97bfd768a833e25f0674ce6b83fea376d620c313",
+  "bytes": 435359,
+  "certificateSha256": "e9cf32a8e2af833a36ae669ca2b5d890db4f8a02aa6dad59fd7b8c8786bf18f7",
+  "url": "/android/releases/searetro-native-preview-1102021.apk"
+}
