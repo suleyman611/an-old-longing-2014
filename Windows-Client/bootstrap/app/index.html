@@ -1244,9 +1244,7 @@
   let completed=false;
   const tryNavigate=()=>{
     if(completed)return;
-    const home=document.querySelector('#home');
-    if(!home||!home.querySelector('.nav2009'))return;
-    const target=home.querySelector('[data-goto="'+route+'"]');
+    const target=[...document.querySelectorAll('[data-goto]')].find(node=>node.getAttribute('data-goto')===route);
     if(!target)return;
     completed=true;
     observer.disconnect();
