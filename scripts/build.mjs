@@ -22,6 +22,8 @@ await fs.mkdir(dist,{recursive:true});
 
 // Oyun istemcisinin /assets ve /ui gibi mutlak yolları için ana dosyaları kökte tut.
 await fs.cp(site,dist,{recursive:true});
+// Shared language preference bridge is copied to the deployment root.
+await fs.copyFile(path.join(site,'language.js'),path.join(dist,'language.js'));
 // /play/ eski pazarlama/giriş sayfası değil, Windows istemcisinin gerçek oyun kabuğudur.
 const originalGameApp = path.join(projectRoot,'Windows-Client/bootstrap/app');
 if (!(await exists(path.join(originalGameApp,'index.html')))) throw new Error('Orijinal oyun istemcisi Windows-Client/bootstrap/app/index.html bulunamadı.');
@@ -32,6 +34,7 @@ await fs.cp(account,path.join(dist,'account'),{recursive:true});
 // Hesap ekranı ayrı tutulur; ana sayfaya dönüş bağlantısı portal köküne gider.
 let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 accountHtml = accountHtml.replace('href="/">← Ana sayfaya dön','href="/">← Ana sayfaya dön');
+accountHtml = accountHtml.replace('</head>','<script src="/language.js" defer></script></head>');
 await fs.writeFile(path.join(dist,'account/index.html'),accountHtml);
 
 // account/app.js giriş/kayıt ve mevcut oturum yönlendirmesini yönetir; kaynak dosya aynen korunur.
@@ -42,14 +45,21 @@ await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.htm
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'home/brand-mark.svg'));
 await fs.copyFile(path.join(newHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
+let homeHtml = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
+homeHtml = homeHtml.replace('</head>','<script src="/language.js" defer></script></head>');
+await fs.writeFile(path.join(dist,'home/index.html'),homeHtml);
 
 // The requested entry flow is / (login/register), /home/ (new branded captain portal), /play/ (game).
 let rootLogin = await fs.readFile(path.join(account,'index.html'),'utf8');
 rootLogin = rootLogin
   .replace('src="./app.js"','src="/account/app.js"')
   .replace('href="/home/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön')
-  .replace('</head>','<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
+  .replace('</head>','<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"><script src="/language.js" defer></script></head>');
 await fs.writeFile(path.join(dist,'index.html'),rootLogin);
+let gameHtml = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
+gameHtml = gameHtml.replace('</head>','<script src="/language.js" defer></script></head>');
+await fs.writeFile(path.join(dist,'play/index.html'),gameHtml);
+
 const gameSocketUrl = (process.env.GAME_SOCKET_URL || '').trim();
 if (gameSocketUrl) {
   let parsedSocketUrl;
@@ -94,7 +104,7 @@ async function rewrite(dir) {
 }
 await rewrite(dist);
 
-const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
+const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','language.js','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
 const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
@@ -137,6 +147,9 @@ if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./ap
 }
 if (!homeEntry.includes('href="/play/"') || !homeEntry.includes('OYUNU BAŞLAT') || !homeEntry.includes('ARUBA KAZANI') || !homeEntry.includes('brand-logo') || !homeEntry.includes('/brand-mark.svg')) {
   throw new Error('Yeni ana sayfada markalı oyun başlat veya Aruba Kazanı kısayolu eksik.');
+}
+if (!gameEntry.includes('src="/language.js"') || !homeEntry.includes('src="/language.js"') || !accountEntry.includes('src="/language.js"') || !rootEntry.includes('src="/language.js"')) {
+  throw new Error('Ortak dil tercihi betiği giriş, hesap, ana sayfa ve oyun ekranlarının tamamına eklenmemiş.');
 }
 if (!gameEntry.includes('src="/config.js"') || !gameEntry.includes('id="aol-loading-screen"') || !gameEntry.includes('AN OLD LONGING 2014') || !gameEntry.includes('/brand-mark.svg')) {
   throw new Error('Orijinal oyun girişinde ortak site/oyun yapılandırması yüklenmiyor.');

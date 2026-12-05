@@ -20,6 +20,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
       - name: Check JavaScript syntax
         run: |
           node --check scripts/build.mjs
@@ -77,6 +81,14 @@ jobs:
           console.log('Route smoke test passed: login/register / and /account/, branded portal /home/, original game client /play/, launch and Aruba shortcuts.');
           NODE
       # Eski uygulamadan otomatik varlık alma/commit etme adımı kaldırıldı.
+      - name: Publish new Windows WebView2 Launcher
+        run: dotnet publish Launcher/AnOldLongingLauncher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:EnableWindowsTargeting=true
+      - name: Upload new launcher
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnOldLongingLauncher-win-x64
+          path: Launcher/bin/Release/net8.0-windows/win-x64/publish/
+          if-no-files-found: error
       - name: Upload build package and verification report
         uses: actions/upload-artifact@v4
         with:
