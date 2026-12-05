@@ -202,10 +202,46 @@ internal sealed class LauncherForm : Form
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(4) };
             using var response = await client.GetAsync(uri);
-            status.Text = response.IsSuccessStatusCode ? "SUNUCU DURUMU  •  Çevrimiçi" : $"SUNUCU DURUMU  •  HTTP {(int)response.StatusCode}";
-            status.ForeColor = response.IsSuccessStatusCode ? Color.FromArgb(96, 220, 160) : Color.FromArgb(245, 150, 110);
+            if (!response.IsSuccessStatusCode)
+            {
+                status.Text = $"SUNUCU DURUMU  •  HTTP {(int)response.StatusCode}";
+                status.ForeColor = Color.FromArgb(245, 150, 110);
+                return;
+            }
+
+            var payload = await response.Content.ReadAsStringAsync();
+            using var document = JsonDocument.Parse(payload);
+            var root = document.RootElement;
+            bool online = !root.TryGetProperty("online", out var onlineValue) || onlineValue.ValueKind != JsonValueKind.False;
+            bool protocolReady = root.TryGetProperty("gameProtocolReady", out var protocolValue) && protocolValue.ValueKind == JsonValueKind.True;
+            bool maintenance = root.TryGetProperty("maintenance", out var maintenanceValue) && maintenanceValue.ValueKind == JsonValueKind.True;
+
+            if (!online)
+            {
+                status.Text = "SUNUCU DURUMU  •  Çevrimdışı";
+                status.ForeColor = Color.FromArgb(245, 150, 110);
+            }
+            else if (maintenance)
+            {
+                status.Text = "SUNUCU DURUMU  •  Bakımda";
+                status.ForeColor = Color.FromArgb(245, 190, 90);
+            }
+            else if (root.TryGetProperty("gameProtocolReady", out _) && !protocolReady)
+            {
+                status.Text = "SUNUCU ÇEVRİMİÇİ  •  Oyun protokolü hazır değil";
+                status.ForeColor = Color.FromArgb(245, 190, 90);
+            }
+            else
+            {
+                status.Text = "SUNUCU DURUMU  •  Çevrimiçi";
+                status.ForeColor = Color.FromArgb(96, 220, 160);
+            }
         }
-        catch { status.Text = "SUNUCU DURUMU  •  Durum bilgisi alınamadı"; status.ForeColor = Color.FromArgb(245, 190, 90); }
+        catch
+        {
+            status.Text = "SUNUCU DURUMU  •  Durum bilgisi alınamadı";
+            status.ForeColor = Color.FromArgb(245, 190, 90);
+        }
     }
 
     private void OpenUrl(string url)
@@ -322,9 +358,13 @@ internal sealed class GameWindow : Form
                         "Bağlantı hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             };
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(
-                "(()=>{try{localStorage.setItem('aol.language'," + JsonSerializer.Serialize(SelectedLanguage) + ");" +
-                "window.addEventListener('aol:languagechange',e=>{if(e.detail&&e.detail.language){" +
-                "try{chrome.webview.postMessage({type:'language',code:e.detail.language})}catch(_){}}});}catch(_){}})();");
+                "(()=>{try{const allowed=" + JsonSerializer.Serialize(languages.Select(x => x.Code).ToArray()) + ";" +
+                "const requested=new URL(location.href).searchParams.get('lang');" +
+                "const initial=allowed.includes(requested)?requested:" + JsonSerializer.Serialize(SelectedLanguage) + ";" +
+                "localStorage.setItem('aol.language',initial);" +
+                "window.addEventListener('aol:languagechange',e=>{const code=e.detail&&e.detail.language;" +
+                "if(allowed.includes(code)){localStorage.setItem('aol.language',code);" +
+                "try{chrome.webview.postMessage({type:'language',code})}catch(_){}}});}catch(_){}})();");
             browser.CoreWebView2.WebMessageReceived += (_, e) =>
             {
                 try
