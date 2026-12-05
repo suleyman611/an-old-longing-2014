@@ -87,9 +87,9 @@ internal sealed class LauncherForm : Form
         var hero = new Panel { Location = new Point(34, 142), Size = new Size(896, 245), BackColor = Panel, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
         hero.Paint += (_, e) => { using var p = new Pen(Color.FromArgb(42, 72, 91)); e.Graphics.DrawRectangle(p, 0, 0, hero.Width - 1, hero.Height - 1); };
         var welcome = new Label { Text = "DENİZLER SENİ BEKLİYOR", Font = new Font("Segoe UI", 22, FontStyle.Bold), AutoSize = true, ForeColor = Color.White, Location = new Point(30, 28) };
-        var info = new Label { Text = "Mevcut An Old Longing 2014 oyun istemcisi bu Launcher penceresinde açılır. Ayrı bir eski oyun EXE'si kullanılmaz.", Font = new Font("Segoe UI", 10), ForeColor = Muted, AutoSize = false, Size = new Size(810, 48), Location = new Point(34, 80) };
+        var info = new Label { Text = "Orijinal An Old Longing 2014 web oyunu kendi sitenden bu pencerede açılır. Oyun haritaları, görselleri ve mekanikleri değiştirilmez.", Font = new Font("Segoe UI", 10), ForeColor = Muted, AutoSize = false, Size = new Size(810, 48), Location = new Point(34, 80) };
         status.Text = "OYUN DURUMU  •  Hazır"; status.ForeColor = Color.FromArgb(96, 220, 160); status.Font = new Font("Segoe UI", 10, FontStyle.Bold); status.AutoSize = true; status.Location = new Point(34, 143);
-        play.Text = "OYUNU BAŞLAT"; play.Location = new Point(34, 177); play.Size = new Size(230, 48); play.FlatStyle = FlatStyle.Flat; play.FlatAppearance.BorderSize = 0; play.BackColor = Accent; play.ForeColor = Color.FromArgb(4, 18, 25); play.Font = new Font("Segoe UI", 11, FontStyle.Bold); play.Click += (_, _) => StartGame();
+        play.Text = "OYUNU BAŞLAT"; play.Location = new Point(34, 177); play.Size = new Size(230, 48); play.FlatStyle = FlatStyle.Flat; play.FlatAppearance.BorderSize = 0; play.BackColor = Accent; play.ForeColor = Color.FromArgb(4, 18, 25); play.Font = new Font("Segoe UI", 11, FontStyle.Bold); play.Click += async (_, _) => await StartGameAsync();
         hero.Controls.Add(welcome); hero.Controls.Add(info); hero.Controls.Add(status); hero.Controls.Add(play); Controls.Add(hero);
 
         var links = new Panel { Location = new Point(34, 410), Size = new Size(896, 92), BackColor = Panel, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
@@ -100,7 +100,7 @@ internal sealed class LauncherForm : Form
 
         var settingsButton = new Button { Text = "AYARLAR", Location = new Point(34, 526), Size = new Size(130, 40), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(28, 47, 65), ForeColor = Color.White, Anchor = AnchorStyles.Top | AnchorStyles.Left };
         settingsButton.FlatAppearance.BorderColor = Color.FromArgb(57, 86, 105); settingsButton.Click += (_, _) => OpenSettings(); Controls.Add(settingsButton);
-        var note = new Label { Text = "Oyun, bu uygulamanın kendi penceresinde açılır • Eski istemci / updater yok", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9), Anchor = AnchorStyles.Top | AnchorStyles.Left }; Controls.Add(note);
+        var note = new Label { Text = "Başlatmadan önce yayınlanan oyun sayfası ve bağlantı kontrol edilir • Eski launcher kullanılmaz", AutoSize = true, ForeColor = Muted, Location = new Point(184, 537), Font = new Font("Segoe UI", 9), Anchor = AnchorStyles.Top | AnchorStyles.Left }; Controls.Add(note);
     }
 
     private void AddLink(Control parent, string text, int x, Action action)
@@ -138,19 +138,55 @@ internal sealed class LauncherForm : Form
         status.ForeColor = ready ? Color.FromArgb(96, 220, 160) : Color.FromArgb(245, 190, 90);
     }
 
-    private void StartGame()
+    private async Task StartGameAsync()
     {
         if (!Uri.TryCreate(settings.GameUrl, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
         {
             MessageBox.Show("Ayarlar bölümünde geçerli bir HTTPS oyun adresi tanımlanmalı.", "Oyun adresi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
-        using var game = new GameWindow(settings, Languages);
-        game.ShowDialog(this);
-        settings.DefaultLanguage = game.SelectedLanguage;
-        SaveSettings();
-        if (languagePicker.SelectedIndex != Array.FindIndex(Languages, x => x.Code == settings.DefaultLanguage))
-            languagePicker.SelectedIndex = Array.FindIndex(Languages, x => x.Code == settings.DefaultLanguage);
+
+        play.Enabled = false;
+        play.Text = "KONTROL EDİLİYOR…";
+        status.Text = "YAYIN KONTROLÜ  •  Oyun sayfası ve bağlantı denetleniyor";
+        status.ForeColor = Color.FromArgb(245, 190, 90);
+
+        try
+        {
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+            using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+            request.Headers.TryAddWithoutValidation("Cache-Control", "no-cache, no-store");
+            request.Headers.TryAddWithoutValidation("Pragma", "no-cache");
+            using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead);
+            if (!response.IsSuccessStatusCode)
+                throw new HttpRequestException($"Oyun sayfası HTTP {(int)response.StatusCode} yanıtı verdi.");
+
+            var mediaType = response.Content.Headers.ContentType?.MediaType;
+            if (mediaType is not null && !mediaType.Contains("html", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Oyun adresi bir HTML oyun sayfası döndürmedi.");
+
+            status.Text = "KONTROL TAMAM  •  Güncel yayın erişilebilir";
+            status.ForeColor = Color.FromArgb(96, 220, 160);
+            using var game = new GameWindow(settings, Languages);
+            game.ShowDialog(this);
+            settings.DefaultLanguage = game.SelectedLanguage;
+            SaveSettings();
+            var selected = Array.FindIndex(Languages, x => x.Code == settings.DefaultLanguage);
+            if (languagePicker.SelectedIndex != selected) languagePicker.SelectedIndex = selected;
+        }
+        catch (Exception ex)
+        {
+            status.Text = "BAĞLANTI HATASI  •  Oyun açılamadı";
+            status.ForeColor = Color.FromArgb(245, 150, 110);
+            MessageBox.Show(this,
+                "Yayınlanan oyun sayfasına ulaşılamadı. İnternet bağlantısını ve GameUrl ayarını kontrol et.\n\n" + ex.Message,
+                "Başlatma kontrolü", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        finally
+        {
+            play.Enabled = true;
+            play.Text = "OYUNU BAŞLAT";
+        }
     }
 
     private async Task RefreshServerStatusAsync()
