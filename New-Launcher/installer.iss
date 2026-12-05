@@ -3,7 +3,7 @@
 #define LauncherExe "AnOldLongingLauncher.exe"
 
 [Setup]
-AppId={{C1A6C4A2-2014-4A0A-9E14-2014AOL00001}
+AppId={{C1A6C4A2-2014-4A0A-9E14-2014A0100001}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=An Old Longing 2014
