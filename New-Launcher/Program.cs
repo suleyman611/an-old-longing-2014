@@ -338,10 +338,13 @@ internal sealed class GameWindow : Form
             browser.CoreWebView2.NavigationStarting += (_, e) =>
             {
                 if (!Uri.TryCreate(e.Uri, UriKind.Absolute, out var target)) { e.Cancel = true; return; }
-                if (IsGameOrigin(target)) { status.Text = "Oyun sayfası yükleniyor…"; return; }
+                if (IsAllowedGameNavigation(target)) { status.Text = "Oyun sayfası yükleniyor…"; return; }
                 e.Cancel = true;
                 if (target.Scheme == Uri.UriSchemeHttps || target.Scheme == Uri.UriSchemeHttp)
+                {
+                    status.Text = "Oyun dışı sayfa engellendi; bağlantı varsayılan tarayıcıda açılıyor.";
                     Process.Start(new ProcessStartInfo(target.ToString()) { UseShellExecute = true });
+                }
             };
             browser.CoreWebView2.NewWindowRequested += (_, e) =>
             {
@@ -390,9 +393,19 @@ internal sealed class GameWindow : Form
         }
     }
 
-    private bool IsGameOrigin(Uri target) =>
-        gameUri is not null && target.Scheme == Uri.UriSchemeHttps &&
-        target.Host.Equals(gameUri.Host, StringComparison.OrdinalIgnoreCase);
+    private bool IsAllowedGameNavigation(Uri target)
+    {
+        if (gameUri is null || target.Scheme != Uri.UriSchemeHttps ||
+            !target.Host.Equals(gameUri.Host, StringComparison.OrdinalIgnoreCase) ||
+            target.Port != gameUri.Port)
+            return false;
+
+        var gamePath = gameUri.AbsolutePath.EndsWith("/", StringComparison.Ordinal)
+            ? gameUri.AbsolutePath
+            : gameUri.AbsolutePath + "/";
+        return target.AbsolutePath.Equals(gameUri.AbsolutePath, StringComparison.OrdinalIgnoreCase) ||
+            target.AbsolutePath.StartsWith(gamePath, StringComparison.OrdinalIgnoreCase);
+    }
 
     private void NavigateToGame()
     {
