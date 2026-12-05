@@ -18,17 +18,57 @@
   ];
   const SUPPORTED = new Set(LANGUAGES.map(([code]) => code));
   const KEY = 'aol.language';
+  const COUNTRY_KEY = 'aol.country';
+  const COUNTRY_LANGUAGE = {
+    TR:'tr', DE:'de', AT:'de', CH:'de', FR:'fr', ES:'es', MX:'es', AR:'es', CL:'es',
+    RU:'ru', UA:'uk', PT:'pt', BR:'pt', IT:'it', PL:'pl', NL:'nl', BE:'nl',
+    SA:'ar', AE:'ar', EG:'ar', IQ:'ar', JP:'ja', KR:'ko', CN:'zh', TW:'zh',
+    IN:'hi', GR:'el', RO:'ro', CZ:'cs', SK:'sk', HU:'hu', BG:'bg', SE:'sv',
+    DK:'da', NO:'no', FI:'fi', AZ:'az', IR:'fa', ID:'id', VN:'vi', TH:'th',
+    HR:'hr', RS:'sr', GB:'en', US:'en', CA:'en', AU:'en', NZ:'en', IE:'en',
+    NG:'en', ZA:'en', SG:'en', PH:'en', PK:'en', BD:'hi'
+  };
   const params = new URLSearchParams(location.search);
   const fromUrl = (params.get('lang') || '').toLowerCase().split('-')[0];
-  const fromStorage = (() => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } })();
-  const initial = SUPPORTED.has(fromUrl) ? fromUrl : SUPPORTED.has(fromStorage) ? fromStorage : 'tr';
+  const readStored = key => { try { return localStorage.getItem(key) || ''; } catch { return ''; } };
+  const fromStorage = readStored(KEY);
+  const savedCountry = readStored(COUNTRY_KEY).toUpperCase();
+  const normalizeCountry = value => {
+    if (!value) return '';
+    const raw = String(value).trim();
+    if (/^[a-z]{2}$/i.test(raw)) return raw.toUpperCase();
+    try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(raw) === raw ? '' : raw.toUpperCase(); }
+    catch { return raw.toUpperCase(); }
+  };
+  const countryFromForm = () => {
+    const field = document.querySelector('select[name="country"],input[name="country"],select[name="countryCode"],input[name="countryCode"],select[name="country_code"],input[name="country_code"],[data-country-code]');
+    if (!field) return '';
+    return normalizeCountry(field.value || field.getAttribute('data-country-code') || '');
+  };
+  const browserLocales = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).filter(Boolean);
+  const browserLanguage = browserLocales.map(value => value.toLowerCase().split(/[-_]/)[0]).find(code => SUPPORTED.has(code)) || '';
+  const browserCountry = (() => {
+    for (const value of browserLocales) {
+      const match = String(value).match(/[-_]([a-z]{2})(?:$|[-_])/i);
+      if (match && COUNTRY_LANGUAGE[match[1].toUpperCase()]) return match[1].toUpperCase();
+    }
+    return '';
+  })();
+  const detectedCountry = countryFromForm() || savedCountry || browserCountry;
+  const detectedLanguage = COUNTRY_LANGUAGE[detectedCountry] || browserLanguage || 'tr';
+  const initial = SUPPORTED.has(fromUrl) ? fromUrl : SUPPORTED.has(fromStorage) ? fromStorage : detectedLanguage;
   let current = initial;
+  const saveDetectedCountry = country => {
+    if (!country) return;
+    try { localStorage.setItem(COUNTRY_KEY, country); } catch {}
+  };
+  saveDetectedCountry(detectedCountry);
 
   const persist = code => {
     current = SUPPORTED.has(code) ? code : 'tr';
     try { localStorage.setItem(KEY, current); } catch {}
     document.documentElement.lang = current;
-    document.documentElement.dir = current === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = (current === 'ar' || current === 'fa') ? 'rtl' : 'ltr';
     window.AOL_LANGUAGE = current;
     document.querySelectorAll('a[href]').forEach(link => {
       try {
@@ -75,8 +115,25 @@
   };
 
   persist(initial);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
-  else mount();
+  const watchCountryField = () => {
+    const fields = document.querySelectorAll('select[name="country"],input[name="country"],select[name="countryCode"],input[name="countryCode"],select[name="country_code"],input[name="country_code"],[data-country-code]');
+    fields.forEach(field => {
+      if (field.dataset.aolCountryBound === '1') return;
+      field.dataset.aolCountryBound = '1';
+      field.addEventListener('change', () => {
+        const country = normalizeCountry(field.value || field.getAttribute('data-country-code') || '');
+        if (!country) return;
+        saveDetectedCountry(country);
+        // An explicit URL language or a previously selected language always wins.
+        if (SUPPORTED.has(fromUrl) || SUPPORTED.has(fromStorage)) return;
+        const language = COUNTRY_LANGUAGE[country];
+        if (language && SUPPORTED.has(language)) persist(language);
+      });
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mount(); watchCountryField(); }, { once: true });
+  else { mount(); watchCountryField(); }
+  new MutationObserver(watchCountryField).observe(document.documentElement, { childList: true, subtree: true });
   window.AOL_I18N = Object.freeze({
     languages: LANGUAGES.map(([code,name,flag]) => ({ code, name, flag })),
     getLanguage: () => current,
