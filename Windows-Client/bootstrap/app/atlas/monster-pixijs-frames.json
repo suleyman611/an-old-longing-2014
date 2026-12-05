@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "source": "runtime-procedural-fallback",
+  "sheets": {},
+  "proceduralFallback": {
+    "ids": [
+      "npc_tiamat",
+      "monster_1",
+      "monster_2",
+      "monster_3",
+      "monster_4",
+      "monster_5",
+      "monster_6",
+      "monster_7",
+      "monster_8",
+      "monster_9",
+      "monster_10",
+      "monster_11",
+      "monster_12",
+      "monster_13",
+      "monster_14",
+      "monster_15",
+      "monster_16",
+      "monster_17",
+      "monster_18",
+      "monster_19",
+      "boss_600",
+      "boss_602"
+    ],
+    "states": [
+      "emerge",
+      "idle",
+      "attack",
+      "shoot",
+      "dive",
+      "die"
+    ],
+    "note": "The original sprite-sheet files are not present. The Pixi loader generates animated SVG frames for each missing creature ID."
+  }
+}
