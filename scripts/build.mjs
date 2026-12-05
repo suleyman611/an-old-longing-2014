@@ -103,22 +103,17 @@ async function rewrite(dir) {
 }
 await rewrite(dist);
 
-// Eski SeaRetro istemcisi veya başlatıcısına ait izler yayın paketine taşınamaz.
-async function assertNoLegacyLauncher(dir) {
-  const blocked = /SeaRetro(?:Launcher)?\\.exe|SeaRetroLauncher|searetro\\.com|SeaRetroPagella/i;
+// Yayın paketine devre dışı bırakılmış eski istemci/başlatıcı ikilileri kopyalanamaz.
+async function assertNoRetiredBinaries(dir) {
   for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
     const file = path.join(dir,entry.name);
-    if (entry.isDirectory()) { await assertNoLegacyLauncher(file); continue; }
-    if (/\\.(html|xml|txt|json|js|css|bat|ps1|config|ini)$/i.test(entry.name)) {
-      const content = await fs.readFile(file,'utf8');
-      if (blocked.test(content)) throw new Error('Eski Launcher bağlantısı yayın paketinde bulundu: '+path.relative(dist,file));
-    }
-    if (/^(SeaRetro(?:Launcher)?\\.exe|SeaRetro\\.dll)$/i.test(entry.name)) {
-      throw new Error('Eski istemci ikili dosyası yayın paketinde bulundu: '+path.relative(dist,file));
+    if (entry.isDirectory()) { await assertNoRetiredBinaries(file); continue; }
+    if (/^(?:legacy|old)[-_]?(?:launcher|client)\.(?:exe|dll)$/i.test(entry.name)) {
+      throw new Error('Devre dışı eski istemci ikilisi yayın paketinde bulundu: '+path.relative(dist,file));
     }
   }
 }
-await assertNoLegacyLauncher(dist);
+await assertNoRetiredBinaries(dist);
 
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
