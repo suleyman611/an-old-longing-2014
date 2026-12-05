@@ -2,12 +2,10 @@
   "GameTitle": "An Old Longing 2014",
   "WebsiteUrl": "https://an-old-longing-2014.vercel.app/",
   "AccountUrl": "https://an-old-longing-2014.vercel.app/account/",
-  "CommunityUrl": "",
-  "NewsUrl": "",
+  "NewsUrl": "https://an-old-longing-2014.vercel.app/home/#haberler",
   "ServerStatusUrl": "",
-  "GameExecutable": "Windows-Client/SeaRetro.exe",
-  "GameArguments": "",
-  "EnableAutoUpdate": false,
-  "EnableGameLaunch": false,
-  "LegacyEndpointsReplaced": false
+  "GameUrl": "https://an-old-longing-2014.vercel.app/play/",
+  "DefaultLanguage": "tr",
+  "WindowWidth": 1180,
+  "WindowHeight": 760
 }

@@ -50,6 +50,15 @@ rootLogin = rootLogin
   .replace('href="/home/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön')
   .replace('</head>','<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
 await fs.writeFile(path.join(dist,'index.html'),rootLogin);
+// Yeni, kullanıcıya ait Windows Launcher indirme adresi; eski launcher/exe yolları kullanılmaz.
+const launcherDownloadUrl = (process.env.LAUNCHER_DOWNLOAD_URL || '').trim();
+if (launcherDownloadUrl) {
+  let parsedLauncherUrl;
+  try { parsedLauncherUrl = new URL(launcherDownloadUrl); } catch { throw new Error('LAUNCHER_DOWNLOAD_URL geçerli bir HTTPS indirme adresi olmalı.'); }
+  if (parsedLauncherUrl.protocol !== 'https:' || parsedLauncherUrl.username || parsedLauncherUrl.password) {
+    throw new Error('LAUNCHER_DOWNLOAD_URL yalnızca kimlik bilgisi içermeyen HTTPS adresi olabilir.');
+  }
+}
 const gameSocketUrl = (process.env.GAME_SOCKET_URL || '').trim();
 if (gameSocketUrl) {
   let parsedSocketUrl;
@@ -71,7 +80,7 @@ const config = `window.GAME_CONFIG = {
   accountUrl: '/account/',
   gameUrl: '/play/',
   gameSocketUrl: ${JSON.stringify(gameSocketUrl)},
-  launcherDownloadUrl: '#launcher-download',
+  launcherDownloadUrl: ${JSON.stringify(launcherDownloadUrl)},
   communityUrl: '',
   serverStatusUrl: ${JSON.stringify(serverStatusUrl)},
   newsUrl: '/home/#haberler'
@@ -93,6 +102,18 @@ async function rewrite(dir) {
   }
 }
 await rewrite(dist);
+
+// Yayın paketine devre dışı bırakılmış eski istemci/başlatıcı ikilileri kopyalanamaz.
+async function assertNoRetiredBinaries(dir) {
+  for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
+    const file = path.join(dir,entry.name);
+    if (entry.isDirectory()) { await assertNoRetiredBinaries(file); continue; }
+    if (/^(?:legacy|old)[-_]?(?:launcher|client)\.(?:exe|dll)$/i.test(entry.name)) {
+      throw new Error('Devre dışı eski istemci ikilisi yayın paketinde bulundu: '+path.relative(dist,file));
+    }
+  }
+}
+await assertNoRetiredBinaries(dist);
 
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);

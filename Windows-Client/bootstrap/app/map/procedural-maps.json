@@ -1,0 +1,6351 @@
+{
+  "schemaVersion": 1,
+  "source": "procedural-classic-map-layouts",
+  "description": "Deterministic 52-map layout set using the repository's existing map names and level metadata. Missing island textures are rendered by the existing map-scene SVG fallback.",
+  "maps": {
+    "1-1": {
+      "schemaVersion": 1,
+      "name": "1-1",
+      "mapId": 1,
+      "level": 1,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10010,
+          "x": 1667,
+          "y": 617
+        },
+        {
+          "id": 10011,
+          "x": 2897,
+          "y": 615
+        },
+        {
+          "id": 10012,
+          "x": 1018,
+          "y": 2524
+        },
+        {
+          "id": 10013,
+          "x": 2268,
+          "y": 2832
+        },
+        {
+          "id": 10014,
+          "x": 3348,
+          "y": 2561
+        },
+        {
+          "id": 10015,
+          "x": 1918,
+          "y": 1719
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-1-1-island-0",
+          "url": "/map/isl-10010.webp",
+          "islandId": 10010,
+          "x": 1667,
+          "y": 617,
+          "scale": 0.655,
+          "rotation": 31,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-1-island-1",
+          "url": "/map/isl-10011.webp",
+          "islandId": 10011,
+          "x": 2897,
+          "y": 615,
+          "scale": 0.88,
+          "rotation": 78,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-1-island-2",
+          "url": "/map/isl-10012.webp",
+          "islandId": 10012,
+          "x": 1018,
+          "y": 2524,
+          "scale": 0.73,
+          "rotation": 125,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-1-island-3",
+          "url": "/map/isl-10013.webp",
+          "islandId": 10013,
+          "x": 2268,
+          "y": 2832,
+          "scale": 0.58,
+          "rotation": 172,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-1-island-4",
+          "url": "/map/isl-10014.webp",
+          "islandId": 10014,
+          "x": 3348,
+          "y": 2561,
+          "scale": 0.805,
+          "rotation": 219,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-1-island-5",
+          "url": "/map/isl-10015.webp",
+          "islandId": 10015,
+          "x": 1918,
+          "y": 1719,
+          "scale": 0.655,
+          "rotation": 266,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "2-1": {
+      "schemaVersion": 1,
+      "name": "2-1",
+      "mapId": 2,
+      "level": 2,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10020,
+          "x": 3124,
+          "y": 1004
+        },
+        {
+          "id": 10021,
+          "x": 844,
+          "y": 2492
+        },
+        {
+          "id": 10022,
+          "x": 2094,
+          "y": 2800
+        },
+        {
+          "id": 10023,
+          "x": 3174,
+          "y": 2529
+        },
+        {
+          "id": 10024,
+          "x": 2145,
+          "y": 1687
+        },
+        {
+          "id": 10025,
+          "x": 675,
+          "y": 826
+        },
+        {
+          "id": 10026,
+          "x": 1665,
+          "y": 504
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-2-1-island-0",
+          "url": "/map/isl-10020.webp",
+          "islandId": 10020,
+          "x": 3124,
+          "y": 1004,
+          "scale": 0.73,
+          "rotation": 62,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-1-island-1",
+          "url": "/map/isl-10021.webp",
+          "islandId": 10021,
+          "x": 844,
+          "y": 2492,
+          "scale": 0.58,
+          "rotation": 109,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-1-island-2",
+          "url": "/map/isl-10022.webp",
+          "islandId": 10022,
+          "x": 2094,
+          "y": 2800,
+          "scale": 0.805,
+          "rotation": 156,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-1-island-3",
+          "url": "/map/isl-10023.webp",
+          "islandId": 10023,
+          "x": 3174,
+          "y": 2529,
+          "scale": 0.655,
+          "rotation": 203,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-1-island-4",
+          "url": "/map/isl-10024.webp",
+          "islandId": 10024,
+          "x": 2145,
+          "y": 1687,
+          "scale": 0.88,
+          "rotation": 250,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-1-island-5",
+          "url": "/map/isl-10025.webp",
+          "islandId": 10025,
+          "x": 675,
+          "y": 826,
+          "scale": 0.73,
+          "rotation": 297,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-1-island-6",
+          "url": "/map/isl-10026.webp",
+          "islandId": 10026,
+          "x": 1665,
+          "y": 504,
+          "scale": 0.58,
+          "rotation": 344,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "3-1": {
+      "schemaVersion": 1,
+      "name": "3-1",
+      "mapId": 3,
+      "level": 3,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10030,
+          "x": 670,
+          "y": 2460
+        },
+        {
+          "id": 10031,
+          "x": 2321,
+          "y": 3189
+        },
+        {
+          "id": 10032,
+          "x": 3401,
+          "y": 2497
+        },
+        {
+          "id": 10033,
+          "x": 1971,
+          "y": 1655
+        },
+        {
+          "id": 10034,
+          "x": 501,
+          "y": 794
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-3-1-island-0",
+          "url": "/map/isl-10030.webp",
+          "islandId": 10030,
+          "x": 670,
+          "y": 2460,
+          "scale": 0.805,
+          "rotation": 93,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-1-island-1",
+          "url": "/map/isl-10031.webp",
+          "islandId": 10031,
+          "x": 2321,
+          "y": 3189,
+          "scale": 0.655,
+          "rotation": 140,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-1-island-2",
+          "url": "/map/isl-10032.webp",
+          "islandId": 10032,
+          "x": 3401,
+          "y": 2497,
+          "scale": 0.88,
+          "rotation": 187,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-1-island-3",
+          "url": "/map/isl-10033.webp",
+          "islandId": 10033,
+          "x": 1971,
+          "y": 1655,
+          "scale": 0.73,
+          "rotation": 234,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-1-island-4",
+          "url": "/map/isl-10034.webp",
+          "islandId": 10034,
+          "x": 501,
+          "y": 794,
+          "scale": 0.58,
+          "rotation": 281,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "4-1": {
+      "schemaVersion": 1,
+      "name": "4-1",
+      "mapId": 4,
+      "level": 4,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10040,
+          "x": 2147,
+          "y": 3157
+        },
+        {
+          "id": 10041,
+          "x": 3227,
+          "y": 2465
+        },
+        {
+          "id": 10042,
+          "x": 2198,
+          "y": 2044
+        },
+        {
+          "id": 10043,
+          "x": 728,
+          "y": 762
+        },
+        {
+          "id": 10044,
+          "x": 1718,
+          "y": 440
+        },
+        {
+          "id": 10045,
+          "x": 2948,
+          "y": 859
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-4-1-island-0",
+          "url": "/map/isl-10040.webp",
+          "islandId": 10040,
+          "x": 2147,
+          "y": 3157,
+          "scale": 0.88,
+          "rotation": 124,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-1-island-1",
+          "url": "/map/isl-10041.webp",
+          "islandId": 10041,
+          "x": 3227,
+          "y": 2465,
+          "scale": 0.73,
+          "rotation": 171,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-1-island-2",
+          "url": "/map/isl-10042.webp",
+          "islandId": 10042,
+          "x": 2198,
+          "y": 2044,
+          "scale": 0.58,
+          "rotation": 218,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-1-island-3",
+          "url": "/map/isl-10043.webp",
+          "islandId": 10043,
+          "x": 728,
+          "y": 762,
+          "scale": 0.805,
+          "rotation": 265,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-1-island-4",
+          "url": "/map/isl-10044.webp",
+          "islandId": 10044,
+          "x": 1718,
+          "y": 440,
+          "scale": 0.655,
+          "rotation": 312,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-1-island-5",
+          "url": "/map/isl-10045.webp",
+          "islandId": 10045,
+          "x": 2948,
+          "y": 859,
+          "scale": 0.88,
+          "rotation": 359,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "5-1": {
+      "schemaVersion": 1,
+      "name": "5-1",
+      "mapId": 5,
+      "level": 5,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10050,
+          "x": 3454,
+          "y": 2433
+        },
+        {
+          "id": 10051,
+          "x": 2024,
+          "y": 2012
+        },
+        {
+          "id": 10052,
+          "x": 554,
+          "y": 730
+        },
+        {
+          "id": 10053,
+          "x": 1544,
+          "y": 829
+        },
+        {
+          "id": 10054,
+          "x": 3175,
+          "y": 827
+        },
+        {
+          "id": 10055,
+          "x": 895,
+          "y": 2315
+        },
+        {
+          "id": 10056,
+          "x": 2145,
+          "y": 3044
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-5-1-island-0",
+          "url": "/map/isl-10050.webp",
+          "islandId": 10050,
+          "x": 3454,
+          "y": 2433,
+          "scale": 0.58,
+          "rotation": 155,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-1-island-1",
+          "url": "/map/isl-10051.webp",
+          "islandId": 10051,
+          "x": 2024,
+          "y": 2012,
+          "scale": 0.805,
+          "rotation": 202,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-1-island-2",
+          "url": "/map/isl-10052.webp",
+          "islandId": 10052,
+          "x": 554,
+          "y": 730,
+          "scale": 0.655,
+          "rotation": 249,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-1-island-3",
+          "url": "/map/isl-10053.webp",
+          "islandId": 10053,
+          "x": 1544,
+          "y": 829,
+          "scale": 0.88,
+          "rotation": 296,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-1-island-4",
+          "url": "/map/isl-10054.webp",
+          "islandId": 10054,
+          "x": 3175,
+          "y": 827,
+          "scale": 0.73,
+          "rotation": 343,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-1-island-5",
+          "url": "/map/isl-10055.webp",
+          "islandId": 10055,
+          "x": 895,
+          "y": 2315,
+          "scale": 0.58,
+          "rotation": 30,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-1-island-6",
+          "url": "/map/isl-10056.webp",
+          "islandId": 10056,
+          "x": 2145,
+          "y": 3044,
+          "scale": 0.805,
+          "rotation": 77,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "6-1": {
+      "schemaVersion": 1,
+      "name": "6-1",
+      "mapId": 6,
+      "level": 6,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10060,
+          "x": 1850,
+          "y": 1980
+        },
+        {
+          "id": 10061,
+          "x": 781,
+          "y": 698
+        },
+        {
+          "id": 10062,
+          "x": 1771,
+          "y": 797
+        },
+        {
+          "id": 10063,
+          "x": 3001,
+          "y": 795
+        },
+        {
+          "id": 10064,
+          "x": 721,
+          "y": 2704
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-6-1-island-0",
+          "url": "/map/isl-10060.webp",
+          "islandId": 10060,
+          "x": 1850,
+          "y": 1980,
+          "scale": 0.655,
+          "rotation": 186,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-1-island-1",
+          "url": "/map/isl-10061.webp",
+          "islandId": 10061,
+          "x": 781,
+          "y": 698,
+          "scale": 0.88,
+          "rotation": 233,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-1-island-2",
+          "url": "/map/isl-10062.webp",
+          "islandId": 10062,
+          "x": 1771,
+          "y": 797,
+          "scale": 0.73,
+          "rotation": 280,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-1-island-3",
+          "url": "/map/isl-10063.webp",
+          "islandId": 10063,
+          "x": 3001,
+          "y": 795,
+          "scale": 0.58,
+          "rotation": 327,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-1-island-4",
+          "url": "/map/isl-10064.webp",
+          "islandId": 10064,
+          "x": 721,
+          "y": 2704,
+          "scale": 0.805,
+          "rotation": 14,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "7-1": {
+      "schemaVersion": 1,
+      "name": "7-1",
+      "mapId": 7,
+      "level": 7,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10070,
+          "x": 607,
+          "y": 666
+        },
+        {
+          "id": 10071,
+          "x": 1597,
+          "y": 765
+        },
+        {
+          "id": 10072,
+          "x": 3228,
+          "y": 763
+        },
+        {
+          "id": 10073,
+          "x": 948,
+          "y": 2672
+        },
+        {
+          "id": 10074,
+          "x": 2198,
+          "y": 2980
+        },
+        {
+          "id": 10075,
+          "x": 3278,
+          "y": 2709
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-7-1-island-0",
+          "url": "/map/isl-10070.webp",
+          "islandId": 10070,
+          "x": 607,
+          "y": 666,
+          "scale": 0.73,
+          "rotation": 217,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-1-island-1",
+          "url": "/map/isl-10071.webp",
+          "islandId": 10071,
+          "x": 1597,
+          "y": 765,
+          "scale": 0.58,
+          "rotation": 264,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-1-island-2",
+          "url": "/map/isl-10072.webp",
+          "islandId": 10072,
+          "x": 3228,
+          "y": 763,
+          "scale": 0.805,
+          "rotation": 311,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-1-island-3",
+          "url": "/map/isl-10073.webp",
+          "islandId": 10073,
+          "x": 948,
+          "y": 2672,
+          "scale": 0.655,
+          "rotation": 358,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-1-island-4",
+          "url": "/map/isl-10074.webp",
+          "islandId": 10074,
+          "x": 2198,
+          "y": 2980,
+          "scale": 0.88,
+          "rotation": 45,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-1-island-5",
+          "url": "/map/isl-10075.webp",
+          "islandId": 10075,
+          "x": 3278,
+          "y": 2709,
+          "scale": 0.73,
+          "rotation": 92,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "8-1": {
+      "schemaVersion": 1,
+      "name": "8-1",
+      "mapId": 8,
+      "level": 8,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10080,
+          "x": 1824,
+          "y": 733
+        },
+        {
+          "id": 10081,
+          "x": 3054,
+          "y": 731
+        },
+        {
+          "id": 10082,
+          "x": 774,
+          "y": 2640
+        },
+        {
+          "id": 10083,
+          "x": 2024,
+          "y": 2948
+        },
+        {
+          "id": 10084,
+          "x": 3505,
+          "y": 2677
+        },
+        {
+          "id": 10085,
+          "x": 2075,
+          "y": 1835
+        },
+        {
+          "id": 10086,
+          "x": 605,
+          "y": 553
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-8-1-island-0",
+          "url": "/map/isl-10080.webp",
+          "islandId": 10080,
+          "x": 1824,
+          "y": 733,
+          "scale": 0.805,
+          "rotation": 248,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-1-island-1",
+          "url": "/map/isl-10081.webp",
+          "islandId": 10081,
+          "x": 3054,
+          "y": 731,
+          "scale": 0.655,
+          "rotation": 295,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-1-island-2",
+          "url": "/map/isl-10082.webp",
+          "islandId": 10082,
+          "x": 774,
+          "y": 2640,
+          "scale": 0.88,
+          "rotation": 342,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-1-island-3",
+          "url": "/map/isl-10083.webp",
+          "islandId": 10083,
+          "x": 2024,
+          "y": 2948,
+          "scale": 0.73,
+          "rotation": 29,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-1-island-4",
+          "url": "/map/isl-10084.webp",
+          "islandId": 10084,
+          "x": 3505,
+          "y": 2677,
+          "scale": 0.58,
+          "rotation": 76,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-1-island-5",
+          "url": "/map/isl-10085.webp",
+          "islandId": 10085,
+          "x": 2075,
+          "y": 1835,
+          "scale": 0.805,
+          "rotation": 123,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-1-island-6",
+          "url": "/map/isl-10086.webp",
+          "islandId": 10086,
+          "x": 605,
+          "y": 553,
+          "scale": 0.655,
+          "rotation": 170,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "9-1": {
+      "schemaVersion": 1,
+      "name": "9-1",
+      "mapId": 9,
+      "level": 9,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10090,
+          "x": 2880,
+          "y": 699
+        },
+        {
+          "id": 10091,
+          "x": 1001,
+          "y": 2608
+        },
+        {
+          "id": 10092,
+          "x": 2251,
+          "y": 2916
+        },
+        {
+          "id": 10093,
+          "x": 3331,
+          "y": 2645
+        },
+        {
+          "id": 10094,
+          "x": 1901,
+          "y": 1803
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-9-1-island-0",
+          "url": "/map/isl-10090.webp",
+          "islandId": 10090,
+          "x": 2880,
+          "y": 699,
+          "scale": 0.88,
+          "rotation": 279,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-1-island-1",
+          "url": "/map/isl-10091.webp",
+          "islandId": 10091,
+          "x": 1001,
+          "y": 2608,
+          "scale": 0.73,
+          "rotation": 326,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-1-island-2",
+          "url": "/map/isl-10092.webp",
+          "islandId": 10092,
+          "x": 2251,
+          "y": 2916,
+          "scale": 0.58,
+          "rotation": 13,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-1-island-3",
+          "url": "/map/isl-10093.webp",
+          "islandId": 10093,
+          "x": 3331,
+          "y": 2645,
+          "scale": 0.805,
+          "rotation": 60,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-1-island-4",
+          "url": "/map/isl-10094.webp",
+          "islandId": 10094,
+          "x": 1901,
+          "y": 1803,
+          "scale": 0.655,
+          "rotation": 107,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "10-1": {
+      "schemaVersion": 1,
+      "name": "10-1",
+      "mapId": 10,
+      "level": 10,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10100,
+          "x": 827,
+          "y": 2576
+        },
+        {
+          "id": 10101,
+          "x": 2077,
+          "y": 2884
+        },
+        {
+          "id": 10102,
+          "x": 3558,
+          "y": 2613
+        },
+        {
+          "id": 10103,
+          "x": 2128,
+          "y": 1771
+        },
+        {
+          "id": 10104,
+          "x": 658,
+          "y": 910
+        },
+        {
+          "id": 10105,
+          "x": 1648,
+          "y": 588
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-10-1-island-0",
+          "url": "/map/isl-10100.webp",
+          "islandId": 10100,
+          "x": 827,
+          "y": 2576,
+          "scale": 0.58,
+          "rotation": 310,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-1-island-1",
+          "url": "/map/isl-10101.webp",
+          "islandId": 10101,
+          "x": 2077,
+          "y": 2884,
+          "scale": 0.805,
+          "rotation": 357,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-1-island-2",
+          "url": "/map/isl-10102.webp",
+          "islandId": 10102,
+          "x": 3558,
+          "y": 2613,
+          "scale": 0.655,
+          "rotation": 44,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-1-island-3",
+          "url": "/map/isl-10103.webp",
+          "islandId": 10103,
+          "x": 2128,
+          "y": 1771,
+          "scale": 0.88,
+          "rotation": 91,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-1-island-4",
+          "url": "/map/isl-10104.webp",
+          "islandId": 10104,
+          "x": 658,
+          "y": 910,
+          "scale": 0.73,
+          "rotation": 138,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-1-island-5",
+          "url": "/map/isl-10105.webp",
+          "islandId": 10105,
+          "x": 1648,
+          "y": 588,
+          "scale": 0.58,
+          "rotation": 185,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "11-1": {
+      "schemaVersion": 1,
+      "name": "11-1",
+      "mapId": 11,
+      "level": 11,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10110,
+          "x": 2304,
+          "y": 2852
+        },
+        {
+          "id": 10111,
+          "x": 3384,
+          "y": 2581
+        },
+        {
+          "id": 10112,
+          "x": 1954,
+          "y": 1739
+        },
+        {
+          "id": 10113,
+          "x": 484,
+          "y": 878
+        },
+        {
+          "id": 10114,
+          "x": 1875,
+          "y": 556
+        },
+        {
+          "id": 10115,
+          "x": 3105,
+          "y": 975
+        },
+        {
+          "id": 10116,
+          "x": 825,
+          "y": 2463
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-11-1-island-0",
+          "url": "/map/isl-10110.webp",
+          "islandId": 10110,
+          "x": 2304,
+          "y": 2852,
+          "scale": 0.655,
+          "rotation": 341,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-1-island-1",
+          "url": "/map/isl-10111.webp",
+          "islandId": 10111,
+          "x": 3384,
+          "y": 2581,
+          "scale": 0.88,
+          "rotation": 28,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-1-island-2",
+          "url": "/map/isl-10112.webp",
+          "islandId": 10112,
+          "x": 1954,
+          "y": 1739,
+          "scale": 0.73,
+          "rotation": 75,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-1-island-3",
+          "url": "/map/isl-10113.webp",
+          "islandId": 10113,
+          "x": 484,
+          "y": 878,
+          "scale": 0.58,
+          "rotation": 122,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-1-island-4",
+          "url": "/map/isl-10114.webp",
+          "islandId": 10114,
+          "x": 1875,
+          "y": 556,
+          "scale": 0.805,
+          "rotation": 169,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-1-island-5",
+          "url": "/map/isl-10115.webp",
+          "islandId": 10115,
+          "x": 3105,
+          "y": 975,
+          "scale": 0.655,
+          "rotation": 216,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-1-island-6",
+          "url": "/map/isl-10116.webp",
+          "islandId": 10116,
+          "x": 825,
+          "y": 2463,
+          "scale": 0.88,
+          "rotation": 263,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "12-1": {
+      "schemaVersion": 1,
+      "name": "12-1",
+      "mapId": 12,
+      "level": 12,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10120,
+          "x": 3210,
+          "y": 2549
+        },
+        {
+          "id": 10121,
+          "x": 2181,
+          "y": 1707
+        },
+        {
+          "id": 10122,
+          "x": 711,
+          "y": 846
+        },
+        {
+          "id": 10123,
+          "x": 1701,
+          "y": 524
+        },
+        {
+          "id": 10124,
+          "x": 2931,
+          "y": 943
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-12-1-island-0",
+          "url": "/map/isl-10120.webp",
+          "islandId": 10120,
+          "x": 3210,
+          "y": 2549,
+          "scale": 0.73,
+          "rotation": 12,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-1-island-1",
+          "url": "/map/isl-10121.webp",
+          "islandId": 10121,
+          "x": 2181,
+          "y": 1707,
+          "scale": 0.58,
+          "rotation": 59,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-1-island-2",
+          "url": "/map/isl-10122.webp",
+          "islandId": 10122,
+          "x": 711,
+          "y": 846,
+          "scale": 0.805,
+          "rotation": 106,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-1-island-3",
+          "url": "/map/isl-10123.webp",
+          "islandId": 10123,
+          "x": 1701,
+          "y": 524,
+          "scale": 0.655,
+          "rotation": 153,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-1-island-4",
+          "url": "/map/isl-10124.webp",
+          "islandId": 10124,
+          "x": 2931,
+          "y": 943,
+          "scale": 0.88,
+          "rotation": 200,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "13-1": {
+      "schemaVersion": 1,
+      "name": "13-1",
+      "mapId": 13,
+      "level": 13,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10130,
+          "x": 2007,
+          "y": 1675
+        },
+        {
+          "id": 10131,
+          "x": 537,
+          "y": 814
+        },
+        {
+          "id": 10132,
+          "x": 1928,
+          "y": 492
+        },
+        {
+          "id": 10133,
+          "x": 3158,
+          "y": 911
+        },
+        {
+          "id": 10134,
+          "x": 878,
+          "y": 2399
+        },
+        {
+          "id": 10135,
+          "x": 2128,
+          "y": 3128
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-13-1-island-0",
+          "url": "/map/isl-10130.webp",
+          "islandId": 10130,
+          "x": 2007,
+          "y": 1675,
+          "scale": 0.805,
+          "rotation": 43,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-1-island-1",
+          "url": "/map/isl-10131.webp",
+          "islandId": 10131,
+          "x": 537,
+          "y": 814,
+          "scale": 0.655,
+          "rotation": 90,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-1-island-2",
+          "url": "/map/isl-10132.webp",
+          "islandId": 10132,
+          "x": 1928,
+          "y": 492,
+          "scale": 0.88,
+          "rotation": 137,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-1-island-3",
+          "url": "/map/isl-10133.webp",
+          "islandId": 10133,
+          "x": 3158,
+          "y": 911,
+          "scale": 0.73,
+          "rotation": 184,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-1-island-4",
+          "url": "/map/isl-10134.webp",
+          "islandId": 10134,
+          "x": 878,
+          "y": 2399,
+          "scale": 0.58,
+          "rotation": 231,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-1-island-5",
+          "url": "/map/isl-10135.webp",
+          "islandId": 10135,
+          "x": 2128,
+          "y": 3128,
+          "scale": 0.805,
+          "rotation": 278,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "14-1": {
+      "schemaVersion": 1,
+      "name": "14-1",
+      "mapId": 14,
+      "level": 14,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10140,
+          "x": 764,
+          "y": 782
+        },
+        {
+          "id": 10141,
+          "x": 1754,
+          "y": 460
+        },
+        {
+          "id": 10142,
+          "x": 2984,
+          "y": 879
+        },
+        {
+          "id": 10143,
+          "x": 704,
+          "y": 2367
+        },
+        {
+          "id": 10144,
+          "x": 2355,
+          "y": 3096
+        },
+        {
+          "id": 10145,
+          "x": 3435,
+          "y": 2404
+        },
+        {
+          "id": 10146,
+          "x": 2005,
+          "y": 1983
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-14-1-island-0",
+          "url": "/map/isl-10140.webp",
+          "islandId": 10140,
+          "x": 764,
+          "y": 782,
+          "scale": 0.88,
+          "rotation": 74,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-1-island-1",
+          "url": "/map/isl-10141.webp",
+          "islandId": 10141,
+          "x": 1754,
+          "y": 460,
+          "scale": 0.73,
+          "rotation": 121,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-1-island-2",
+          "url": "/map/isl-10142.webp",
+          "islandId": 10142,
+          "x": 2984,
+          "y": 879,
+          "scale": 0.58,
+          "rotation": 168,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-1-island-3",
+          "url": "/map/isl-10143.webp",
+          "islandId": 10143,
+          "x": 704,
+          "y": 2367,
+          "scale": 0.805,
+          "rotation": 215,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-1-island-4",
+          "url": "/map/isl-10144.webp",
+          "islandId": 10144,
+          "x": 2355,
+          "y": 3096,
+          "scale": 0.655,
+          "rotation": 262,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-1-island-5",
+          "url": "/map/isl-10145.webp",
+          "islandId": 10145,
+          "x": 3435,
+          "y": 2404,
+          "scale": 0.88,
+          "rotation": 309,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-1-island-6",
+          "url": "/map/isl-10146.webp",
+          "islandId": 10146,
+          "x": 2005,
+          "y": 1983,
+          "scale": 0.73,
+          "rotation": 356,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "15-1": {
+      "schemaVersion": 1,
+      "name": "15-1",
+      "mapId": 15,
+      "level": 15,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10150,
+          "x": 1580,
+          "y": 428
+        },
+        {
+          "id": 10151,
+          "x": 3211,
+          "y": 847
+        },
+        {
+          "id": 10152,
+          "x": 931,
+          "y": 2335
+        },
+        {
+          "id": 10153,
+          "x": 2181,
+          "y": 3064
+        },
+        {
+          "id": 10154,
+          "x": 3261,
+          "y": 2372
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-15-1-island-0",
+          "url": "/map/isl-10150.webp",
+          "islandId": 10150,
+          "x": 1580,
+          "y": 428,
+          "scale": 0.58,
+          "rotation": 105,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-1-island-1",
+          "url": "/map/isl-10151.webp",
+          "islandId": 10151,
+          "x": 3211,
+          "y": 847,
+          "scale": 0.805,
+          "rotation": 152,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-1-island-2",
+          "url": "/map/isl-10152.webp",
+          "islandId": 10152,
+          "x": 931,
+          "y": 2335,
+          "scale": 0.655,
+          "rotation": 199,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-1-island-3",
+          "url": "/map/isl-10153.webp",
+          "islandId": 10153,
+          "x": 2181,
+          "y": 3064,
+          "scale": 0.88,
+          "rotation": 246,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-1-island-4",
+          "url": "/map/isl-10154.webp",
+          "islandId": 10154,
+          "x": 3261,
+          "y": 2372,
+          "scale": 0.73,
+          "rotation": 293,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "16-1": {
+      "schemaVersion": 1,
+      "name": "16-1",
+      "mapId": 16,
+      "level": 16,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10160,
+          "x": 3037,
+          "y": 815
+        },
+        {
+          "id": 10161,
+          "x": 757,
+          "y": 2303
+        },
+        {
+          "id": 10162,
+          "x": 2007,
+          "y": 3032
+        },
+        {
+          "id": 10163,
+          "x": 3488,
+          "y": 2340
+        },
+        {
+          "id": 10164,
+          "x": 2058,
+          "y": 1919
+        },
+        {
+          "id": 10165,
+          "x": 588,
+          "y": 637
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-16-1-island-0",
+          "url": "/map/isl-10160.webp",
+          "islandId": 10160,
+          "x": 3037,
+          "y": 815,
+          "scale": 0.655,
+          "rotation": 136,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-16-1-island-1",
+          "url": "/map/isl-10161.webp",
+          "islandId": 10161,
+          "x": 757,
+          "y": 2303,
+          "scale": 0.88,
+          "rotation": 183,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-16-1-island-2",
+          "url": "/map/isl-10162.webp",
+          "islandId": 10162,
+          "x": 2007,
+          "y": 3032,
+          "scale": 0.73,
+          "rotation": 230,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-16-1-island-3",
+          "url": "/map/isl-10163.webp",
+          "islandId": 10163,
+          "x": 3488,
+          "y": 2340,
+          "scale": 0.58,
+          "rotation": 277,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-16-1-island-4",
+          "url": "/map/isl-10164.webp",
+          "islandId": 10164,
+          "x": 2058,
+          "y": 1919,
+          "scale": 0.805,
+          "rotation": 324,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-16-1-island-5",
+          "url": "/map/isl-10165.webp",
+          "islandId": 10165,
+          "x": 588,
+          "y": 637,
+          "scale": 0.655,
+          "rotation": 11,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "17-1": {
+      "schemaVersion": 1,
+      "name": "17-1",
+      "mapId": 17,
+      "level": 17,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": "polar",
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10170,
+          "x": 984,
+          "y": 2692
+        },
+        {
+          "id": 10171,
+          "x": 2234,
+          "y": 3000
+        },
+        {
+          "id": 10172,
+          "x": 3314,
+          "y": 2308
+        },
+        {
+          "id": 10173,
+          "x": 1884,
+          "y": 1887
+        },
+        {
+          "id": 10174,
+          "x": 815,
+          "y": 605
+        },
+        {
+          "id": 10175,
+          "x": 1805,
+          "y": 704
+        },
+        {
+          "id": 10176,
+          "x": 3035,
+          "y": 702
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-17-1-island-0",
+          "url": "/map/isl-10170.webp",
+          "islandId": 10170,
+          "x": 984,
+          "y": 2692,
+          "scale": 0.73,
+          "rotation": 167,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-1-island-1",
+          "url": "/map/isl-10171.webp",
+          "islandId": 10171,
+          "x": 2234,
+          "y": 3000,
+          "scale": 0.58,
+          "rotation": 214,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-1-island-2",
+          "url": "/map/isl-10172.webp",
+          "islandId": 10172,
+          "x": 3314,
+          "y": 2308,
+          "scale": 0.805,
+          "rotation": 261,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-1-island-3",
+          "url": "/map/isl-10173.webp",
+          "islandId": 10173,
+          "x": 1884,
+          "y": 1887,
+          "scale": 0.655,
+          "rotation": 308,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-1-island-4",
+          "url": "/map/isl-10174.webp",
+          "islandId": 10174,
+          "x": 815,
+          "y": 605,
+          "scale": 0.88,
+          "rotation": 355,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-1-island-5",
+          "url": "/map/isl-10175.webp",
+          "islandId": 10175,
+          "x": 1805,
+          "y": 704,
+          "scale": 0.73,
+          "rotation": 42,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-1-island-6",
+          "url": "/map/isl-10176.webp",
+          "islandId": 10176,
+          "x": 3035,
+          "y": 702,
+          "scale": 0.58,
+          "rotation": 89,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "18-1": {
+      "schemaVersion": 1,
+      "name": "18-1",
+      "mapId": 18,
+      "level": 18,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": "polar",
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10180,
+          "x": 2060,
+          "y": 2968
+        },
+        {
+          "id": 10181,
+          "x": 3541,
+          "y": 2697
+        },
+        {
+          "id": 10182,
+          "x": 2111,
+          "y": 1855
+        },
+        {
+          "id": 10183,
+          "x": 641,
+          "y": 573
+        },
+        {
+          "id": 10184,
+          "x": 1631,
+          "y": 672
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-18-1-island-0",
+          "url": "/map/isl-10180.webp",
+          "islandId": 10180,
+          "x": 2060,
+          "y": 2968,
+          "scale": 0.805,
+          "rotation": 198,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-1-island-1",
+          "url": "/map/isl-10181.webp",
+          "islandId": 10181,
+          "x": 3541,
+          "y": 2697,
+          "scale": 0.655,
+          "rotation": 245,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-1-island-2",
+          "url": "/map/isl-10182.webp",
+          "islandId": 10182,
+          "x": 2111,
+          "y": 1855,
+          "scale": 0.88,
+          "rotation": 292,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-1-island-3",
+          "url": "/map/isl-10183.webp",
+          "islandId": 10183,
+          "x": 641,
+          "y": 573,
+          "scale": 0.73,
+          "rotation": 339,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-1-island-4",
+          "url": "/map/isl-10184.webp",
+          "islandId": 10184,
+          "x": 1631,
+          "y": 672,
+          "scale": 0.58,
+          "rotation": 26,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "19-1": {
+      "schemaVersion": 1,
+      "name": "19-1",
+      "mapId": 19,
+      "level": 19,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": "polar",
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10190,
+          "x": 3367,
+          "y": 2665
+        },
+        {
+          "id": 10191,
+          "x": 1937,
+          "y": 1823
+        },
+        {
+          "id": 10192,
+          "x": 467,
+          "y": 962
+        },
+        {
+          "id": 10193,
+          "x": 1858,
+          "y": 640
+        },
+        {
+          "id": 10194,
+          "x": 3088,
+          "y": 638
+        },
+        {
+          "id": 10195,
+          "x": 808,
+          "y": 2547
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-19-1-island-0",
+          "url": "/map/isl-10190.webp",
+          "islandId": 10190,
+          "x": 3367,
+          "y": 2665,
+          "scale": 0.88,
+          "rotation": 229,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-1-island-1",
+          "url": "/map/isl-10191.webp",
+          "islandId": 10191,
+          "x": 1937,
+          "y": 1823,
+          "scale": 0.73,
+          "rotation": 276,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-1-island-2",
+          "url": "/map/isl-10192.webp",
+          "islandId": 10192,
+          "x": 467,
+          "y": 962,
+          "scale": 0.58,
+          "rotation": 323,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-1-island-3",
+          "url": "/map/isl-10193.webp",
+          "islandId": 10193,
+          "x": 1858,
+          "y": 640,
+          "scale": 0.805,
+          "rotation": 10,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-1-island-4",
+          "url": "/map/isl-10194.webp",
+          "islandId": 10194,
+          "x": 3088,
+          "y": 638,
+          "scale": 0.655,
+          "rotation": 57,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-1-island-5",
+          "url": "/map/isl-10195.webp",
+          "islandId": 10195,
+          "x": 808,
+          "y": 2547,
+          "scale": 0.88,
+          "rotation": 104,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "20-1": {
+      "schemaVersion": 1,
+      "name": "20-1",
+      "mapId": 20,
+      "level": 20,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": "polar",
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10200,
+          "x": 2164,
+          "y": 1791
+        },
+        {
+          "id": 10201,
+          "x": 694,
+          "y": 930
+        },
+        {
+          "id": 10202,
+          "x": 1684,
+          "y": 608
+        },
+        {
+          "id": 10203,
+          "x": 2914,
+          "y": 1027
+        },
+        {
+          "id": 10204,
+          "x": 1035,
+          "y": 2515
+        },
+        {
+          "id": 10205,
+          "x": 2285,
+          "y": 2823
+        },
+        {
+          "id": 10206,
+          "x": 3365,
+          "y": 2552
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-20-1-island-0",
+          "url": "/map/isl-10200.webp",
+          "islandId": 10200,
+          "x": 2164,
+          "y": 1791,
+          "scale": 0.58,
+          "rotation": 260,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-20-1-island-1",
+          "url": "/map/isl-10201.webp",
+          "islandId": 10201,
+          "x": 694,
+          "y": 930,
+          "scale": 0.805,
+          "rotation": 307,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-20-1-island-2",
+          "url": "/map/isl-10202.webp",
+          "islandId": 10202,
+          "x": 1684,
+          "y": 608,
+          "scale": 0.655,
+          "rotation": 354,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-20-1-island-3",
+          "url": "/map/isl-10203.webp",
+          "islandId": 10203,
+          "x": 2914,
+          "y": 1027,
+          "scale": 0.88,
+          "rotation": 41,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-20-1-island-4",
+          "url": "/map/isl-10204.webp",
+          "islandId": 10204,
+          "x": 1035,
+          "y": 2515,
+          "scale": 0.73,
+          "rotation": 88,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-20-1-island-5",
+          "url": "/map/isl-10205.webp",
+          "islandId": 10205,
+          "x": 2285,
+          "y": 2823,
+          "scale": 0.58,
+          "rotation": 135,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-20-1-island-6",
+          "url": "/map/isl-10206.webp",
+          "islandId": 10206,
+          "x": 3365,
+          "y": 2552,
+          "scale": 0.805,
+          "rotation": 182,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "1-2": {
+      "schemaVersion": 1,
+      "name": "1-2",
+      "mapId": 21,
+      "level": 1,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10210,
+          "x": 520,
+          "y": 898
+        },
+        {
+          "id": 10211,
+          "x": 1911,
+          "y": 576
+        },
+        {
+          "id": 10212,
+          "x": 3141,
+          "y": 995
+        },
+        {
+          "id": 10213,
+          "x": 861,
+          "y": 2483
+        },
+        {
+          "id": 10214,
+          "x": 2111,
+          "y": 2791
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-1-2-island-0",
+          "url": "/map/isl-10210.webp",
+          "islandId": 10210,
+          "x": 520,
+          "y": 898,
+          "scale": 0.655,
+          "rotation": 291,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-2-island-1",
+          "url": "/map/isl-10211.webp",
+          "islandId": 10211,
+          "x": 1911,
+          "y": 576,
+          "scale": 0.88,
+          "rotation": 338,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-2-island-2",
+          "url": "/map/isl-10212.webp",
+          "islandId": 10212,
+          "x": 3141,
+          "y": 995,
+          "scale": 0.73,
+          "rotation": 25,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-2-island-3",
+          "url": "/map/isl-10213.webp",
+          "islandId": 10213,
+          "x": 861,
+          "y": 2483,
+          "scale": 0.58,
+          "rotation": 72,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-2-island-4",
+          "url": "/map/isl-10214.webp",
+          "islandId": 10214,
+          "x": 2111,
+          "y": 2791,
+          "scale": 0.805,
+          "rotation": 119,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "1-3": {
+      "schemaVersion": 1,
+      "name": "1-3",
+      "mapId": 22,
+      "level": 1,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10220,
+          "x": 1737,
+          "y": 544
+        },
+        {
+          "id": 10221,
+          "x": 2967,
+          "y": 963
+        },
+        {
+          "id": 10222,
+          "x": 687,
+          "y": 2451
+        },
+        {
+          "id": 10223,
+          "x": 2338,
+          "y": 3180
+        },
+        {
+          "id": 10224,
+          "x": 3418,
+          "y": 2488
+        },
+        {
+          "id": 10225,
+          "x": 1988,
+          "y": 1646
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-1-3-island-0",
+          "url": "/map/isl-10220.webp",
+          "islandId": 10220,
+          "x": 1737,
+          "y": 544,
+          "scale": 0.73,
+          "rotation": 322,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-3-island-1",
+          "url": "/map/isl-10221.webp",
+          "islandId": 10221,
+          "x": 2967,
+          "y": 963,
+          "scale": 0.58,
+          "rotation": 9,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-3-island-2",
+          "url": "/map/isl-10222.webp",
+          "islandId": 10222,
+          "x": 687,
+          "y": 2451,
+          "scale": 0.805,
+          "rotation": 56,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-3-island-3",
+          "url": "/map/isl-10223.webp",
+          "islandId": 10223,
+          "x": 2338,
+          "y": 3180,
+          "scale": 0.655,
+          "rotation": 103,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-3-island-4",
+          "url": "/map/isl-10224.webp",
+          "islandId": 10224,
+          "x": 3418,
+          "y": 2488,
+          "scale": 0.88,
+          "rotation": 150,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-3-island-5",
+          "url": "/map/isl-10225.webp",
+          "islandId": 10225,
+          "x": 1988,
+          "y": 1646,
+          "scale": 0.73,
+          "rotation": 197,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "1-4": {
+      "schemaVersion": 1,
+      "name": "1-4",
+      "mapId": 23,
+      "level": 1,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10230,
+          "x": 3194,
+          "y": 931
+        },
+        {
+          "id": 10231,
+          "x": 914,
+          "y": 2419
+        },
+        {
+          "id": 10232,
+          "x": 2164,
+          "y": 3148
+        },
+        {
+          "id": 10233,
+          "x": 3244,
+          "y": 2456
+        },
+        {
+          "id": 10234,
+          "x": 2215,
+          "y": 2035
+        },
+        {
+          "id": 10235,
+          "x": 745,
+          "y": 753
+        },
+        {
+          "id": 10236,
+          "x": 1735,
+          "y": 431
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-1-4-island-0",
+          "url": "/map/isl-10230.webp",
+          "islandId": 10230,
+          "x": 3194,
+          "y": 931,
+          "scale": 0.805,
+          "rotation": 353,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-4-island-1",
+          "url": "/map/isl-10231.webp",
+          "islandId": 10231,
+          "x": 914,
+          "y": 2419,
+          "scale": 0.655,
+          "rotation": 40,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-4-island-2",
+          "url": "/map/isl-10232.webp",
+          "islandId": 10232,
+          "x": 2164,
+          "y": 3148,
+          "scale": 0.88,
+          "rotation": 87,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-4-island-3",
+          "url": "/map/isl-10233.webp",
+          "islandId": 10233,
+          "x": 3244,
+          "y": 2456,
+          "scale": 0.73,
+          "rotation": 134,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-4-island-4",
+          "url": "/map/isl-10234.webp",
+          "islandId": 10234,
+          "x": 2215,
+          "y": 2035,
+          "scale": 0.58,
+          "rotation": 181,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-4-island-5",
+          "url": "/map/isl-10235.webp",
+          "islandId": 10235,
+          "x": 745,
+          "y": 753,
+          "scale": 0.805,
+          "rotation": 228,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-1-4-island-6",
+          "url": "/map/isl-10236.webp",
+          "islandId": 10236,
+          "x": 1735,
+          "y": 431,
+          "scale": 0.655,
+          "rotation": 275,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "2-2": {
+      "schemaVersion": 1,
+      "name": "2-2",
+      "mapId": 24,
+      "level": 2,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10240,
+          "x": 740,
+          "y": 2387
+        },
+        {
+          "id": 10241,
+          "x": 2391,
+          "y": 3116
+        },
+        {
+          "id": 10242,
+          "x": 3471,
+          "y": 2424
+        },
+        {
+          "id": 10243,
+          "x": 2041,
+          "y": 2003
+        },
+        {
+          "id": 10244,
+          "x": 571,
+          "y": 721
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-2-2-island-0",
+          "url": "/map/isl-10240.webp",
+          "islandId": 10240,
+          "x": 740,
+          "y": 2387,
+          "scale": 0.88,
+          "rotation": 24,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-2-island-1",
+          "url": "/map/isl-10241.webp",
+          "islandId": 10241,
+          "x": 2391,
+          "y": 3116,
+          "scale": 0.73,
+          "rotation": 71,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-2-island-2",
+          "url": "/map/isl-10242.webp",
+          "islandId": 10242,
+          "x": 3471,
+          "y": 2424,
+          "scale": 0.58,
+          "rotation": 118,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-2-island-3",
+          "url": "/map/isl-10243.webp",
+          "islandId": 10243,
+          "x": 2041,
+          "y": 2003,
+          "scale": 0.805,
+          "rotation": 165,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-2-island-4",
+          "url": "/map/isl-10244.webp",
+          "islandId": 10244,
+          "x": 571,
+          "y": 721,
+          "scale": 0.655,
+          "rotation": 212,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "2-3": {
+      "schemaVersion": 1,
+      "name": "2-3",
+      "mapId": 25,
+      "level": 2,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10250,
+          "x": 2217,
+          "y": 3084
+        },
+        {
+          "id": 10251,
+          "x": 3297,
+          "y": 2392
+        },
+        {
+          "id": 10252,
+          "x": 1867,
+          "y": 1971
+        },
+        {
+          "id": 10253,
+          "x": 798,
+          "y": 689
+        },
+        {
+          "id": 10254,
+          "x": 1788,
+          "y": 788
+        },
+        {
+          "id": 10255,
+          "x": 3018,
+          "y": 786
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-2-3-island-0",
+          "url": "/map/isl-10250.webp",
+          "islandId": 10250,
+          "x": 2217,
+          "y": 3084,
+          "scale": 0.58,
+          "rotation": 55,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-3-island-1",
+          "url": "/map/isl-10251.webp",
+          "islandId": 10251,
+          "x": 3297,
+          "y": 2392,
+          "scale": 0.805,
+          "rotation": 102,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-3-island-2",
+          "url": "/map/isl-10252.webp",
+          "islandId": 10252,
+          "x": 1867,
+          "y": 1971,
+          "scale": 0.655,
+          "rotation": 149,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-3-island-3",
+          "url": "/map/isl-10253.webp",
+          "islandId": 10253,
+          "x": 798,
+          "y": 689,
+          "scale": 0.88,
+          "rotation": 196,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-3-island-4",
+          "url": "/map/isl-10254.webp",
+          "islandId": 10254,
+          "x": 1788,
+          "y": 788,
+          "scale": 0.73,
+          "rotation": 243,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-3-island-5",
+          "url": "/map/isl-10255.webp",
+          "islandId": 10255,
+          "x": 3018,
+          "y": 786,
+          "scale": 0.58,
+          "rotation": 290,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "2-4": {
+      "schemaVersion": 1,
+      "name": "2-4",
+      "mapId": 26,
+      "level": 2,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10260,
+          "x": 3524,
+          "y": 2360
+        },
+        {
+          "id": 10261,
+          "x": 2094,
+          "y": 1939
+        },
+        {
+          "id": 10262,
+          "x": 624,
+          "y": 657
+        },
+        {
+          "id": 10263,
+          "x": 1614,
+          "y": 756
+        },
+        {
+          "id": 10264,
+          "x": 3245,
+          "y": 754
+        },
+        {
+          "id": 10265,
+          "x": 965,
+          "y": 2663
+        },
+        {
+          "id": 10266,
+          "x": 2215,
+          "y": 2971
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-2-4-island-0",
+          "url": "/map/isl-10260.webp",
+          "islandId": 10260,
+          "x": 3524,
+          "y": 2360,
+          "scale": 0.655,
+          "rotation": 86,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-4-island-1",
+          "url": "/map/isl-10261.webp",
+          "islandId": 10261,
+          "x": 2094,
+          "y": 1939,
+          "scale": 0.88,
+          "rotation": 133,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-4-island-2",
+          "url": "/map/isl-10262.webp",
+          "islandId": 10262,
+          "x": 624,
+          "y": 657,
+          "scale": 0.73,
+          "rotation": 180,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-4-island-3",
+          "url": "/map/isl-10263.webp",
+          "islandId": 10263,
+          "x": 1614,
+          "y": 756,
+          "scale": 0.58,
+          "rotation": 227,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-4-island-4",
+          "url": "/map/isl-10264.webp",
+          "islandId": 10264,
+          "x": 3245,
+          "y": 754,
+          "scale": 0.805,
+          "rotation": 274,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-4-island-5",
+          "url": "/map/isl-10265.webp",
+          "islandId": 10265,
+          "x": 965,
+          "y": 2663,
+          "scale": 0.655,
+          "rotation": 321,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-2-4-island-6",
+          "url": "/map/isl-10266.webp",
+          "islandId": 10266,
+          "x": 2215,
+          "y": 2971,
+          "scale": 0.88,
+          "rotation": 8,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "3-2": {
+      "schemaVersion": 1,
+      "name": "3-2",
+      "mapId": 27,
+      "level": 3,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10270,
+          "x": 1920,
+          "y": 1907
+        },
+        {
+          "id": 10271,
+          "x": 450,
+          "y": 625
+        },
+        {
+          "id": 10272,
+          "x": 1841,
+          "y": 724
+        },
+        {
+          "id": 10273,
+          "x": 3071,
+          "y": 722
+        },
+        {
+          "id": 10274,
+          "x": 791,
+          "y": 2631
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-3-2-island-0",
+          "url": "/map/isl-10270.webp",
+          "islandId": 10270,
+          "x": 1920,
+          "y": 1907,
+          "scale": 0.73,
+          "rotation": 117,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-2-island-1",
+          "url": "/map/isl-10271.webp",
+          "islandId": 10271,
+          "x": 450,
+          "y": 625,
+          "scale": 0.58,
+          "rotation": 164,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-2-island-2",
+          "url": "/map/isl-10272.webp",
+          "islandId": 10272,
+          "x": 1841,
+          "y": 724,
+          "scale": 0.805,
+          "rotation": 211,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-2-island-3",
+          "url": "/map/isl-10273.webp",
+          "islandId": 10273,
+          "x": 3071,
+          "y": 722,
+          "scale": 0.655,
+          "rotation": 258,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-2-island-4",
+          "url": "/map/isl-10274.webp",
+          "islandId": 10274,
+          "x": 791,
+          "y": 2631,
+          "scale": 0.88,
+          "rotation": 305,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "3-3": {
+      "schemaVersion": 1,
+      "name": "3-3",
+      "mapId": 28,
+      "level": 3,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10280,
+          "x": 677,
+          "y": 593
+        },
+        {
+          "id": 10281,
+          "x": 1667,
+          "y": 692
+        },
+        {
+          "id": 10282,
+          "x": 2897,
+          "y": 690
+        },
+        {
+          "id": 10283,
+          "x": 1018,
+          "y": 2599
+        },
+        {
+          "id": 10284,
+          "x": 2268,
+          "y": 2907
+        },
+        {
+          "id": 10285,
+          "x": 3348,
+          "y": 2636
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-3-3-island-0",
+          "url": "/map/isl-10280.webp",
+          "islandId": 10280,
+          "x": 677,
+          "y": 593,
+          "scale": 0.805,
+          "rotation": 148,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-3-island-1",
+          "url": "/map/isl-10281.webp",
+          "islandId": 10281,
+          "x": 1667,
+          "y": 692,
+          "scale": 0.655,
+          "rotation": 195,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-3-island-2",
+          "url": "/map/isl-10282.webp",
+          "islandId": 10282,
+          "x": 2897,
+          "y": 690,
+          "scale": 0.88,
+          "rotation": 242,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-3-island-3",
+          "url": "/map/isl-10283.webp",
+          "islandId": 10283,
+          "x": 1018,
+          "y": 2599,
+          "scale": 0.73,
+          "rotation": 289,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-3-island-4",
+          "url": "/map/isl-10284.webp",
+          "islandId": 10284,
+          "x": 2268,
+          "y": 2907,
+          "scale": 0.58,
+          "rotation": 336,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-3-island-5",
+          "url": "/map/isl-10285.webp",
+          "islandId": 10285,
+          "x": 3348,
+          "y": 2636,
+          "scale": 0.805,
+          "rotation": 23,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "3-4": {
+      "schemaVersion": 1,
+      "name": "3-4",
+      "mapId": 29,
+      "level": 3,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10290,
+          "x": 1894,
+          "y": 660
+        },
+        {
+          "id": 10291,
+          "x": 3124,
+          "y": 658
+        },
+        {
+          "id": 10292,
+          "x": 844,
+          "y": 2567
+        },
+        {
+          "id": 10293,
+          "x": 2094,
+          "y": 2875
+        },
+        {
+          "id": 10294,
+          "x": 3174,
+          "y": 2604
+        },
+        {
+          "id": 10295,
+          "x": 2145,
+          "y": 1762
+        },
+        {
+          "id": 10296,
+          "x": 675,
+          "y": 901
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-3-4-island-0",
+          "url": "/map/isl-10290.webp",
+          "islandId": 10290,
+          "x": 1894,
+          "y": 660,
+          "scale": 0.88,
+          "rotation": 179,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-4-island-1",
+          "url": "/map/isl-10291.webp",
+          "islandId": 10291,
+          "x": 3124,
+          "y": 658,
+          "scale": 0.73,
+          "rotation": 226,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-4-island-2",
+          "url": "/map/isl-10292.webp",
+          "islandId": 10292,
+          "x": 844,
+          "y": 2567,
+          "scale": 0.58,
+          "rotation": 273,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-4-island-3",
+          "url": "/map/isl-10293.webp",
+          "islandId": 10293,
+          "x": 2094,
+          "y": 2875,
+          "scale": 0.805,
+          "rotation": 320,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-4-island-4",
+          "url": "/map/isl-10294.webp",
+          "islandId": 10294,
+          "x": 3174,
+          "y": 2604,
+          "scale": 0.655,
+          "rotation": 7,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-4-island-5",
+          "url": "/map/isl-10295.webp",
+          "islandId": 10295,
+          "x": 2145,
+          "y": 1762,
+          "scale": 0.88,
+          "rotation": 54,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-3-4-island-6",
+          "url": "/map/isl-10296.webp",
+          "islandId": 10296,
+          "x": 675,
+          "y": 901,
+          "scale": 0.73,
+          "rotation": 101,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "4-2": {
+      "schemaVersion": 1,
+      "name": "4-2",
+      "mapId": 30,
+      "level": 4,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10300,
+          "x": 2950,
+          "y": 626
+        },
+        {
+          "id": 10301,
+          "x": 670,
+          "y": 2535
+        },
+        {
+          "id": 10302,
+          "x": 2321,
+          "y": 2843
+        },
+        {
+          "id": 10303,
+          "x": 3401,
+          "y": 2572
+        },
+        {
+          "id": 10304,
+          "x": 1971,
+          "y": 1730
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-4-2-island-0",
+          "url": "/map/isl-10300.webp",
+          "islandId": 10300,
+          "x": 2950,
+          "y": 626,
+          "scale": 0.58,
+          "rotation": 210,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-2-island-1",
+          "url": "/map/isl-10301.webp",
+          "islandId": 10301,
+          "x": 670,
+          "y": 2535,
+          "scale": 0.805,
+          "rotation": 257,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-2-island-2",
+          "url": "/map/isl-10302.webp",
+          "islandId": 10302,
+          "x": 2321,
+          "y": 2843,
+          "scale": 0.655,
+          "rotation": 304,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-2-island-3",
+          "url": "/map/isl-10303.webp",
+          "islandId": 10303,
+          "x": 3401,
+          "y": 2572,
+          "scale": 0.88,
+          "rotation": 351,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-2-island-4",
+          "url": "/map/isl-10304.webp",
+          "islandId": 10304,
+          "x": 1971,
+          "y": 1730,
+          "scale": 0.73,
+          "rotation": 38,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "4-3": {
+      "schemaVersion": 1,
+      "name": "4-3",
+      "mapId": 31,
+      "level": 4,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10310,
+          "x": 897,
+          "y": 2503
+        },
+        {
+          "id": 10311,
+          "x": 2147,
+          "y": 2811
+        },
+        {
+          "id": 10312,
+          "x": 3227,
+          "y": 2540
+        },
+        {
+          "id": 10313,
+          "x": 2198,
+          "y": 1698
+        },
+        {
+          "id": 10314,
+          "x": 728,
+          "y": 837
+        },
+        {
+          "id": 10315,
+          "x": 1718,
+          "y": 515
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-4-3-island-0",
+          "url": "/map/isl-10310.webp",
+          "islandId": 10310,
+          "x": 897,
+          "y": 2503,
+          "scale": 0.655,
+          "rotation": 241,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-3-island-1",
+          "url": "/map/isl-10311.webp",
+          "islandId": 10311,
+          "x": 2147,
+          "y": 2811,
+          "scale": 0.88,
+          "rotation": 288,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-3-island-2",
+          "url": "/map/isl-10312.webp",
+          "islandId": 10312,
+          "x": 3227,
+          "y": 2540,
+          "scale": 0.73,
+          "rotation": 335,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-3-island-3",
+          "url": "/map/isl-10313.webp",
+          "islandId": 10313,
+          "x": 2198,
+          "y": 1698,
+          "scale": 0.58,
+          "rotation": 22,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-3-island-4",
+          "url": "/map/isl-10314.webp",
+          "islandId": 10314,
+          "x": 728,
+          "y": 837,
+          "scale": 0.805,
+          "rotation": 69,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-3-island-5",
+          "url": "/map/isl-10315.webp",
+          "islandId": 10315,
+          "x": 1718,
+          "y": 515,
+          "scale": 0.655,
+          "rotation": 116,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "4-4": {
+      "schemaVersion": 1,
+      "name": "4-4",
+      "mapId": 32,
+      "level": 4,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10320,
+          "x": 2374,
+          "y": 3200
+        },
+        {
+          "id": 10321,
+          "x": 3454,
+          "y": 2508
+        },
+        {
+          "id": 10322,
+          "x": 2024,
+          "y": 1666
+        },
+        {
+          "id": 10323,
+          "x": 554,
+          "y": 805
+        },
+        {
+          "id": 10324,
+          "x": 1544,
+          "y": 483
+        },
+        {
+          "id": 10325,
+          "x": 3175,
+          "y": 902
+        },
+        {
+          "id": 10326,
+          "x": 895,
+          "y": 2390
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-4-4-island-0",
+          "url": "/map/isl-10320.webp",
+          "islandId": 10320,
+          "x": 2374,
+          "y": 3200,
+          "scale": 0.73,
+          "rotation": 272,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-4-island-1",
+          "url": "/map/isl-10321.webp",
+          "islandId": 10321,
+          "x": 3454,
+          "y": 2508,
+          "scale": 0.58,
+          "rotation": 319,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-4-island-2",
+          "url": "/map/isl-10322.webp",
+          "islandId": 10322,
+          "x": 2024,
+          "y": 1666,
+          "scale": 0.805,
+          "rotation": 6,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-4-island-3",
+          "url": "/map/isl-10323.webp",
+          "islandId": 10323,
+          "x": 554,
+          "y": 805,
+          "scale": 0.655,
+          "rotation": 53,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-4-island-4",
+          "url": "/map/isl-10324.webp",
+          "islandId": 10324,
+          "x": 1544,
+          "y": 483,
+          "scale": 0.88,
+          "rotation": 100,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-4-island-5",
+          "url": "/map/isl-10325.webp",
+          "islandId": 10325,
+          "x": 3175,
+          "y": 902,
+          "scale": 0.73,
+          "rotation": 147,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-4-4-island-6",
+          "url": "/map/isl-10326.webp",
+          "islandId": 10326,
+          "x": 895,
+          "y": 2390,
+          "scale": 0.58,
+          "rotation": 194,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "5-2": {
+      "schemaVersion": 1,
+      "name": "5-2",
+      "mapId": 33,
+      "level": 5,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10330,
+          "x": 3280,
+          "y": 2476
+        },
+        {
+          "id": 10331,
+          "x": 1850,
+          "y": 2055
+        },
+        {
+          "id": 10332,
+          "x": 781,
+          "y": 773
+        },
+        {
+          "id": 10333,
+          "x": 1771,
+          "y": 451
+        },
+        {
+          "id": 10334,
+          "x": 3001,
+          "y": 870
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-5-2-island-0",
+          "url": "/map/isl-10330.webp",
+          "islandId": 10330,
+          "x": 3280,
+          "y": 2476,
+          "scale": 0.805,
+          "rotation": 303,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-2-island-1",
+          "url": "/map/isl-10331.webp",
+          "islandId": 10331,
+          "x": 1850,
+          "y": 2055,
+          "scale": 0.655,
+          "rotation": 350,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-2-island-2",
+          "url": "/map/isl-10332.webp",
+          "islandId": 10332,
+          "x": 781,
+          "y": 773,
+          "scale": 0.88,
+          "rotation": 37,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-2-island-3",
+          "url": "/map/isl-10333.webp",
+          "islandId": 10333,
+          "x": 1771,
+          "y": 451,
+          "scale": 0.73,
+          "rotation": 84,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-2-island-4",
+          "url": "/map/isl-10334.webp",
+          "islandId": 10334,
+          "x": 3001,
+          "y": 870,
+          "scale": 0.58,
+          "rotation": 131,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "5-3": {
+      "schemaVersion": 1,
+      "name": "5-3",
+      "mapId": 34,
+      "level": 5,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10340,
+          "x": 2077,
+          "y": 2023
+        },
+        {
+          "id": 10341,
+          "x": 607,
+          "y": 741
+        },
+        {
+          "id": 10342,
+          "x": 1597,
+          "y": 840
+        },
+        {
+          "id": 10343,
+          "x": 3228,
+          "y": 838
+        },
+        {
+          "id": 10344,
+          "x": 948,
+          "y": 2326
+        },
+        {
+          "id": 10345,
+          "x": 2198,
+          "y": 3055
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-5-3-island-0",
+          "url": "/map/isl-10340.webp",
+          "islandId": 10340,
+          "x": 2077,
+          "y": 2023,
+          "scale": 0.88,
+          "rotation": 334,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-3-island-1",
+          "url": "/map/isl-10341.webp",
+          "islandId": 10341,
+          "x": 607,
+          "y": 741,
+          "scale": 0.73,
+          "rotation": 21,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-3-island-2",
+          "url": "/map/isl-10342.webp",
+          "islandId": 10342,
+          "x": 1597,
+          "y": 840,
+          "scale": 0.58,
+          "rotation": 68,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-3-island-3",
+          "url": "/map/isl-10343.webp",
+          "islandId": 10343,
+          "x": 3228,
+          "y": 838,
+          "scale": 0.805,
+          "rotation": 115,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-3-island-4",
+          "url": "/map/isl-10344.webp",
+          "islandId": 10344,
+          "x": 948,
+          "y": 2326,
+          "scale": 0.655,
+          "rotation": 162,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-3-island-5",
+          "url": "/map/isl-10345.webp",
+          "islandId": 10345,
+          "x": 2198,
+          "y": 3055,
+          "scale": 0.88,
+          "rotation": 209,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "5-4": {
+      "schemaVersion": 1,
+      "name": "5-4",
+      "mapId": 35,
+      "level": 5,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10350,
+          "x": 834,
+          "y": 709
+        },
+        {
+          "id": 10351,
+          "x": 1824,
+          "y": 808
+        },
+        {
+          "id": 10352,
+          "x": 3054,
+          "y": 806
+        },
+        {
+          "id": 10353,
+          "x": 774,
+          "y": 2294
+        },
+        {
+          "id": 10354,
+          "x": 2024,
+          "y": 3023
+        },
+        {
+          "id": 10355,
+          "x": 3505,
+          "y": 2331
+        },
+        {
+          "id": 10356,
+          "x": 2075,
+          "y": 1910
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-5-4-island-0",
+          "url": "/map/isl-10350.webp",
+          "islandId": 10350,
+          "x": 834,
+          "y": 709,
+          "scale": 0.58,
+          "rotation": 5,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-4-island-1",
+          "url": "/map/isl-10351.webp",
+          "islandId": 10351,
+          "x": 1824,
+          "y": 808,
+          "scale": 0.805,
+          "rotation": 52,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-4-island-2",
+          "url": "/map/isl-10352.webp",
+          "islandId": 10352,
+          "x": 3054,
+          "y": 806,
+          "scale": 0.655,
+          "rotation": 99,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-4-island-3",
+          "url": "/map/isl-10353.webp",
+          "islandId": 10353,
+          "x": 774,
+          "y": 2294,
+          "scale": 0.88,
+          "rotation": 146,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-4-island-4",
+          "url": "/map/isl-10354.webp",
+          "islandId": 10354,
+          "x": 2024,
+          "y": 3023,
+          "scale": 0.73,
+          "rotation": 193,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-4-island-5",
+          "url": "/map/isl-10355.webp",
+          "islandId": 10355,
+          "x": 3505,
+          "y": 2331,
+          "scale": 0.58,
+          "rotation": 240,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-5-4-island-6",
+          "url": "/map/isl-10356.webp",
+          "islandId": 10356,
+          "x": 2075,
+          "y": 1910,
+          "scale": 0.805,
+          "rotation": 287,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "6-2": {
+      "schemaVersion": 1,
+      "name": "6-2",
+      "mapId": 36,
+      "level": 6,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10360,
+          "x": 1650,
+          "y": 776
+        },
+        {
+          "id": 10361,
+          "x": 2880,
+          "y": 774
+        },
+        {
+          "id": 10362,
+          "x": 1001,
+          "y": 2683
+        },
+        {
+          "id": 10363,
+          "x": 2251,
+          "y": 2991
+        },
+        {
+          "id": 10364,
+          "x": 3331,
+          "y": 2299
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-6-2-island-0",
+          "url": "/map/isl-10360.webp",
+          "islandId": 10360,
+          "x": 1650,
+          "y": 776,
+          "scale": 0.655,
+          "rotation": 36,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-2-island-1",
+          "url": "/map/isl-10361.webp",
+          "islandId": 10361,
+          "x": 2880,
+          "y": 774,
+          "scale": 0.88,
+          "rotation": 83,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-2-island-2",
+          "url": "/map/isl-10362.webp",
+          "islandId": 10362,
+          "x": 1001,
+          "y": 2683,
+          "scale": 0.73,
+          "rotation": 130,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-2-island-3",
+          "url": "/map/isl-10363.webp",
+          "islandId": 10363,
+          "x": 2251,
+          "y": 2991,
+          "scale": 0.58,
+          "rotation": 177,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-2-island-4",
+          "url": "/map/isl-10364.webp",
+          "islandId": 10364,
+          "x": 3331,
+          "y": 2299,
+          "scale": 0.805,
+          "rotation": 224,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "6-3": {
+      "schemaVersion": 1,
+      "name": "6-3",
+      "mapId": 37,
+      "level": 6,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10370,
+          "x": 3107,
+          "y": 742
+        },
+        {
+          "id": 10371,
+          "x": 827,
+          "y": 2651
+        },
+        {
+          "id": 10372,
+          "x": 2077,
+          "y": 2959
+        },
+        {
+          "id": 10373,
+          "x": 3558,
+          "y": 2688
+        },
+        {
+          "id": 10374,
+          "x": 2128,
+          "y": 1846
+        },
+        {
+          "id": 10375,
+          "x": 658,
+          "y": 564
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-6-3-island-0",
+          "url": "/map/isl-10370.webp",
+          "islandId": 10370,
+          "x": 3107,
+          "y": 742,
+          "scale": 0.73,
+          "rotation": 67,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-3-island-1",
+          "url": "/map/isl-10371.webp",
+          "islandId": 10371,
+          "x": 827,
+          "y": 2651,
+          "scale": 0.58,
+          "rotation": 114,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-3-island-2",
+          "url": "/map/isl-10372.webp",
+          "islandId": 10372,
+          "x": 2077,
+          "y": 2959,
+          "scale": 0.805,
+          "rotation": 161,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-3-island-3",
+          "url": "/map/isl-10373.webp",
+          "islandId": 10373,
+          "x": 3558,
+          "y": 2688,
+          "scale": 0.655,
+          "rotation": 208,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-3-island-4",
+          "url": "/map/isl-10374.webp",
+          "islandId": 10374,
+          "x": 2128,
+          "y": 1846,
+          "scale": 0.88,
+          "rotation": 255,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-3-island-5",
+          "url": "/map/isl-10375.webp",
+          "islandId": 10375,
+          "x": 658,
+          "y": 564,
+          "scale": 0.73,
+          "rotation": 302,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "6-4": {
+      "schemaVersion": 1,
+      "name": "6-4",
+      "mapId": 38,
+      "level": 6,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10380,
+          "x": 1054,
+          "y": 2619
+        },
+        {
+          "id": 10381,
+          "x": 2304,
+          "y": 2927
+        },
+        {
+          "id": 10382,
+          "x": 3384,
+          "y": 2656
+        },
+        {
+          "id": 10383,
+          "x": 1954,
+          "y": 1814
+        },
+        {
+          "id": 10384,
+          "x": 484,
+          "y": 953
+        },
+        {
+          "id": 10385,
+          "x": 1875,
+          "y": 631
+        },
+        {
+          "id": 10386,
+          "x": 3105,
+          "y": 629
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-6-4-island-0",
+          "url": "/map/isl-10380.webp",
+          "islandId": 10380,
+          "x": 1054,
+          "y": 2619,
+          "scale": 0.805,
+          "rotation": 98,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-4-island-1",
+          "url": "/map/isl-10381.webp",
+          "islandId": 10381,
+          "x": 2304,
+          "y": 2927,
+          "scale": 0.655,
+          "rotation": 145,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-4-island-2",
+          "url": "/map/isl-10382.webp",
+          "islandId": 10382,
+          "x": 3384,
+          "y": 2656,
+          "scale": 0.88,
+          "rotation": 192,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-4-island-3",
+          "url": "/map/isl-10383.webp",
+          "islandId": 10383,
+          "x": 1954,
+          "y": 1814,
+          "scale": 0.73,
+          "rotation": 239,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-4-island-4",
+          "url": "/map/isl-10384.webp",
+          "islandId": 10384,
+          "x": 484,
+          "y": 953,
+          "scale": 0.58,
+          "rotation": 286,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-4-island-5",
+          "url": "/map/isl-10385.webp",
+          "islandId": 10385,
+          "x": 1875,
+          "y": 631,
+          "scale": 0.805,
+          "rotation": 333,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-6-4-island-6",
+          "url": "/map/isl-10386.webp",
+          "islandId": 10386,
+          "x": 3105,
+          "y": 629,
+          "scale": 0.655,
+          "rotation": 20,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "7-2": {
+      "schemaVersion": 1,
+      "name": "7-2",
+      "mapId": 39,
+      "level": 7,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10390,
+          "x": 2130,
+          "y": 2895
+        },
+        {
+          "id": 10391,
+          "x": 3210,
+          "y": 2624
+        },
+        {
+          "id": 10392,
+          "x": 2181,
+          "y": 1782
+        },
+        {
+          "id": 10393,
+          "x": 711,
+          "y": 921
+        },
+        {
+          "id": 10394,
+          "x": 1701,
+          "y": 599
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-7-2-island-0",
+          "url": "/map/isl-10390.webp",
+          "islandId": 10390,
+          "x": 2130,
+          "y": 2895,
+          "scale": 0.88,
+          "rotation": 129,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-2-island-1",
+          "url": "/map/isl-10391.webp",
+          "islandId": 10391,
+          "x": 3210,
+          "y": 2624,
+          "scale": 0.73,
+          "rotation": 176,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-2-island-2",
+          "url": "/map/isl-10392.webp",
+          "islandId": 10392,
+          "x": 2181,
+          "y": 1782,
+          "scale": 0.58,
+          "rotation": 223,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-2-island-3",
+          "url": "/map/isl-10393.webp",
+          "islandId": 10393,
+          "x": 711,
+          "y": 921,
+          "scale": 0.805,
+          "rotation": 270,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-2-island-4",
+          "url": "/map/isl-10394.webp",
+          "islandId": 10394,
+          "x": 1701,
+          "y": 599,
+          "scale": 0.655,
+          "rotation": 317,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "7-3": {
+      "schemaVersion": 1,
+      "name": "7-3",
+      "mapId": 40,
+      "level": 7,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10400,
+          "x": 3437,
+          "y": 2592
+        },
+        {
+          "id": 10401,
+          "x": 2007,
+          "y": 1750
+        },
+        {
+          "id": 10402,
+          "x": 537,
+          "y": 889
+        },
+        {
+          "id": 10403,
+          "x": 1928,
+          "y": 567
+        },
+        {
+          "id": 10404,
+          "x": 3158,
+          "y": 986
+        },
+        {
+          "id": 10405,
+          "x": 878,
+          "y": 2474
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-7-3-island-0",
+          "url": "/map/isl-10400.webp",
+          "islandId": 10400,
+          "x": 3437,
+          "y": 2592,
+          "scale": 0.58,
+          "rotation": 160,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-3-island-1",
+          "url": "/map/isl-10401.webp",
+          "islandId": 10401,
+          "x": 2007,
+          "y": 1750,
+          "scale": 0.805,
+          "rotation": 207,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-3-island-2",
+          "url": "/map/isl-10402.webp",
+          "islandId": 10402,
+          "x": 537,
+          "y": 889,
+          "scale": 0.655,
+          "rotation": 254,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-3-island-3",
+          "url": "/map/isl-10403.webp",
+          "islandId": 10403,
+          "x": 1928,
+          "y": 567,
+          "scale": 0.88,
+          "rotation": 301,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-3-island-4",
+          "url": "/map/isl-10404.webp",
+          "islandId": 10404,
+          "x": 3158,
+          "y": 986,
+          "scale": 0.73,
+          "rotation": 348,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-3-island-5",
+          "url": "/map/isl-10405.webp",
+          "islandId": 10405,
+          "x": 878,
+          "y": 2474,
+          "scale": 0.58,
+          "rotation": 35,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "7-4": {
+      "schemaVersion": 1,
+      "name": "7-4",
+      "mapId": 41,
+      "level": 7,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10410,
+          "x": 1833,
+          "y": 1718
+        },
+        {
+          "id": 10411,
+          "x": 764,
+          "y": 857
+        },
+        {
+          "id": 10412,
+          "x": 1754,
+          "y": 535
+        },
+        {
+          "id": 10413,
+          "x": 2984,
+          "y": 954
+        },
+        {
+          "id": 10414,
+          "x": 704,
+          "y": 2442
+        },
+        {
+          "id": 10415,
+          "x": 2355,
+          "y": 3171
+        },
+        {
+          "id": 10416,
+          "x": 3435,
+          "y": 2479
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-7-4-island-0",
+          "url": "/map/isl-10410.webp",
+          "islandId": 10410,
+          "x": 1833,
+          "y": 1718,
+          "scale": 0.655,
+          "rotation": 191,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-4-island-1",
+          "url": "/map/isl-10411.webp",
+          "islandId": 10411,
+          "x": 764,
+          "y": 857,
+          "scale": 0.88,
+          "rotation": 238,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-4-island-2",
+          "url": "/map/isl-10412.webp",
+          "islandId": 10412,
+          "x": 1754,
+          "y": 535,
+          "scale": 0.73,
+          "rotation": 285,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-4-island-3",
+          "url": "/map/isl-10413.webp",
+          "islandId": 10413,
+          "x": 2984,
+          "y": 954,
+          "scale": 0.58,
+          "rotation": 332,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-4-island-4",
+          "url": "/map/isl-10414.webp",
+          "islandId": 10414,
+          "x": 704,
+          "y": 2442,
+          "scale": 0.805,
+          "rotation": 19,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-4-island-5",
+          "url": "/map/isl-10415.webp",
+          "islandId": 10415,
+          "x": 2355,
+          "y": 3171,
+          "scale": 0.655,
+          "rotation": 66,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-7-4-island-6",
+          "url": "/map/isl-10416.webp",
+          "islandId": 10416,
+          "x": 3435,
+          "y": 2479,
+          "scale": 0.88,
+          "rotation": 113,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "9-2": {
+      "schemaVersion": 1,
+      "name": "9-2",
+      "mapId": 42,
+      "level": 9,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10420,
+          "x": 590,
+          "y": 825
+        },
+        {
+          "id": 10421,
+          "x": 1580,
+          "y": 503
+        },
+        {
+          "id": 10422,
+          "x": 3211,
+          "y": 922
+        },
+        {
+          "id": 10423,
+          "x": 931,
+          "y": 2410
+        },
+        {
+          "id": 10424,
+          "x": 2181,
+          "y": 3139
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-9-2-island-0",
+          "url": "/map/isl-10420.webp",
+          "islandId": 10420,
+          "x": 590,
+          "y": 825,
+          "scale": 0.73,
+          "rotation": 222,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-2-island-1",
+          "url": "/map/isl-10421.webp",
+          "islandId": 10421,
+          "x": 1580,
+          "y": 503,
+          "scale": 0.58,
+          "rotation": 269,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-2-island-2",
+          "url": "/map/isl-10422.webp",
+          "islandId": 10422,
+          "x": 3211,
+          "y": 922,
+          "scale": 0.805,
+          "rotation": 316,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-2-island-3",
+          "url": "/map/isl-10423.webp",
+          "islandId": 10423,
+          "x": 931,
+          "y": 2410,
+          "scale": 0.655,
+          "rotation": 3,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-9-2-island-4",
+          "url": "/map/isl-10424.webp",
+          "islandId": 10424,
+          "x": 2181,
+          "y": 3139,
+          "scale": 0.88,
+          "rotation": 50,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "8-2": {
+      "schemaVersion": 1,
+      "name": "8-2",
+      "mapId": 43,
+      "level": 8,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10430,
+          "x": 1807,
+          "y": 471
+        },
+        {
+          "id": 10431,
+          "x": 3037,
+          "y": 890
+        },
+        {
+          "id": 10432,
+          "x": 757,
+          "y": 2378
+        },
+        {
+          "id": 10433,
+          "x": 2007,
+          "y": 3107
+        },
+        {
+          "id": 10434,
+          "x": 3488,
+          "y": 2415
+        },
+        {
+          "id": 10435,
+          "x": 2058,
+          "y": 1994
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-8-2-island-0",
+          "url": "/map/isl-10430.webp",
+          "islandId": 10430,
+          "x": 1807,
+          "y": 471,
+          "scale": 0.805,
+          "rotation": 253,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-2-island-1",
+          "url": "/map/isl-10431.webp",
+          "islandId": 10431,
+          "x": 3037,
+          "y": 890,
+          "scale": 0.655,
+          "rotation": 300,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-2-island-2",
+          "url": "/map/isl-10432.webp",
+          "islandId": 10432,
+          "x": 757,
+          "y": 2378,
+          "scale": 0.88,
+          "rotation": 347,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-2-island-3",
+          "url": "/map/isl-10433.webp",
+          "islandId": 10433,
+          "x": 2007,
+          "y": 3107,
+          "scale": 0.73,
+          "rotation": 34,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-2-island-4",
+          "url": "/map/isl-10434.webp",
+          "islandId": 10434,
+          "x": 3488,
+          "y": 2415,
+          "scale": 0.58,
+          "rotation": 81,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-8-2-island-5",
+          "url": "/map/isl-10435.webp",
+          "islandId": 10435,
+          "x": 2058,
+          "y": 1994,
+          "scale": 0.805,
+          "rotation": 128,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "11-2": {
+      "schemaVersion": 1,
+      "name": "11-2",
+      "mapId": 44,
+      "level": 11,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10440,
+          "x": 2863,
+          "y": 858
+        },
+        {
+          "id": 10441,
+          "x": 984,
+          "y": 2346
+        },
+        {
+          "id": 10442,
+          "x": 2234,
+          "y": 3075
+        },
+        {
+          "id": 10443,
+          "x": 3314,
+          "y": 2383
+        },
+        {
+          "id": 10444,
+          "x": 1884,
+          "y": 1962
+        },
+        {
+          "id": 10445,
+          "x": 815,
+          "y": 680
+        },
+        {
+          "id": 10446,
+          "x": 1805,
+          "y": 779
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-11-2-island-0",
+          "url": "/map/isl-10440.webp",
+          "islandId": 10440,
+          "x": 2863,
+          "y": 858,
+          "scale": 0.88,
+          "rotation": 284,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-2-island-1",
+          "url": "/map/isl-10441.webp",
+          "islandId": 10441,
+          "x": 984,
+          "y": 2346,
+          "scale": 0.73,
+          "rotation": 331,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-2-island-2",
+          "url": "/map/isl-10442.webp",
+          "islandId": 10442,
+          "x": 2234,
+          "y": 3075,
+          "scale": 0.58,
+          "rotation": 18,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-2-island-3",
+          "url": "/map/isl-10443.webp",
+          "islandId": 10443,
+          "x": 3314,
+          "y": 2383,
+          "scale": 0.805,
+          "rotation": 65,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-2-island-4",
+          "url": "/map/isl-10444.webp",
+          "islandId": 10444,
+          "x": 1884,
+          "y": 1962,
+          "scale": 0.655,
+          "rotation": 112,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-2-island-5",
+          "url": "/map/isl-10445.webp",
+          "islandId": 10445,
+          "x": 815,
+          "y": 680,
+          "scale": 0.88,
+          "rotation": 159,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-11-2-island-6",
+          "url": "/map/isl-10446.webp",
+          "islandId": 10446,
+          "x": 1805,
+          "y": 779,
+          "scale": 0.73,
+          "rotation": 206,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "10-2": {
+      "schemaVersion": 1,
+      "name": "10-2",
+      "mapId": 45,
+      "level": 10,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10450,
+          "x": 810,
+          "y": 2314
+        },
+        {
+          "id": 10451,
+          "x": 2060,
+          "y": 3043
+        },
+        {
+          "id": 10452,
+          "x": 3541,
+          "y": 2351
+        },
+        {
+          "id": 10453,
+          "x": 2111,
+          "y": 1930
+        },
+        {
+          "id": 10454,
+          "x": 641,
+          "y": 648
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-10-2-island-0",
+          "url": "/map/isl-10450.webp",
+          "islandId": 10450,
+          "x": 810,
+          "y": 2314,
+          "scale": 0.58,
+          "rotation": 315,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-2-island-1",
+          "url": "/map/isl-10451.webp",
+          "islandId": 10451,
+          "x": 2060,
+          "y": 3043,
+          "scale": 0.805,
+          "rotation": 2,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-2-island-2",
+          "url": "/map/isl-10452.webp",
+          "islandId": 10452,
+          "x": 3541,
+          "y": 2351,
+          "scale": 0.655,
+          "rotation": 49,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-2-island-3",
+          "url": "/map/isl-10453.webp",
+          "islandId": 10453,
+          "x": 2111,
+          "y": 1930,
+          "scale": 0.88,
+          "rotation": 96,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-10-2-island-4",
+          "url": "/map/isl-10454.webp",
+          "islandId": 10454,
+          "x": 641,
+          "y": 648,
+          "scale": 0.73,
+          "rotation": 143,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "13-2": {
+      "schemaVersion": 1,
+      "name": "13-2",
+      "mapId": 46,
+      "level": 13,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10460,
+          "x": 2287,
+          "y": 3011
+        },
+        {
+          "id": 10461,
+          "x": 3367,
+          "y": 2319
+        },
+        {
+          "id": 10462,
+          "x": 1937,
+          "y": 1898
+        },
+        {
+          "id": 10463,
+          "x": 467,
+          "y": 616
+        },
+        {
+          "id": 10464,
+          "x": 1858,
+          "y": 715
+        },
+        {
+          "id": 10465,
+          "x": 3088,
+          "y": 713
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-13-2-island-0",
+          "url": "/map/isl-10460.webp",
+          "islandId": 10460,
+          "x": 2287,
+          "y": 3011,
+          "scale": 0.655,
+          "rotation": 346,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-2-island-1",
+          "url": "/map/isl-10461.webp",
+          "islandId": 10461,
+          "x": 3367,
+          "y": 2319,
+          "scale": 0.88,
+          "rotation": 33,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-2-island-2",
+          "url": "/map/isl-10462.webp",
+          "islandId": 10462,
+          "x": 1937,
+          "y": 1898,
+          "scale": 0.73,
+          "rotation": 80,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-2-island-3",
+          "url": "/map/isl-10463.webp",
+          "islandId": 10463,
+          "x": 467,
+          "y": 616,
+          "scale": 0.58,
+          "rotation": 127,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-2-island-4",
+          "url": "/map/isl-10464.webp",
+          "islandId": 10464,
+          "x": 1858,
+          "y": 715,
+          "scale": 0.805,
+          "rotation": 174,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-13-2-island-5",
+          "url": "/map/isl-10465.webp",
+          "islandId": 10465,
+          "x": 3088,
+          "y": 713,
+          "scale": 0.655,
+          "rotation": 221,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "12-2": {
+      "schemaVersion": 1,
+      "name": "12-2",
+      "mapId": 47,
+      "level": 12,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10470,
+          "x": 3193,
+          "y": 2708
+        },
+        {
+          "id": 10471,
+          "x": 2164,
+          "y": 1866
+        },
+        {
+          "id": 10472,
+          "x": 694,
+          "y": 584
+        },
+        {
+          "id": 10473,
+          "x": 1684,
+          "y": 683
+        },
+        {
+          "id": 10474,
+          "x": 2914,
+          "y": 681
+        },
+        {
+          "id": 10475,
+          "x": 1035,
+          "y": 2590
+        },
+        {
+          "id": 10476,
+          "x": 2285,
+          "y": 2898
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-12-2-island-0",
+          "url": "/map/isl-10470.webp",
+          "islandId": 10470,
+          "x": 3193,
+          "y": 2708,
+          "scale": 0.73,
+          "rotation": 17,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-2-island-1",
+          "url": "/map/isl-10471.webp",
+          "islandId": 10471,
+          "x": 2164,
+          "y": 1866,
+          "scale": 0.58,
+          "rotation": 64,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-2-island-2",
+          "url": "/map/isl-10472.webp",
+          "islandId": 10472,
+          "x": 694,
+          "y": 584,
+          "scale": 0.805,
+          "rotation": 111,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-2-island-3",
+          "url": "/map/isl-10473.webp",
+          "islandId": 10473,
+          "x": 1684,
+          "y": 683,
+          "scale": 0.655,
+          "rotation": 158,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-2-island-4",
+          "url": "/map/isl-10474.webp",
+          "islandId": 10474,
+          "x": 2914,
+          "y": 681,
+          "scale": 0.88,
+          "rotation": 205,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-2-island-5",
+          "url": "/map/isl-10475.webp",
+          "islandId": 10475,
+          "x": 1035,
+          "y": 2590,
+          "scale": 0.73,
+          "rotation": 252,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-12-2-island-6",
+          "url": "/map/isl-10476.webp",
+          "islandId": 10476,
+          "x": 2285,
+          "y": 2898,
+          "scale": 0.58,
+          "rotation": 299,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "15-2": {
+      "schemaVersion": 1,
+      "name": "15-2",
+      "mapId": 48,
+      "level": 15,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10480,
+          "x": 1990,
+          "y": 1834
+        },
+        {
+          "id": 10481,
+          "x": 520,
+          "y": 552
+        },
+        {
+          "id": 10482,
+          "x": 1911,
+          "y": 651
+        },
+        {
+          "id": 10483,
+          "x": 3141,
+          "y": 649
+        },
+        {
+          "id": 10484,
+          "x": 861,
+          "y": 2558
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-15-2-island-0",
+          "url": "/map/isl-10480.webp",
+          "islandId": 10480,
+          "x": 1990,
+          "y": 1834,
+          "scale": 0.805,
+          "rotation": 48,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-2-island-1",
+          "url": "/map/isl-10481.webp",
+          "islandId": 10481,
+          "x": 520,
+          "y": 552,
+          "scale": 0.655,
+          "rotation": 95,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-2-island-2",
+          "url": "/map/isl-10482.webp",
+          "islandId": 10482,
+          "x": 1911,
+          "y": 651,
+          "scale": 0.88,
+          "rotation": 142,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-2-island-3",
+          "url": "/map/isl-10483.webp",
+          "islandId": 10483,
+          "x": 3141,
+          "y": 649,
+          "scale": 0.73,
+          "rotation": 189,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-15-2-island-4",
+          "url": "/map/isl-10484.webp",
+          "islandId": 10484,
+          "x": 861,
+          "y": 2558,
+          "scale": 0.58,
+          "rotation": 236,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "14-2": {
+      "schemaVersion": 1,
+      "name": "14-2",
+      "mapId": 49,
+      "level": 14,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": 0,
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10490,
+          "x": 747,
+          "y": 941
+        },
+        {
+          "id": 10491,
+          "x": 1737,
+          "y": 619
+        },
+        {
+          "id": 10492,
+          "x": 2967,
+          "y": 617
+        },
+        {
+          "id": 10493,
+          "x": 687,
+          "y": 2526
+        },
+        {
+          "id": 10494,
+          "x": 2338,
+          "y": 2834
+        },
+        {
+          "id": 10495,
+          "x": 3418,
+          "y": 2563
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-14-2-island-0",
+          "url": "/map/isl-10490.webp",
+          "islandId": 10490,
+          "x": 747,
+          "y": 941,
+          "scale": 0.88,
+          "rotation": 79,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-2-island-1",
+          "url": "/map/isl-10491.webp",
+          "islandId": 10491,
+          "x": 1737,
+          "y": 619,
+          "scale": 0.73,
+          "rotation": 126,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-2-island-2",
+          "url": "/map/isl-10492.webp",
+          "islandId": 10492,
+          "x": 2967,
+          "y": 617,
+          "scale": 0.58,
+          "rotation": 173,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-2-island-3",
+          "url": "/map/isl-10493.webp",
+          "islandId": 10493,
+          "x": 687,
+          "y": 2526,
+          "scale": 0.805,
+          "rotation": 220,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-2-island-4",
+          "url": "/map/isl-10494.webp",
+          "islandId": 10494,
+          "x": 2338,
+          "y": 2834,
+          "scale": 0.655,
+          "rotation": 267,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-14-2-island-5",
+          "url": "/map/isl-10495.webp",
+          "islandId": 10495,
+          "x": 3418,
+          "y": 2563,
+          "scale": 0.88,
+          "rotation": 314,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "18-2": {
+      "schemaVersion": 1,
+      "name": "18-2",
+      "mapId": 50,
+      "level": 18,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": "polar",
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10500,
+          "x": 1563,
+          "y": 587
+        },
+        {
+          "id": 10501,
+          "x": 3194,
+          "y": 1006
+        },
+        {
+          "id": 10502,
+          "x": 914,
+          "y": 2494
+        },
+        {
+          "id": 10503,
+          "x": 2164,
+          "y": 2802
+        },
+        {
+          "id": 10504,
+          "x": 3244,
+          "y": 2531
+        },
+        {
+          "id": 10505,
+          "x": 2215,
+          "y": 1689
+        },
+        {
+          "id": 10506,
+          "x": 745,
+          "y": 828
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-18-2-island-0",
+          "url": "/map/isl-10500.webp",
+          "islandId": 10500,
+          "x": 1563,
+          "y": 587,
+          "scale": 0.58,
+          "rotation": 110,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-2-island-1",
+          "url": "/map/isl-10501.webp",
+          "islandId": 10501,
+          "x": 3194,
+          "y": 1006,
+          "scale": 0.805,
+          "rotation": 157,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-2-island-2",
+          "url": "/map/isl-10502.webp",
+          "islandId": 10502,
+          "x": 914,
+          "y": 2494,
+          "scale": 0.655,
+          "rotation": 204,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-2-island-3",
+          "url": "/map/isl-10503.webp",
+          "islandId": 10503,
+          "x": 2164,
+          "y": 2802,
+          "scale": 0.88,
+          "rotation": 251,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-2-island-4",
+          "url": "/map/isl-10504.webp",
+          "islandId": 10504,
+          "x": 3244,
+          "y": 2531,
+          "scale": 0.73,
+          "rotation": 298,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-2-island-5",
+          "url": "/map/isl-10505.webp",
+          "islandId": 10505,
+          "x": 2215,
+          "y": 1689,
+          "scale": 0.58,
+          "rotation": 345,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-18-2-island-6",
+          "url": "/map/isl-10506.webp",
+          "islandId": 10506,
+          "x": 745,
+          "y": 828,
+          "scale": 0.805,
+          "rotation": 32,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "17-2": {
+      "schemaVersion": 1,
+      "name": "17-2",
+      "mapId": 51,
+      "level": 17,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": "polar",
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10510,
+          "x": 3020,
+          "y": 974
+        },
+        {
+          "id": 10511,
+          "x": 740,
+          "y": 2462
+        },
+        {
+          "id": 10512,
+          "x": 2391,
+          "y": 3191
+        },
+        {
+          "id": 10513,
+          "x": 3471,
+          "y": 2499
+        },
+        {
+          "id": 10514,
+          "x": 2041,
+          "y": 1657
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-17-2-island-0",
+          "url": "/map/isl-10510.webp",
+          "islandId": 10510,
+          "x": 3020,
+          "y": 974,
+          "scale": 0.655,
+          "rotation": 141,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-2-island-1",
+          "url": "/map/isl-10511.webp",
+          "islandId": 10511,
+          "x": 740,
+          "y": 2462,
+          "scale": 0.88,
+          "rotation": 188,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-2-island-2",
+          "url": "/map/isl-10512.webp",
+          "islandId": 10512,
+          "x": 2391,
+          "y": 3191,
+          "scale": 0.73,
+          "rotation": 235,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-2-island-3",
+          "url": "/map/isl-10513.webp",
+          "islandId": 10513,
+          "x": 3471,
+          "y": 2499,
+          "scale": 0.58,
+          "rotation": 282,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-17-2-island-4",
+          "url": "/map/isl-10514.webp",
+          "islandId": 10514,
+          "x": 2041,
+          "y": 1657,
+          "scale": 0.805,
+          "rotation": 329,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    },
+    "19-2": {
+      "schemaVersion": 1,
+      "name": "19-2",
+      "mapId": 52,
+      "level": 19,
+      "pxW": 4096,
+      "pxH": 4096,
+      "water": "polar",
+      "islandDbFile": "islands.json",
+      "islands": [
+        {
+          "id": 10520,
+          "x": 967,
+          "y": 2430
+        },
+        {
+          "id": 10521,
+          "x": 2217,
+          "y": 3159
+        },
+        {
+          "id": 10522,
+          "x": 3297,
+          "y": 2467
+        },
+        {
+          "id": 10523,
+          "x": 1867,
+          "y": 2046
+        },
+        {
+          "id": 10524,
+          "x": 798,
+          "y": 764
+        },
+        {
+          "id": 10525,
+          "x": 1788,
+          "y": 442
+        }
+      ],
+      "editorVisuals": [
+        {
+          "id": "map-19-2-island-0",
+          "url": "/map/isl-10520.webp",
+          "islandId": 10520,
+          "x": 967,
+          "y": 2430,
+          "scale": 0.73,
+          "rotation": 172,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-2-island-1",
+          "url": "/map/isl-10521.webp",
+          "islandId": 10521,
+          "x": 2217,
+          "y": 3159,
+          "scale": 0.58,
+          "rotation": 219,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-2-island-2",
+          "url": "/map/isl-10522.webp",
+          "islandId": 10522,
+          "x": 3297,
+          "y": 2467,
+          "scale": 0.805,
+          "rotation": 266,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-2-island-3",
+          "url": "/map/isl-10523.webp",
+          "islandId": 10523,
+          "x": 1867,
+          "y": 2046,
+          "scale": 0.655,
+          "rotation": 313,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-2-island-4",
+          "url": "/map/isl-10524.webp",
+          "islandId": 10524,
+          "x": 798,
+          "y": 764,
+          "scale": 0.88,
+          "rotation": 0,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        },
+        {
+          "id": "map-19-2-island-5",
+          "url": "/map/isl-10525.webp",
+          "islandId": 10525,
+          "x": 1788,
+          "y": 442,
+          "scale": 0.73,
+          "rotation": 47,
+          "alpha": 1,
+          "width": 640,
+          "height": 476,
+          "kind": "sprite"
+        }
+      ]
+    }
+  }
+}
