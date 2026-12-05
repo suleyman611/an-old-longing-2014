@@ -1,5 +1,6 @@
 import http from "node:http";
 import { WebSocketServer } from "ws";
+import { handleFeatureRequest } from "./features.mjs";
 
 const port = Number(process.env.PORT || 8080);
 const host = "0.0.0.0";
@@ -29,6 +30,8 @@ const server = http.createServer(async (req, res) => {
       maintenance: process.env.MAINTENANCE_MODE === "true"
     }));
   }
+
+  if (await handleFeatureRequest(req, res, url)) return;
 
   if (url.pathname === "/api/session" && req.method === "GET") {
     const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
