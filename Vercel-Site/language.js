@@ -17,7 +17,7 @@
     ['th','ไทย','🇹🇭'],['hr','Hrvatski','🇭🇷'],['sr','Српски','🇷🇸']
   ];
   const SUPPORTED = new Set(LANGUAGES.map(([code]) => code));
-  const KEY = 'aol.language';
+  const KEY = 'searetro.lang';
   const COUNTRY_KEY = 'aol.country';
   const COUNTRY_LANGUAGE = {
     TR:'tr', DE:'de', AT:'de', CH:'de', FR:'fr', ES:'es', MX:'es', AR:'es', CL:'es',
@@ -85,48 +85,8 @@
     document.documentElement.lang = current;
     document.documentElement.dir = (current === 'ar' || current === 'fa') ? 'rtl' : 'ltr';
     window.AOL_LANGUAGE = current;
-    document.querySelectorAll('a[href]').forEach(link => {
-      try {
-        const url = new URL(link.href, location.href);
-        if (url.origin !== location.origin || url.hash && !url.pathname) return;
-        if (url.pathname === '/play/' || url.pathname === '/home/' || url.pathname === '/account/' || url.pathname === '/' || url.pathname.startsWith('/account/')) {
-          url.searchParams.set('lang', current);
-          link.href = url.pathname + url.search + url.hash;
-        }
-      } catch {}
-    });
     document.dispatchEvent(new CustomEvent('aol:languagechange', { detail: { language: current } }));
-    const select = document.getElementById('aol-language-select');
-    if (select && select.value !== current) select.value = current;
-  };
-
-  const mount = () => {
-    if (!document.body || document.getElementById('aol-language-control')) return;
-    const wrap = document.createElement('label');
-    wrap.id = 'aol-language-control';
-    wrap.setAttribute('aria-label', 'Language / Dil');
-    wrap.style.cssText = 'position:fixed;z-index:2147483000;right:14px;top:14px;display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #55747b;border-radius:9px;background:#0b202c;color:#f3f8f5;box-shadow:0 5px 18px #0006;font:12px system-ui,sans-serif';
-    const icon = document.createElement('span');
-    icon.textContent = '🌐';
-    const select = document.createElement('select');
-    select.id = 'aol-language-select';
-    select.setAttribute('aria-label', 'Select language');
-    select.style.cssText = 'max-width:145px;border:0;outline:0;background:#0b202c;color:inherit;font:inherit;cursor:pointer';
-    for (const [code, name, flag] of LANGUAGES) {
-      const option = document.createElement('option');
-      option.value = code;
-      option.textContent = flag + ' ' + name;
-      select.append(option);
-    }
-    select.addEventListener('change', () => {
-      persist(select.value);
-      const url = new URL(location.href);
-      url.searchParams.set('lang', current);
-      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-    });
-    wrap.append(icon, select);
-    document.body.append(wrap);
-    select.value = current;
+    
   };
 
   persist(initial);
@@ -146,8 +106,8 @@
       });
     });
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mount(); watchCountryField(); }, { once: true });
-  else { mount(); watchCountryField(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchCountryField, { once: true });
+  else watchCountryField();
   new MutationObserver(watchCountryField).observe(document.documentElement, { childList: true, subtree: true });
   window.AOL_I18N = Object.freeze({
     languages: LANGUAGES.map(([code,name,flag]) => ({ code, name, flag })),
