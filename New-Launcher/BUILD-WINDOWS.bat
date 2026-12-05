@@ -18,4 +18,16 @@ copy /Y "%~dp0launcher.settings.json" "%PUBLISH%\launcher.settings.json" >nul
 echo Launcher EXE: %PUBLISH%\AnOldLongingLauncher.exe
 echo Eski SeaRetro oyun EXE'si veya DLL'leri pakete eklenmez.
 echo Microsoft Edge WebView2 Runtime gerekir.
+where ISCC.exe >nul 2>nul
+if not errorlevel 1 (
+  ISCC.exe "%~dp0installer.iss"
+  if errorlevel 1 echo Kurulum EXE derlemesi basarisiz.
+) else (
+  if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" (
+    "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" "%~dp0installer.iss"
+    if errorlevel 1 echo Kurulum EXE derlemesi basarisiz.
+  ) else (
+    echo YeniKurulum.exe icin Inno Setup 6 kurulmalidir.
+  )
+)
 pause
