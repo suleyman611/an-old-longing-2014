@@ -1,6 +1,7 @@
 import http from "node:http";
 import { WebSocketServer } from "ws";
 import { handleFeatureRequest } from "./features.mjs";
+import { handleAdminRequest } from "./admin.mjs";
 
 const port = Number(process.env.PORT || 8080);
 const host = "0.0.0.0";
@@ -30,6 +31,17 @@ const server = http.createServer(async (req, res) => {
       maintenance: process.env.MAINTENANCE_MODE === "true"
     }));
   }
+
+  if (handleAdminRequest(req, res, url, () => ({
+    online: true,
+    service: "an-old-longing-game-server",
+    gameProtocolReady: protocolReady,
+    playersOnline: 0,
+    maxPlayers: Number(process.env.MAX_PLAYERS || 1000),
+    uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000),
+    version: process.env.SERVER_VERSION || "0.1.0",
+    maintenance: process.env.MAINTENANCE_MODE === "true"
+  }))) return;
 
   if (await handleFeatureRequest(req, res, url)) return;
 
