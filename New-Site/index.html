@@ -64,7 +64,7 @@ footer{margin-top:20px}
 @media(max-width:620px){.topbar{align-items:flex-start;gap:12px;flex-direction:column}.brand-cluster{width:100%;justify-content:space-between;gap:8px}.brand-logo{width:39px;height:39px}.brand{font-size:11px}.captain-actions{gap:5px}.captain-action{min-height:40px;padding:5px 8px;font-size:9px;gap:5px}.cauldron-action img{width:27px;height:27px}.toplinks{align-self:flex-end}.main-nav{margin-top:8px}.hero{min-height:380px}.hero-copy{width:100%;padding:26px 21px}.hero:after{background:linear-gradient(180deg,#061b27 0%,transparent 80%)}}
 
 
-.aol-language{display:flex;align-items:center;gap:7px;color:#a9c7d7;font:11px Arial,sans-serif}.aol-language select{max-width:142px;padding:7px 24px 7px 9px;border:1px solid #3a6674;border-radius:7px;background:#102c3b;color:#e8f6f3;font:12px Arial,sans-serif}
+.aol-language{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #3a6674;border-radius:8px;background:linear-gradient(145deg,#102c3b,#0a202b);color:#d9eee9;font:700 11px Arial,sans-serif;white-space:nowrap;box-shadow:0 5px 14px #0004}.aol-language select{max-width:150px;min-height:32px;padding:6px 25px 6px 9px;border:1px solid #56808a;border-radius:6px;background:#071c29;color:#f4fbf8;font:700 12px Arial,sans-serif;cursor:pointer}.aol-language select:focus-visible{outline:2px solid #39c9c2;outline-offset:2px}
 </style>
 
 </head>
@@ -150,7 +150,7 @@ footer{margin-top:20px}
 (function(){
   const language=document.getElementById('aol-language-select');
   const saved=localStorage.getItem('aol.language')||new URLSearchParams(location.search).get('lang')||'tr';
-  if(language){language.value=saved;language.addEventListener('change',()=>{localStorage.setItem('aol.language',language.value);document.documentElement.lang=language.value;});}
+  if(language){language.value=saved;document.documentElement.lang=saved;document.documentElement.dir=['ar','fa'].includes(saved)?'rtl':'ltr';language.addEventListener('change',()=>{localStorage.setItem('aol.language',language.value);document.documentElement.lang=language.value;document.documentElement.dir=['ar','fa'].includes(language.value)?'rtl':'ltr';});}
   document.querySelectorAll('[data-game-route]').forEach(link=>link.addEventListener('click',event=>{
     const route=link.dataset.gameRoute;
     if(!route)return;
