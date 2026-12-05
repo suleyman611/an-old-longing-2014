@@ -8,7 +8,8 @@
     ['fr','Français','🇫🇷'],['es','Español','🇪🇸'],['pt','Português','🇵🇹'],
     ['ru','Русский','🇷🇺'],['nl','Nederlands','🇳🇱'],['pl','Polski','🇵🇱'],
     ['it','Italiano','🇮🇹'],['el','Ελληνικά','🇬🇷'],['uk','Українська','🇺🇦'],
-    ['cs','Čeština','🇨🇿'],['sv','Svenska','🇸🇪'],['ja','日本語','🇯🇵']
+    ['cs','Čeština','🇨🇿'],['sv','Svenska','🇸🇪'],['ja','日本語','🇯🇵'],
+    ['hi','हिन्दी','🇮🇳'],['hit','Hititçe','🏺']
   ];
   const SUPPORTED = new Set(LANGUAGES.map(([code]) => code));
   const KEY = 'aol.language';
