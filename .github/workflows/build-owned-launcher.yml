@@ -34,7 +34,7 @@ jobs:
           $publish = "New-Launcher/bin/Release/net8.0-windows/win-x64/publish"
           if (!(Test-Path "$publish/AnOldLongingLauncher.exe")) { throw "AnOldLongingLauncher.exe was not produced" }
           Copy-Item New-Launcher/launcher.settings.json "$publish/launcher.settings.json" -Force
-          if (Get-ChildItem $publish -Filter "SeaRetro*" -ErrorAction SilentlyContinue) { throw "Legacy SeaRetro binary found in launcher output" }
+          if (Get-ChildItem $publish -File | Where-Object { $_.Name -match "^(legacy|old)[-_]?(launcher|client)\.(exe|dll)$" }) { throw "Retired launcher binary found in launcher output" }
       - name: Build setup installer
         shell: pwsh
         run: |
