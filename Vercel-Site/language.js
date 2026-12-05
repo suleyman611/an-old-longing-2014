@@ -33,12 +33,27 @@
   const readStored = key => { try { return localStorage.getItem(key) || ''; } catch { return ''; } };
   const fromStorage = readStored(KEY);
   const savedCountry = readStored(COUNTRY_KEY).toUpperCase();
+  const COUNTRY_NAMES = {
+    'TURKEY':'TR','TÜRKIYE':'TR','TURKIYE':'TR','GERMANY':'DE','DEUTSCHLAND':'DE',
+    'AUSTRIA':'AT','ÖSTERREICH':'AT','SWITZERLAND':'CH','FRANCE':'FR','SPAIN':'ES',
+    'MEXICO':'MX','ARGENTINA':'AR','CHILE':'CL','RUSSIA':'RU','UKRAINE':'UA',
+    'PORTUGAL':'PT','BRAZIL':'BR','ITALY':'IT','POLAND':'PL','NETHERLANDS':'NL',
+    'BELGIUM':'BE','SAUDI ARABIA':'SA','UNITED ARAB EMIRATES':'AE','EGYPT':'EG',
+    'IRAQ':'IQ','JAPAN':'JP','SOUTH KOREA':'KR','KOREA, REPUBLIC OF':'KR',
+    'CHINA':'CN','TAIWAN':'TW','INDIA':'IN','GREECE':'GR','ROMANIA':'RO',
+    'CZECHIA':'CZ','CZECH REPUBLIC':'CZ','SLOVAKIA':'SK','HUNGARY':'HU',
+    'BULGARIA':'BG','SWEDEN':'SE','DENMARK':'DK','NORWAY':'NO','FINLAND':'FI',
+    'AZERBAIJAN':'AZ','IRAN':'IR','INDONESIA':'ID','VIETNAM':'VN','THAILAND':'TH',
+    'CROATIA':'HR','SERBIA':'RS','UNITED KINGDOM':'GB','UNITED STATES':'US',
+    'UNITED STATES OF AMERICA':'US','CANADA':'CA','AUSTRALIA':'AU','NEW ZEALAND':'NZ',
+    'IRELAND':'IE','NIGERIA':'NG','SOUTH AFRICA':'ZA','SINGAPORE':'SG',
+    'PHILIPPINES':'PH','PAKISTAN':'PK','BANGLADESH':'BD'
+  };
   const normalizeCountry = value => {
     if (!value) return '';
     const raw = String(value).trim();
     if (/^[a-z]{2}$/i.test(raw)) return raw.toUpperCase();
-    try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(raw) === raw ? '' : raw.toUpperCase(); }
-    catch { return raw.toUpperCase(); }
+    return COUNTRY_NAMES[raw.toLocaleUpperCase('en')] || '';
   };
   const countryFromForm = () => {
     const field = document.querySelector('select[name="country"],input[name="country"],select[name="countryCode"],input[name="countryCode"],select[name="country_code"],input[name="country_code"],[data-country-code]');
