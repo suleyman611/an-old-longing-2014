@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Özel Sunucu Yönetimi</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif;background:#07111f;color:#e8f0fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#173451,#07111f 55%);padding:32px}
+main{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}.muted{color:#9eb1c8}.card{background:#102238;border:1px solid #29435f;border-radius:16px;padding:20px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.metric{font-size:28px;font-weight:700;margin-top:8px}
+input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #36536f;background:#091827;color:#e8f0fb}
+button{background:#1767a5;border:0;cursor:pointer;font-weight:650}button.secondary{background:#29435f}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:240px}
+.hidden{display:none}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#263f58}.good{color:#75e0ad}.warn{color:#ffd17a}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b8cbe0}
+footer{margin-top:24px;color:#8ea4bd;font-size:13px}
+</style>
+</head>
+<body><main>
+<div class="top"><div><h1>Özel Sunucu Yönetimi</h1><p class="muted">Yalnızca sunucu yöneticisi için · Oyuncu arayüzüne bağlı değildir</p></div><span class="pill">Özel panel</span></div>
+<section id="login" class="card"><h2>Yönetici girişi</h2><p class="muted">Sunucuda tanımlı ADMIN_TOKEN değerini girin. Bu panelde parola saklanmaz.</p><div class="row"><input id="token" type="password" autocomplete="current-password" placeholder="Yönetici erişim anahtarı"><button id="loginBtn">Giriş yap</button></div><p id="loginError" class="warn"></p></section>
+<section id="dashboard" class="hidden">
+<div class="top"><h2>Sunucu durumu</h2><div class="row"><button id="refresh" class="secondary">Yenile</button><button id="logout" class="secondary">Çıkış</button></div></div>
+<div class="grid">
+<div class="card"><div class="muted">Sunucu</div><div class="metric" id="online">—</div></div>
+<div class="card"><div class="muted">Çevrimiçi oyuncu</div><div class="metric" id="players">—</div></div>
+<div class="card"><div class="muted">Çalışma süresi</div><div class="metric" id="uptime">—</div></div>
+<div class="card"><div class="muted">Sürüm</div><div class="metric" id="version">—</div></div>
+</div>
+<div class="card"><h3>Entegrasyon durumu</h3><div id="features" class="grid"></div></div>
+<div class="card"><h3>Teknik yanıt</h3><pre id="details">Veri bekleniyor…</pre></div>
+<p id="status" class="muted" aria-live="polite"></p>
+</section>
+<footer>Güvenlik: Bu dosyayı oyuncu web sitesinin public klasörüne koymayın. Yalnızca yönetici bilgisayarında veya erişimi kısıtlı özel konumda açın. HTTPS kullanın.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let token="";
+function showLogin(){ $("login").classList.remove("hidden");$("dashboard").classList.add("hidden"); }
+function showDashboard(){ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden"); }
+async function api(path,options={}){const r=await fetch(path,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+token,"Content-Type":"application/json"}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Erişim reddedildi ("+r.status+")");return d;}
+async function refresh(){try{const d=await api("/api/admin/status");$("online").textContent=d.online?"Çevrimiçi":"Çevrimdışı";$("players").textContent=d.playersOnline??"Bilinmiyor";$("uptime").textContent=Math.floor((d.uptimeSeconds||0)/3600)+" sa";$("version").textContent=d.version||"—";$("features").innerHTML=Object.entries(d.features||{}).map(([k,v])=>'<div class="card"><div class="muted">'+k+'</div><strong class="'+(v?"good":"warn")+'">'+(v?"Etkin":"Kapalı")+'</strong></div>').join("");$("details").textContent=JSON.stringify(d,null,2);$("status").textContent="Son güncelleme: "+new Date().toLocaleString("tr-TR");}catch(e){$("status").textContent=e.message;if(/401|403/.test(e.message)){token="";showLogin();}}}
+$("loginBtn").onclick=async()=>{token=$("token").value.trim();if(!token){$("loginError").textContent="Erişim anahtarı gerekli.";return;}try{await refresh();if(!$("dashboard").classList.contains("hidden"))$("loginError").textContent="";}catch(e){$("loginError").textContent=e.message;}};
+$("refresh").onclick=refresh;$("logout").onclick=()=>{token="";$("token").value="";showLogin();};
+</script></body></html>
