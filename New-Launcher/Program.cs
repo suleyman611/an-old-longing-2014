@@ -218,8 +218,8 @@ internal sealed class GameWindow : Form
         Size = new Size(Math.Clamp(settings.WindowWidth, 960, 2400), Math.Clamp(settings.WindowHeight, 640, 1600));
         StartPosition = FormStartPosition.CenterParent;
         BackColor = Color.FromArgb(7, 19, 31);
-        BuildChrome();
         Controls.Add(browser);
+        BuildChrome();
         Shown += async (_, _) => await InitializeBrowserAsync();
         FormClosing += (_, _) => { settings.WindowWidth = Width; settings.WindowHeight = Height; };
     }
