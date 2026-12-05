@@ -147,11 +147,17 @@ const gameHomeBundle = await fs.readFile(path.join(dist,'play/assets/home-DL-p9w
 for (const route of requiredGameRoutes) {
   if (!gameHomeBundle.includes('goto:"'+route+'"')) throw new Error('Orijinal oyun istemcisinde gerçek menü rotası bulunamadı: '+route);
 }
-if (!homeEntry.includes('data-game-route=') || !homeEntry.includes('aolRoute') || !gameEntry.includes("params.get('aolRoute')") || !gameEntry.includes('target.click()')) {
+if (!homeEntry.includes('data-game-route=') || !homeEntry.includes('aolRoute') || !gameEntry.includes("params.get('aolRoute')") || !gameEntry.includes('AOLNavigateToRoute') || !gameHomeBundle.includes('window.AOLNavigateToRoute=')) {
   throw new Error('Yeni ana sayfa ile orijinal oyun arasında oturum sonrası menü yönlendirmesi eksik.');
 }
 if (homeEntry.includes('class="side"') || homeEntry.includes('class="tile"') || homeEntry.includes('id="sections"')) {
   throw new Error('Yeni ana sayfada kaldırılması istenen yinelenen sol menü veya hizmet kartları hâlâ var.');
+}
+if (!rootEntry.includes('id="aol-language-select"') || !accountEntry.includes('id="aol-language-select"') || !homeEntry.includes('id="aol-language-select"')) {
+  throw new Error('Giriş, hesap ve oyuncu ana sayfalarında görünür dil seçici eksik.');
+}
+if (!accountEntry.includes('option value="hi"') || !accountEntry.includes('option value="hit"') || !homeEntry.includes('option value="hi"') || !homeEntry.includes('option value="hit"')) {
+  throw new Error('Hintçe veya Hititçe dil seçeneği eksik.');
 }
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
