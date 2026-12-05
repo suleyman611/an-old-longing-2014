@@ -1242,22 +1242,36 @@
   const route=params.get('aolRoute');
   if(!route||!/^[a-z-]+:[a-z0-9_-]+$/.test(route))return;
   let completed=false;
-  const tryNavigate=()=>{
-    if(completed)return;
-    const target=[...document.querySelectorAll('[data-goto]')].find(node=>node.getAttribute('data-goto')===route);
-    if(!target)return;
-    completed=true;
-    observer.disconnect();
-    target.click();
+  let timer=null;
+  const cleanup=()=>{
+    if(timer!==null)window.clearInterval(timer);
+    window.removeEventListener('aol:navigate-ready',tryNavigate);
+  };
+  const clearRoute=()=>{
     params.delete('aolRoute');
     const query=params.toString();
     history.replaceState(history.state,'',location.pathname+(query?'?'+query:'')+location.hash);
   };
-  const observer=new MutationObserver(tryNavigate);
-  observer.observe(document.documentElement,{childList:true,subtree:true});
+  function tryNavigate(){
+    if(completed)return true;
+    if(typeof window.AOLNavigateToRoute!=="function")return false;
+    if(!window.AOLNavigateToRoute(route))return false;
+    completed=true;
+    cleanup();
+    clearRoute();
+    return true;
+  }
+  window.addEventListener('aol:navigate-ready',tryNavigate);
+  timer=window.setInterval(tryNavigate,100);
   tryNavigate();
-  window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
-})();
+  window.setTimeout(()=>{
+    if(completed)return;
+    cleanup();
+    console.error("[An Old Longing 2014] Oyun menüsü açılamadı; route istemcide doğrulanamadı:",route);
+    window.dispatchEvent(new CustomEvent("aol:route-error",{detail:{route}}));
+  },20000);
+  window.addEventListener('pagehide',cleanup,{once:true});
+})();;
 </script>
 
 <div id="aol-loading-screen" role="status" aria-live="polite" aria-label="An Old Longing 2014 yükleniyor"><div id="aol-loading-card"><div style="position:relative;width:124px;height:124px;display:grid;place-items:center"><div id="aol-loading-ring"></div><img id="aol-loading-mark" src="/brand-mark.svg" alt="An Old Longing 2014"></div><div id="aol-loading-name">AN OLD LONGING 2014</div><div id="aol-loading-caption">Açık denizlere hazırlanıyor</div><div id="aol-loading-track"></div></div></div>
