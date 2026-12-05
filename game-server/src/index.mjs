@@ -1,5 +1,6 @@
 import http from "node:http";
 import { WebSocketServer } from "ws";
+import { handleFeatureRequest } from "./features.mjs";
 
 const port = Number(process.env.PORT || 8080);
 const host = "0.0.0.0";
@@ -15,6 +16,8 @@ const server = http.createServer(async (req, res) => {
   res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
+
+  if (await handleFeatureRequest(req, res, url)) return;
 
   if (url.pathname === "/health" || url.pathname === "/status") {
     res.writeHead(200);
