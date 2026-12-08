@@ -195,9 +195,10 @@ footer{margin-top:20px}
     'fleet:treasury':['Filo Kasası & Vergi','Filo kasası, bağış ve vergi bilgileri.']
   };
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function showHome(){main.innerHTML=homeMarkup;window.scrollTo({top:0,behavior:'smooth'});}
-  function showRoute(route,link){
-    if(route==='home:start'){showHome();return;}
+  function showHome(push=true){main.innerHTML=homeMarkup;if(push&&location.hash)history.pushState({aolPortalRoute:'home:start'},'','/home/');window.scrollTo({top:0,behavior:'smooth'});}
+  function showRoute(route,link,push=true){
+    if(push)history.pushState({aolPortalRoute:route},'','/home/#'+encodeURIComponent(route));
+    if(route==='home:start'){showHome(false);return;}
     const [section]=route.split(':');
     const group=link.closest('.main-nav-group');
     const heading=(labels[route]||[link.textContent.trim()||'Liman Hizmeti','Bu bölümün tanıtım ve bilgi alanı.'])[0];
@@ -213,6 +214,8 @@ footer{margin-top:20px}
     main.innerHTML='<section class="welcome"><div><div class="eyebrow">KAPTANIN LİMANI · '+esc(section.toUpperCase())+'</div><h1>'+esc(heading)+'</h1><p>'+esc(description)+'</p></div><a class="captain-tag" href="/home/" data-game-route="home:start">← ANA SAYFAYA DÖN</a></section><section class="panel" style="margin-bottom:18px"><h3>'+esc(heading)+'</h3><p class="notice">'+esc(description)+'</p><p class="notice">Bu, ana site içindeki '+esc(heading)+' bölümüdür. Oyunu başlatmadan menüler arasında gezinebilirsin.</p></section><div class="section-head"><h2>'+esc(section==='shipyard'?'Tersane Hizmetleri':section==='market'?'Pazar Yeri':section==='home'?'Kaptan Merkezi':section==='fleet'?'Donanma Hizmetleri':section==='pub'?'Taverna Hizmetleri':section==='hideaway'?'Barınak Hizmetleri':section==='weapons'||section==='trader'?'Tüccar Hizmetleri':'Bölüm Menüsü')+'</h2><a href="/home/" data-game-route="home:start">Ana sayfa</a></div><section class="tiles">'+cards+'</section>';
     window.scrollTo({top:0,behavior:'smooth'});
   }
+  window.addEventListener('popstate',()=>{const route=decodeURIComponent(location.hash.slice(1));if(route&&labels[route]){const link=[...document.querySelectorAll('a[data-game-route]')].find(a=>a.getAttribute('data-game-route')===route);if(link)showRoute(route,link,false);else showHome(false);}else showHome(false);});
+  if(location.hash){const initial=decodeURIComponent(location.hash.slice(1));if(labels[initial]){const initialLink=[...document.querySelectorAll('a[data-game-route]')].find(a=>a.getAttribute('data-game-route')===initial);if(initialLink)showRoute(initial,initialLink,false);}}
   document.addEventListener('click',event=>{
     const start=event.target.closest('a[data-open-game]');
     if(start){event.preventDefault();window.location.assign('/play/');return;}
