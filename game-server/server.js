@@ -32,7 +32,7 @@ small{color:#b7c4d8}
 <main><h1>An Old Longing 2014</h1><p>WebSocket bağlantı testi</p><p id="state">Bağlanıyor...</p><pre id="log">Bağlantı kurulması bekleniyor.</pre><small>Bu yalnızca bağlantı testidir; eski oyun hesabına giriş yapmaz.</small></main>
 <script>
 const state=document.querySelector("#state"),log=document.querySelector("#log");
-const add=(v)=>{log.textContent+= "\\n"+(typeof v==="string"?v:JSON.stringify(v,null,2));};
+const add=(v)=>{log.textContent+="\\n"+(typeof v==="string"?v:JSON.stringify(v,null,2));};
 const ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws");
 ws.addEventListener("open",()=>{state.textContent="WebSocket bağlantısı kuruldu";state.style.color="#72e6a2";add("Bağlantı açık");ws.send(JSON.stringify({type:"ping"}));});
 ws.addEventListener("message",e=>{try{const m=JSON.parse(e.data);add(m);if(m.type==="pong")state.textContent="Başarılı: sunucu ping yanıtı verdi";}catch{add(e.data);}});
@@ -60,7 +60,7 @@ ws.addEventListener("close",e=>{state.textContent="Bağlantı kapandı ("+e.code
       online: true,
       playersOnline: clients.size,
       maxPlayers: 100,
-      version: "prototype-0.2.0",
+      version: "prototype-0.3.0",
       maintenance: false,
       gameProtocolCompatible: false
     }));
@@ -93,7 +93,7 @@ wss.on("connection", (ws) => {
     game: "An Old Longing 2014",
     serverMode: "prototype",
     gameProtocolCompatible: false,
-    message: "Bağlantı testi başarılı. Bu uç nokta henüz eski oyun istemcisiyle uyumlu değildir."
+    message: "WebSocket bağlantısı açık. Eski istemci için yalnızca ping/pong uyumluluğu eklendi; hesap ve oyun protokolü henüz tamamlanmadı."
   }));
 
   ws.on("message", (raw) => {
@@ -101,12 +101,23 @@ wss.on("connection", (ws) => {
     try {
       message = JSON.parse(raw.toString());
     } catch {
-      ws.send(JSON.stringify({ type: "error", code: "INVALID_JSON" }));
+      ws.send(JSON.stringify({ t: "error", code: "INVALID_JSON" }));
       return;
     }
 
+    // Prototip test istemcisi
     if (message?.type === "ping") {
       ws.send(JSON.stringify({ type: "pong", at: Date.now() }));
+      return;
+    }
+
+    // Eski oyun istemcisinin gerçek ping/pong biçimi
+    if (message?.t === "ping") {
+      ws.send(JSON.stringify({
+        t: "pong",
+        c: message.c,
+        serverNow: Date.now()
+      }));
       return;
     }
 
@@ -115,15 +126,15 @@ wss.on("connection", (ws) => {
         type: "server.notice",
         code: "PROTOTYPE_ONLY",
         accepted: false,
-        message: "Sunucu erişilebilir; eski istemci giriş protokolü henüz entegre edilmedi."
+        message: "Sunucu erişilebilir; eski istemci hesap ve oyun protokolü henüz entegre edilmedi."
       }));
       return;
     }
 
     ws.send(JSON.stringify({
-      type: "server.notice",
+      t: "error",
       code: "UNSUPPORTED_MESSAGE",
-      message: "Bu prototip yalnızca bağlantı ve ping testini destekler."
+      message: "Bu prototip henüz hesap doğrulama veya oyun mesajlarını desteklemiyor."
     }));
   });
 });
