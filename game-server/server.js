@@ -42,11 +42,11 @@ const server = createServer((req, res) => {
   }
   if (url.pathname === "/" || url.pathname === "/health") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ ok:true, service:"An Old Longing 2014 game server", mode:"playable-prototype", version:"legacy-bridge-0.7.0", legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea","seaLaunch","move"], uptimeSeconds:Math.floor((Date.now()-startedAt)/1000) })); return;
+    res.end(JSON.stringify({ ok:true, service:"An Old Longing 2014 game server", mode:"playable-prototype", version:"legacy-bridge-0.8.0", legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea","seaLaunch","move"], uptimeSeconds:Math.floor((Date.now()-startedAt)/1000) })); return;
   }
   if (url.pathname === "/status") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"legacy-bridge-0.7.0", maintenance:false, legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea","seaLaunch","move"], unsupportedLegacyFeatures:["session-ticket-auth","stats","combat","inventory","account-session","persistence"] })); return;
+    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"legacy-bridge-0.8.0", maintenance:false, legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea","seaLaunch","move"], unsupportedLegacyFeatures:["session-ticket-auth","stats","combat","inventory","account-session","persistence"] })); return;
   }
   if (url.pathname === "/ws-test") {
     res.writeHead(200, { "content-type":"text/html; charset=utf-8" });
@@ -74,21 +74,22 @@ wss.on("connection",(ws,request)=>{
     const visiblePlayers=()=>[...legacyPlayers.values()].filter(p=>p.atSea);
     const snapshot=()=>({t:"snap",serverNow:Date.now(),ents:visiblePlayers().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),name:p.name,type:"ship",kind:"player",moving:p.moving}))});
     const broadcastLegacy=()=>{const frame=JSON.stringify(snapshot());for(const p of visiblePlayers())if(p.ws.readyState===WebSocket.OPEN)p.ws.send(frame);};
-    const unsupported=(command)=>sendLegacy({t:"error",code:"FEATURE_NOT_IMPLEMENTED",command,message:"Bu özellik henüz uygulanmadı."});
+    const unsupported=(command)=>sendLegacy({t:"error",code:"FEATURE_NOT_IMPLEMENTED",command,msg:"Bu özellik henüz uygulanmadı. Oyun hesabı ve eski oyun protokolü henüz sunucuya bağlanmadı."});
     legacyPlayers.set(id,player);
     ws.on("close",()=>{legacyClients.delete(ws);legacyPlayers.delete(id);broadcastLegacy();});
     ws.on("error",()=>{legacyClients.delete(ws);legacyPlayers.delete(id);broadcastLegacy();});
-    sendLegacy({t:"welcome",playerId:id});
-    sendLegacy({t:"info",buildVersion:"aol2014-legacy-bridge-0.7.0"});
+    sendLegacy({t:"info",buildVersion:"aol2014-legacy-bridge-0.8.0",online:legacyPlayers.size,registered:0,maintenance:false});
     sendLegacy({t:"seaPresence",atSea:false});
-    sendLegacy({type:"server.hello",game:"An Old Longing 2014",serverMode:"legacy-bridge-0.7.0",gameProtocolCompatible:false,
+    sendLegacy({type:"server.hello",game:"An Old Longing 2014",serverMode:"legacy-bridge-0.8.0",gameProtocolCompatible:false,
       supported:["ping","leaveSea","seaLaunch","move"],unsupported:["session-ticket-auth","stats","combat","inventory","account-session"]});
     ws.on("message",raw=>{
       let m;try{m=JSON.parse(raw.toString());}catch{sendLegacy({t:"error",code:"INVALID_JSON"});return;}
       if(!m||typeof m!=="object"||Array.isArray(m)){sendLegacy({t:"error",code:"INVALID_MESSAGE"});return;}
       if(m.t==="ping"||m.type==="ping"){sendLegacy({t:"pong",c:m.c??null,serverNow:Date.now()});return;}
+      if(m.t==="login"||m.t==="register"||m.t==="resume"||m.t==="seaAuth"){sendLegacy({t:"error",code:"AUTH_BACKEND_NOT_CONNECTED",msg:"Hesap doğrulama henüz oyun sunucusuna bağlanmadı. Web hesabı ile oyun oturumu şu anda eşleştirilemiyor."});return;}
+      if(m.t==="join"){sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Oyuna girmek için doğrulanmış bir oyun oturumu gerekiyor."});return;}
       if(m.t==="leaveSea"){player.atSea=false;player.moving=false;sendLegacy({t:"seaPresence",atSea:false});broadcastLegacy();return;}
-      if(m.t==="seaLaunch"){player.atSea=true;player.moving=false;sendLegacy({t:"seaPresence",atSea:true});sendLegacy(snapshot());broadcastLegacy();return;}
+      if(m.t==="seaLaunch"){sendLegacy({t:"seaPresence",atSea:false});sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Denize açılmadan önce oyun hesabı doğrulanmalı."});return;}
       if(m.t==="move"){
         if(!player.atSea){unsupported("move:outside-sea");return;}
         const x=Number(m.x),y=Number(m.y);
