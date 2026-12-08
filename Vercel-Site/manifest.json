@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "An Old Longing 2014",
-  "short_name": "An Old Longing",
+  "name": "ANOLDLONGING2014 — An Old Longing 2014",
+  "short_name": "ANOLDLONGING2014",
   "description": "An Old Longing 2014 — klasik izometrik korsan MMORPG ve çevrim içi deniz savaşları.",
   "lang": "tr",
   "dir": "ltr",
@@ -22,7 +22,7 @@
       "src": "/assets/mail-brand/promo-v3.jpg",
       "sizes": "1200x1060",
       "type": "image/jpeg",
-      "label": "An Old Longing 2014 Klasik Korsan MMORPG"
+      "label": "ANOLDLONGING2014 — Klasik Korsan MMORPG"
     },
     {
       "src": "/assets/ui/login/preview_1.jpg",
