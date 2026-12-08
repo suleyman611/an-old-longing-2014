@@ -1239,37 +1239,57 @@
   <script>
 (function(){
   const params=new URLSearchParams(window.location.search);
-  const route=params.get('aolRoute');
+  const route=(params.get('aolRoute')||'').trim();
   if(!route||!/^[a-z-]+:[a-z0-9_-]+$/.test(route))return;
+
   let completed=false;
-  let attempts=0;
-  const tryNavigate=()=>{
-    if(completed||attempts++>120)return;
-    const home=document.getElementById('home');
-    if(!home)return;
-    // The game portal can render its navigation after the initial home shell.
-    // Match the requested route anywhere inside the live game portal instead
-    // of requiring a particular navigation CSS class.
-    const targets=home.querySelectorAll('[data-goto]');
-    const target=Array.from(targets).find(el=>el.dataset.goto===route&&!el.disabled);
-    if(!target)return;
-    completed=true;
+  let scheduled=false;
+  let retry=null;
+  const cleanup=()=>{
     observer.disconnect();
+    if(retry!==null){clearInterval(retry);retry=null;}
+    window.removeEventListener('load',schedule);
+    window.removeEventListener('pageshow',schedule);
+  };
+  const finish=target=>{
+    if(completed||!target||!target.isConnected)return;
+    completed=true;
+    cleanup();
+    // Let the game's render cycle finish attaching its own click handler.
     target.click();
     params.delete('aolRoute');
     const query=params.toString();
     history.replaceState(history.state,'',location.pathname+(query?'?'+query:'')+location.hash);
   };
-  const observer=new MutationObserver(tryNavigate);
-  observer.observe(document.documentElement,{childList:true,subtree:true});
-  tryNavigate();
-  window.addEventListener('load',tryNavigate,{once:true});
-  window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
-  // Also retry briefly while the authenticated game portal is mounting.
-  const retry=setInterval(()=>{
-    tryNavigate();
-    if(completed||attempts>120){clearInterval(retry);observer.disconnect();}
-  },250);
+  const tryNavigate=()=>{
+    if(completed||scheduled)return;
+    const home=document.getElementById('home');
+    if(!home)return;
+    const target=Array.from(home.querySelectorAll('[data-goto]'))
+      .find(el=>el.dataset.goto===route&&!el.disabled);
+    if(!target)return;
+    scheduled=true;
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        scheduled=false;
+        if(completed)return;
+        const liveHome=document.getElementById('home');
+        const liveTarget=liveHome&&Array.from(liveHome.querySelectorAll('[data-goto]'))
+          .find(el=>el.dataset.goto===route&&!el.disabled);
+        if(liveTarget)finish(liveTarget);
+      });
+    });
+  };
+  const schedule=()=>tryNavigate();
+  const observer=new MutationObserver(schedule);
+  observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','data-goto']});
+  window.addEventListener('load',schedule);
+  window.addEventListener('pageshow',schedule);
+  window.addEventListener('pagehide',cleanup,{once:true});
+  // Keep the requested destination alive through a delayed game login/mount.
+  // Stop polling only after the exact matching in-game route has been opened.
+  retry=setInterval(schedule,300);
+  schedule();
 })();
 </script>
 
