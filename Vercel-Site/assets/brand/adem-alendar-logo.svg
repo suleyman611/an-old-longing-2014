@@ -5,7 +5,7 @@
 <circle cx="48" cy="47" r="30" fill="none" stroke="#d9b477" stroke-width="1.8" opacity=".8"/>
 <path d="M48 17 53 42 78 47 53 52 48 77 43 52 18 47 43 42Z" fill="url(#gold)"/>
 <path d="M31 65 48 35 65 65M37 55h22" fill="none" stroke="#e8f1e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="112" y="43" fill="#f8e4bd" font-family="Georgia,serif" font-size="27" font-weight="700" letter-spacing="1.2">ADEM ALENDAR</text>
+<text x="112" y="43" fill="#f8e4bd" font-family="Georgia,serif" font-size="20" font-weight="700" letter-spacing=".45">ANOLDLONGING2014</text>
 <path d="M113 54H402" stroke="url(#gold)" stroke-width="1.5"/>
-<text x="114" y="75" fill="#c9d7d8" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">AN OLD LONGING 2014</text>
+<text x="114" y="75" fill="#c9d7d8" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">ADEM ALENDAR · GAME PROJECT</text>
 </svg>
