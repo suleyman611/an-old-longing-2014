@@ -929,14 +929,10 @@
     <link rel="stylesheet" crossorigin href="/assets/index-CColSzPc-r3.css">
     <link rel="stylesheet" href="/assets/game-skin-abyssal.css?v=1" />
   
-    <style id="adem-alendar-brand-style">
-      .adem-alendar-brand{position:fixed;top:12px;right:14px;z-index:100000;display:flex;align-items:center;max-width:min(270px,calc(100vw - 24px));padding:6px 10px;border:1px solid rgba(231,190,120,.65);border-radius:10px;background:linear-gradient(135deg,rgba(7,24,34,.94),rgba(24,40,48,.92));box-shadow:0 5px 22px rgba(0,0,0,.42);backdrop-filter:blur(7px);pointer-events:none}
-      .adem-alendar-brand img{display:block;width:100%;height:auto;max-height:54px;object-fit:contain}
-      @media(max-width:600px){.adem-alendar-brand{top:7px;right:7px;max-width:176px;padding:4px 6px}.adem-alendar-brand img{max-height:38px}}
-    </style>
+yle>
   </head>
   <body>
-    <div class="adem-alendar-brand" aria-label="ANOLDLONGING2014 — Adem Alendar"><img src="/assets/brand/adem-alendar-logo.svg" alt="ANOLDLONGING2014 — Adem Alendar" /></div>
+
 
     <main id="seo-prerender" style="max-width:960px;margin:24px auto;padding:20px;color:#f3e2bc;font-family:Tahoma,Verdana,sans-serif;line-height:1.6;">
       <header>
@@ -1337,21 +1333,24 @@
 
 
     <script>
-    // Kayıt/giriş karşılama ekranındaki eski, depoda bulunmayan görseller için güvenli yedek.
+    // Kayıt/giriş ekranında bulunmayan eski görselleri çalışan oyun görseliyle değiştir.
     (function () {
-      const logo = '/assets/brand/adem-alendar-logo.svg';
       const artwork = '/assets/aruba-cauldron-feature.svg';
       document.addEventListener('error', function (event) {
         const img = event.target;
         if (!(img instanceof HTMLImageElement) || img.dataset.aolVisualFallback) return;
-        const landing = img.closest('.landing');
-        if (!landing) return;
+        const context = img.closest('.landing,[class*="auth"],[class*="login"],[class*="register"]');
+        const source = (img.getAttribute('src') || '') + ' ' + (img.alt || '');
+        if (!context && !/(login|register|landing|hero|magellan|searetro-logo)/i.test(source)) return;
         img.dataset.aolVisualFallback = '1';
-        const isLogo = /logo|emblem|brand/i.test((img.getAttribute('src') || '') + ' ' + (img.alt || '')) ||
-          Boolean(img.closest('.logo'));
-        img.src = isLogo ? logo : artwork;
-        img.alt = isLogo ? 'ANOLDLONGING2014 — Adem Alendar' : 'An Old Longing 2014 — oyun görseli';
+        if (/(logo|emblem|brand|searetro-logo)/i.test(source)) {
+          img.remove();
+          return;
+        }
+        img.src = artwork;
+        img.alt = 'An Old Longing 2014 — oyun görseli';
         img.style.objectFit = 'contain';
+        img.style.maxWidth = '100%';
         img.style.maxHeight = 'min(48vh, 360px)';
       }, true);
     })();
