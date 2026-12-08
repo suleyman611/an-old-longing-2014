@@ -53,8 +53,13 @@ async function connectGameSession(session) {
     };
     throw new Error(messages[result.error] || 'Oyun sunucusuna güvenli hesap bağlantısı kurulamadı.');
   }
-  sessionStorage.setItem('aol2014.gameBridgeToken', result.token);
-  sessionStorage.setItem('aol2014.gameBridgeName', result.name || '');
+  // The legacy portal reads its resume ticket from these exact storage keys.
+  // The bridge token is 32 random bytes encoded as 43 base64url characters.
+  localStorage.setItem('searetro.resume', result.token);
+  localStorage.removeItem('searetro.resume.request');
+  sessionStorage.setItem('searetro.seaResume', result.token);
+  sessionStorage.removeItem('searetro.seaResume.request');
+  sessionStorage.setItem('searetro.gameBridgeName', result.name || '');
   return result;
 }
 
