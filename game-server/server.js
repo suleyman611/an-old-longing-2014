@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { randomUUID, randomBytes } from "node:crypto";
+import { randomUUID, randomBytes, createHash } from "node:crypto";
 import { WebSocketServer, WebSocket } from "ws";
 import { readFile } from "node:fs/promises";
 
@@ -162,7 +162,7 @@ wss.on("connection",(ws,request)=>{
     legacyClients.add(ws);
     const sendLegacy=(message)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(message));};
     const visiblePlayers=()=>[...legacyPlayers.values()].filter(p=>p.atSea);
-    const snapshot=()=>({t:"snap",serverNow:Date.now(),ents:visiblePlayers().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),name:p.name,type:"ship",kind:"player",moving:p.moving}))});
+    const snapshot=()=>({t:"snap",st:Date.now(),serverNow:Date.now(),ents:visiblePlayers().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),wx:Math.round(p.x),wy:Math.round(p.y),name:p.name,sprite:p.sprite||"ship_1",type:"ship",kind:"player",moving:!!p.moving,direction:0,healthBars:{hp:100,vp:100}}))});
     const broadcastLegacy=()=>{const frame=JSON.stringify(snapshot());for(const p of visiblePlayers())if(p.ws.readyState===WebSocket.OPEN)p.ws.send(frame);};
     const unsupported=(command)=>sendLegacy({t:"error",code:"FEATURE_NOT_IMPLEMENTED",command,msg:"Bu özellik henüz uygulanmadı. Oyun hesabı ve eski oyun protokolü henüz sunucuya bağlanmadı."});
     legacyPlayers.set(id,player);
@@ -197,8 +197,44 @@ wss.on("connection",(ws,request)=>{
       }
       if(m.t==="login"||m.t==="register"){sendLegacy({t:"error",code:"USE_WEB_ACCOUNT",msg:"Hesabına /account/ sayfasından giriş yap. Ardından oyun portalına dön."});return;}
       if(m.t==="join"){
-        if(!player.sessionToken||!authSessions.has(player.sessionToken)){sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Oyuna girmek için önce doğrulanmış hesabınla giriş yap."});return;}
-        sendLegacy({t:"error",code:"GAME_WORLD_NOT_READY",msg:"Hesabın doğrulandı; deniz haritası ve karakter durumu henüz oyun sunucusuna aktarılmadı."});return;
+        const session=player.sessionToken?authSessions.get(player.sessionToken):null;
+        if(!session||session.expiresAt<=Date.now()){sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Oyuna girmek için önce doğrulanmış hesabınla giriş yap."});return;}
+        (async()=>{
+          try{
+            const [index,layouts]=await loadWorldData();
+            const requested=typeof m.map==="string"&&/^(?:[1-9]|1[0-9]|20)-[1-4]$/.test(m.map)?m.map:"1-1";
+            const mapName=layouts.maps?.[requested]?requested:"1-1";
+            const layout=layouts.maps?.[mapName];
+            if(!layout)throw new Error("DEFAULT_MAP_UNAVAILABLE");
+            const revision=createHash("sha256").update(JSON.stringify(layout)).digest("hex");
+            player.name=session.name;
+            player.userId=session.userId;
+            player.atSea=true;
+            player.map=mapName;
+            player.sprite="ship_1";
+            player.x=Math.round(layout.pxW*0.5);
+            player.y=Math.round(layout.pxH*0.5);
+            player.moving=false;
+            const stats={
+              level:1,alive:true,hp:100,maxHp:100,attacking:false,hunting:false,repairing:false,
+              viewRangeBonus:0,activeSprite:"ship_1",clan:null,admin:false,adminAuthorized:false,
+              respawnSecondsLeft:0,kraken:null,
+              inv:{gold:0,pearls:0,mojo:0,crystal:0,elp:0,xp:0,hollow:0,emergency_repair:0}
+            };
+            const map={
+              name:mapName,file:mapName,revision,fieldsW:layout.pxW,fieldsH:layout.pxH,
+              guildIsland:null,neighbours:[],areaZones:[]
+            };
+            sendLegacy({t:"welcome",id:player.id,map,stats});
+            sendLegacy({t:"stats",stats});
+            sendLegacy(snapshot());
+            broadcastLegacy();
+          }catch(error){
+            console.error("Legacy join failed:",error);
+            sendLegacy({t:"error",code:"WORLD_DATA_UNAVAILABLE",msg:"Oyun haritası yüklenemedi. Lütfen tekrar dene."});
+          }
+        })();
+        return;
       }
       if(m.t==="leaveSea"){player.atSea=false;player.moving=false;sendLegacy({t:"seaPresence",atSea:false});broadcastLegacy();return;}
       if(m.t==="seaLaunch"){sendLegacy({t:"seaPresence",atSea:false});sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Denize açılmadan önce oyun hesabı doğrulanmalı."});return;}
