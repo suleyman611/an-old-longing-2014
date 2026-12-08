@@ -137,9 +137,24 @@ if (requestedMode === 'register') setMode('register');
 else if (requestedMode === 'login') setMode('login');
 
 if (supabase) {
-  supabase.auth.getSession().then(({ data, error }) => {
-    if (error) showMessage(error.message, true);
-    else if (data.session?.user) { showSignedIn(data.session.user); window.location.replace('/'); }
+  // A Supabase session can outlive the Render process. Always mint a fresh
+  // in-memory game ticket before returning an already-signed-in player
+  // from /account/ to the legacy portal.
+  supabase.auth.getSession().then(async ({ data, error }) => {
+    if (error) {
+      showMessage(error.message, true);
+      return;
+    }
+    if (!data.session?.user) return;
+    showMessage('Hesap oturumu bulundu. Oyun sunucusu bağlantısı yenileniyor…');
+    try {
+      await connectGameSession(data.session);
+      showSignedIn(data.session.user, true);
+      window.location.replace('/');
+    } catch (bridgeError) {
+      showSignedIn(data.session.user, false);
+      showMessage(bridgeError.message || 'Oyun sunucusuna bağlantı kurulamadı.', true);
+    }
   });
   supabase.auth.onAuthStateChange((_event, session) => {
     if (session?.user) showSignedIn(session.user);
