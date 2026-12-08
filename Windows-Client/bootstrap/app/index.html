@@ -1242,11 +1242,16 @@
   const route=params.get('aolRoute');
   if(!route||!/^[a-z-]+:[a-z0-9_-]+$/.test(route))return;
   let completed=false;
+  let attempts=0;
   const tryNavigate=()=>{
-    if(completed)return;
-    const home=document.querySelector('#home');
-    if(!home||!home.querySelector('.nav2009'))return;
-    const target=home.querySelector('[data-goto="'+route+'"]');
+    if(completed||attempts++>120)return;
+    const home=document.getElementById('home');
+    if(!home)return;
+    // The game portal can render its navigation after the initial home shell.
+    // Match the requested route anywhere inside the live game portal instead
+    // of requiring a particular navigation CSS class.
+    const targets=home.querySelectorAll('[data-goto]');
+    const target=Array.from(targets).find(el=>el.dataset.goto===route&&!el.disabled);
     if(!target)return;
     completed=true;
     observer.disconnect();
@@ -1258,7 +1263,13 @@
   const observer=new MutationObserver(tryNavigate);
   observer.observe(document.documentElement,{childList:true,subtree:true});
   tryNavigate();
+  window.addEventListener('load',tryNavigate,{once:true});
   window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+  // Also retry briefly while the authenticated game portal is mounting.
+  const retry=setInterval(()=>{
+    tryNavigate();
+    if(completed||attempts>120){clearInterval(retry);observer.disconnect();}
+  },250);
 })();
 </script>
 
