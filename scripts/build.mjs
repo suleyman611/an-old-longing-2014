@@ -81,7 +81,7 @@ const gameConfig = await fs.readFile(path.join(dist,'config.js'),'utf8');
 if (!rootEntry.includes('id="hud"') || !rootEntry.includes('id="seo-prerender"') || !rootEntry.includes('src="/assets/index-rjvsJT9h-r3.js"')) {
   throw new Error('Eski An Old Longing 2014 portalı kök giriş sayfasında bulunamadı.');
 }
-if (!rootEntry.includes('/assets/brand/adem-alendar-logo.svg') || !rootEntry.includes('ADEM ALENDAR')) {
+if (!rootEntry.includes('/assets/brand/adem-alendar-logo.svg') || !rootEntry.includes('Adem Alendar')) {
   throw new Error('Adem Alendar site logosu eski portala eklenmemiş.');
 }
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
