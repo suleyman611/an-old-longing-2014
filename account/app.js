@@ -119,13 +119,13 @@ form.addEventListener('submit', async event => {
       });
       if (error) throw error;
       showMessage(data.session ? 'Kayıt başarılı. Hesabınız oluşturuldu.' : 'Kayıt isteği alındı. E-posta adresinizi doğrulamak için gelen kutunuzu kontrol edin.');
-      if (data.user && data.session) { await connectGameSession(data.session); showSignedIn(data.user, true); window.location.assign('/'); }
+      if (data.user && data.session) { await connectGameSession(data.session); showSignedIn(data.user, true); showPortalReturn(); }
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await connectGameSession(data.session);
       showSignedIn(data.user, true);
-      window.location.assign('/');
+      showPortalReturn();
     }
   } catch (error) {
     showMessage(error.message || 'İşlem başarısız.', true);
@@ -170,7 +170,11 @@ if (supabase) {
     }
   });
   supabase.auth.onAuthStateChange((_event, session) => {
-    if (session?.user) showSignedIn(session.user);
-    else $('signOut')?.remove();
+    if (session?.user) {
+      if (!$('returnPortal')) showSignedIn(session.user, false);
+    } else {
+      $('signOut')?.remove();
+      $('returnPortal')?.remove();
+    }
   });
 }
