@@ -13,7 +13,7 @@ const dist = path.join(repoRoot, '.dist-staging');
 const finalDist = path.join(repoRoot, 'dist');
 const backupDist = path.join(repoRoot, '.dist-backup');
 
-for (const rel of ['Vercel-Site/index.html','New-Site/index.html','New-Site/home-auth.js','New-Site/brand-mark.svg','account/index.html','account/app.js','account/supabase-config.js']) {
+for (const rel of ['Vercel-Site/index.html','account/index.html','account/app.js','account/supabase-config.js']) {
   if (!(await exists(path.join(projectRoot, rel)))) throw new Error(`Gerekli kaynak dosya bulunamadı: ${rel}`);
 }
 // Önce geçici dizinde derle; mevcut çalışan dist klasörünü hata halinde koru.
@@ -29,27 +29,7 @@ await fs.cp(originalGameApp,path.join(dist,'play'),{recursive:true});
 
 // /play/ ve oyun istemcisi kaynakları Vercel-Site kopyasından aynen korunur.
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
-// Hesap ekranı ayrı tutulur; ana sayfaya dönüş bağlantısı portal köküne gider.
-let accountHtml = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
-accountHtml = accountHtml.replace('href="/">← Ana sayfaya dön','href="/">← Ana sayfaya dön');
-await fs.writeFile(path.join(dist,'account/index.html'),accountHtml);
-
-// account/app.js giriş/kayıt ve mevcut oturum yönlendirmesini yönetir; kaynak dosya aynen korunur.
-
-// /home/ yeni portalı kullanır; menüler portal içi bölümlere gider, yalnızca Oyunu Başlat /play/ açar.
-await fs.mkdir(path.join(dist,'home'),{recursive:true});
-await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.html'));
-await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
-await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'home/brand-mark.svg'));
-await fs.copyFile(path.join(newHome,'home-auth.js'),path.join(dist,'home/home-auth.js'));
-
-// The requested entry flow is / (login/register), /home/ (new branded captain portal), /play/ (game).
-let rootLogin = await fs.readFile(path.join(account,'index.html'),'utf8');
-rootLogin = rootLogin
-  .replace('src="./app.js"','src="/account/app.js"')
-  .replace('href="/home/">← Ana sayfaya dön','href="/home/">← Ana sayfaya dön')
-  .replace('</head>','<link rel="icon" type="image/svg+xml" href="/brand-mark.svg"></head>');
-await fs.writeFile(path.join(dist,'index.html'),rootLogin);
+// Eski portal kök dizinde çalışır; yeni tasarımlı portal artık giriş noktası değildir.
 const gameSocketUrl = (process.env.GAME_SOCKET_URL || '').trim();
 if (gameSocketUrl) {
   let parsedSocketUrl;
@@ -67,14 +47,14 @@ if (serverStatusUrl) {
 const config = `window.GAME_CONFIG = {
   gameName: 'An Old Longing 2014',
   websiteUrl: '/',
-  homeUrl: '/home/',
+  homeUrl: '/',
   accountUrl: '/account/',
-  gameUrl: '/play/',
+  gameUrl: '/',
   gameSocketUrl: ${JSON.stringify(gameSocketUrl)},
   launcherDownloadUrl: '#launcher-download',
   communityUrl: '',
   serverStatusUrl: ${JSON.stringify(serverStatusUrl)},
-  newsUrl: '/home/#haberler'
+  newsUrl: '/#haberler'
 };
 `;
 await fs.writeFile(path.join(dist,'config.js'),config);
@@ -97,52 +77,23 @@ await rewrite(dist);
 const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
-const homeEntry = await fs.readFile(path.join(dist,'home/index.html'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
 const gameEntry = await fs.readFile(path.join(dist,'play/index.html'),'utf8');
 const gameConfig = await fs.readFile(path.join(dist,'config.js'),'utf8');
-if (!rootEntry.includes('id="authForm"') || !rootEntry.includes('/account/app.js') || !rootEntry.includes('An Old Longing 2014')) {
-  throw new Error('/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
+if (!rootEntry.includes('id="hud"') || !rootEntry.includes('id="seo-prerender"') || !rootEntry.includes('src="/assets/index-rjvsJT9h-r3.js"')) {
+  throw new Error('Eski An Old Longing 2014 portalı kök giriş sayfasında bulunamadı.');
 }
-if (!homeEntry.includes('/home/home-auth.js') || !homeEntry.includes('An Old Longing 2014') || homeEntry.includes('classic-portal-skin') || homeEntry.includes('RetroTahoma') || homeEntry.includes('id="authForm"')) {
-  throw new Error('/home/ yeni oyuncu merkezi eksik, eski tema içeriyor veya giriş ekranıyla karışmış olabilir.');
-}
-for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barınak','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) {
-  if (!homeEntry.includes(label)) throw new Error('Yeni oyuncu merkezinde menü eksik: '+label);
-}
-if (!homeEntry.includes('/assets/aruba-cauldron-feature.svg')) throw new Error('Aruba Kazanı görseli yeni ana sayfaya bağlanmamış.');
-const requiredGameRoutes = [
-  'home:start','home:news','home:wiki','home:guide','home:overview','home:logbook','home:mail','home:ranks',
-  'skills:tree','shipyard:manage','shipyard:depot','shipyard:designs','shipyard:castles','shipyard:ships','shipyard:decks','shipyard:sails','shipyard:extras',
-  'weapons:cannons','weapons:upgrade','weapons:ammo','weapons:harpoons','weapons:shrapnel','weapons:sell_ammo','weapons:sell_cannons',
-  'trader:supplies','trader:gear','trader:vip','market:auction','market:pokor','market:aruba','market:bonusmaps','market:event',
-  'pub:quests','pub:exams','pub:pirates','pub:hof','pub:spy','hideaway:specialists','hideaway:pets','hideaway:repair',
-  'fleet:info','fleet:islands','fleet:treasury'
-];
-for (const route of requiredGameRoutes) {
-  if (!homeEntry.includes('data-game-route="'+route+'"')) throw new Error('Yeni ana sayfada oyun menü rotası eksik: '+route);
-}
-const gameHomeBundle = await fs.readFile(path.join(dist,'play/assets/home-DL-p9wh--r3.js'),'utf8');
-for (const route of requiredGameRoutes) {
-  if (!gameHomeBundle.includes('goto:"'+route+'"')) throw new Error('Orijinal oyun istemcisinde gerçek menü rotası bulunamadı: '+route);
-}
-if (!homeEntry.includes('data-game-route=') || !homeEntry.includes('data-open-game') || homeEntry.includes("window.location.assign('/play/?aolRoute=")) {
-  throw new Error('Ana site menüleri bağımsız portal bölümlerini açmalı; yalnızca Oyunu Başlat /play/ adresine gitmeli.');
-}
-if (homeEntry.includes('class="side"') || homeEntry.includes('id="sections"')) {
-  throw new Error('Yeni ana sayfada kaldırılması istenen yinelenen sol menü veya eski bölüm alanı hâlâ var.');
+if (!rootEntry.includes('/assets/brand/adem-alendar-logo.svg') || !rootEntry.includes('ADEM ALENDAR')) {
+  throw new Error('Adem Alendar site logosu eski portala eklenmemiş.');
 }
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
 }
-if (!homeEntry.includes('href="/play/"') || !homeEntry.includes('OYUNU BAŞLAT') || !homeEntry.includes('ARUBA KAZANI') || !homeEntry.includes('brand-logo') || !homeEntry.includes('/brand-mark.svg')) {
-  throw new Error('Yeni ana sayfada markalı oyun başlat veya Aruba Kazanı kısayolu eksik.');
+if (!gameEntry.includes('src="/config.js"') || !gameEntry.includes('id="aol-loading-screen"')) {
+  throw new Error('Orijinal oyun istemcisi ortak yapılandırmayı yüklemiyor.');
 }
-if (!gameEntry.includes('src="/config.js"') || !gameEntry.includes('id="aol-loading-screen"') || !gameEntry.includes('AN OLD LONGING 2014') || !gameEntry.includes('/brand-mark.svg')) {
-  throw new Error('Orijinal oyun girişinde ortak site/oyun yapılandırması yüklenmiyor.');
-}
-if (/\\n/.test(gameConfig) || !gameConfig.endsWith('\n') || !gameConfig.includes("gameName: 'An Old Longing 2014'") || !gameConfig.includes("homeUrl: '/home/'") || !gameConfig.includes("gameUrl: '/play/'")) {
-  throw new Error('Ortak oyun yapılandırması hatalı veya ana sayfa/oyun rotaları eksik.');
+if (!gameConfig.includes("gameName: 'An Old Longing 2014'") || !gameConfig.includes("homeUrl: '/'") || !gameConfig.includes("gameUrl: '/'")) {
+  throw new Error('Eski portal ana giriş rotaları yanlış yapılandırılmış.');
 }
 new Function(gameConfig);
 
@@ -172,15 +123,14 @@ const placementMap = path.join(repoRoot,'GAME-ASSET-PLACEMENT-MAP.md');
 if (await exists(placementMap)) await fs.copyFile(placementMap,path.join(dist,'GAME-ASSET-PLACEMENT-MAP.md'));
 
 await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
-  'An Old Longing 2014',
-  '/ = Giriş / Kayıt (account/index.html)',
-  '/account/ = Giriş / Kayıt',
-  '/home/ = Yeni tasarımlı oyuncu merkezi',
-  '/play/ = Oyun Ekranı',
-  'Başarılı girişten sonra yeni tasarımlı An Old Longing 2014 oyuncu merkezi /home/ açılır.',
-  'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
-  'Ana site menüleri /home/ içindeki bağımsız portal bölümlerini açar. Yalnızca Oyunu Başlat /play/ adresindeki orijinal oyun istemcisini açar.'
-].join('\n')+'\n');
+  'An Old Longing 2014 — Klasik Portal',
+  '/ = Eski oyun portalı ve ana giriş',
+  '/account/ = Hesap kayıt / giriş',
+  '/play/ = Orijinal oyun istemcisi (geriye dönük bağlantı)',
+  '/home/ = Vercel yönlendirmesi ile eski ana portala döner',
+  'Yeni tasarımlı portal yayın girişinde kullanılmaz; eski portalın kendi menüleri ve oyun modülleri korunur.',
+  'Site sahibi / geliştirici markası: Adem Alendar'
+].join('\\n')+'\\n');
 const publishedCount = await count(dist);
 
 // Tamamlanan derlemeyi tek hamlede yayına hazır dist konumuna al.
