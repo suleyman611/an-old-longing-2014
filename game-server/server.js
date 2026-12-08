@@ -9,7 +9,7 @@ const legacyClients = new Set();
 const legacyPlayers = new Map();
 const players = new Map();
 const authSessions = new Map();
-const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\\/$/, "");
+const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
 
 const prototypePage = `<!doctype html>
