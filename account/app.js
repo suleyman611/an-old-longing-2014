@@ -78,12 +78,12 @@ form.addEventListener('submit', async event => {
       });
       if (error) throw error;
       showMessage(data.session ? 'Kayıt başarılı. Hesabınız oluşturuldu.' : 'Kayıt isteği alındı. E-posta adresinizi doğrulamak için gelen kutunuzu kontrol edin.');
-      if (data.user && data.session) { showSignedIn(data.user); window.location.assign('/home/'); }
+      if (data.user && data.session) { showSignedIn(data.user); window.location.assign('/'); }
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       showSignedIn(data.user);
-      window.location.assign('/home/');
+      window.location.assign('/');
     }
   } catch (error) {
     showMessage(error.message || 'İşlem başarısız.', true);
@@ -106,7 +106,7 @@ $('forgot').addEventListener('click', async () => {
 if (supabase) {
   supabase.auth.getSession().then(({ data, error }) => {
     if (error) showMessage(error.message, true);
-    else if (data.session?.user) { showSignedIn(data.session.user); window.location.replace('/home/'); }
+    else if (data.session?.user) { showSignedIn(data.session.user); window.location.replace('/'); }
   });
   supabase.auth.onAuthStateChange((_event, session) => {
     if (session?.user) showSignedIn(session.user);
