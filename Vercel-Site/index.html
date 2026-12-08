@@ -1352,5 +1352,27 @@
     })();
     </script>
 
+
+    <script>
+    // Kayıt/giriş karşılama ekranındaki eski, depoda bulunmayan görseller için güvenli yedek.
+    (function () {
+      const logo = '/assets/brand/adem-alendar-logo.svg';
+      const artwork = '/assets/aruba-cauldron-feature.svg';
+      document.addEventListener('error', function (event) {
+        const img = event.target;
+        if (!(img instanceof HTMLImageElement) || img.dataset.aolVisualFallback) return;
+        const landing = img.closest('.landing');
+        if (!landing) return;
+        img.dataset.aolVisualFallback = '1';
+        const isLogo = /logo|emblem|brand/i.test((img.getAttribute('src') || '') + ' ' + (img.alt || '')) ||
+          Boolean(img.closest('.logo'));
+        img.src = isLogo ? logo : artwork;
+        img.alt = isLogo ? 'ANOLDLONGING2014 — Adem Alendar' : 'An Old Longing 2014 — oyun görseli';
+        img.style.objectFit = 'contain';
+        img.style.maxHeight = 'min(48vh, 360px)';
+      }, true);
+    })();
+    </script>
+
 </body>
 </html>
