@@ -45,7 +45,7 @@ const server = createServer((req, res) => {
   }
   if (url.pathname === "/status") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"prototype-0.4.0", maintenance:false, legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea"], unsupportedLegacyFeatures:["session-ticket-auth","sea-world-snapshots","stats","movement","combat","inventory","persistence"] })); return;
+    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"prototype-0.6.1", maintenance:false, legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea"], unsupportedLegacyFeatures:["session-ticket-auth","sea-world-snapshots","stats","movement","combat","inventory","persistence"] })); return;
   }
   if (url.pathname === "/ws-test") {
     res.writeHead(200, { "content-type":"text/html; charset=utf-8" });
@@ -73,16 +73,16 @@ wss.on("connection",(ws,request)=>{
     // The legacy client uses {t:"ping",c:<timestamp>} and expects this exact pong shape.
     // These verified frames establish transport/presence only; they do not imply full game compatibility.
     sendLegacy({t:"welcome"});
-    sendLegacy({t:"info",buildVersion:"aol2014-prototype-0.5.0"});
+    sendLegacy({t:"info",buildVersion:"aol2014-prototype-0.6.1"});
     sendLegacy({t:"seaPresence",atSea:false});
-    sendLegacy({type:"server.hello",game:"An Old Longing 2014",serverMode:"legacy-transport-bridge",gameProtocolCompatible:false,
+    sendLegacy({type:"server.hello",game:"An Old Longing 2014",serverMode:"legacy-transport-bridge-0.6.1",gameProtocolCompatible:false,
       supported:["ping","leaveSea"],unsupported:["seaLaunch","snap","stats","movement","combat","inventory","account-session"]});
     ws.on("message",raw=>{
       let m;
       try{m=JSON.parse(raw.toString());}catch{sendLegacy({t:"error",code:"INVALID_JSON",message:"Geçersiz JSON mesajı."});return;}
       if(!m||typeof m!=="object"||Array.isArray(m)){sendLegacy({t:"error",code:"INVALID_MESSAGE",message:"Geçersiz mesaj biçimi."});return;}
       if(m.t==="ping"){sendLegacy({t:"pong",c:m.c,serverNow:Date.now()});return;}
-      if(m.type==="ping"){sendLegacy({type:"pong",at:Date.now()});return;}
+      if(m.type==="ping"){sendLegacy({t:"pong",c:m.c??m.timestamp??null,serverNow:Date.now()});return;}
       if(m.t==="leaveSea"){sendLegacy({t:"seaPresence",atSea:false});return;}
       if(m.t==="seaLaunch"){unsupported("seaLaunch");return;}
       if(m.t==="move"||m.t==="target"||m.t==="attack"||m.t==="harpoon"){unsupported(m.t);return;}
