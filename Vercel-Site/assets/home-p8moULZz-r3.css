@@ -29,3 +29,36 @@
 #home .head-start small{color:#b7d8df}
 @media(max-width:1100px)and (min-width:761px){#home .head-cauldron-art{width:90px;height:92px}}
 @media(max-width:760px){#home .head-cauldron-art{display:none}}
+
+
+/* An Old Longing 2014 — kayıt/giriş ekranı: depoda bulunmayan eski resimlerin CSS yedekleri */
+html body .landing .bar,
+html body .landing .foot {
+  background-image: linear-gradient(180deg, #152d3a, #091722) !important;
+  border-color: #b98a38;
+}
+html body .landing .login input,
+html body .landing .login select {
+  background-image: linear-gradient(180deg, #f0dfb8, #d9c18d) !important;
+}
+html body .landing .logo:before {
+  width: 72px;
+  height: 72px;
+  border: 2px solid #d9b477;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 50% 50%, #e9d49b 0 4px, transparent 5px),
+    conic-gradient(from 0deg, transparent 0 10%, #d9b477 10% 12%, transparent 12% 25%, #d9b477 25% 27%, transparent 27% 50%, #d9b477 50% 52%, transparent 52% 75%, #d9b477 75% 77%, transparent 77% 100%),
+    radial-gradient(circle, #173f4b 0 56%, #071722 58% 100%) !important;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 4px #000b);
+}
+html body .landing .hero {
+  max-width: min(420px, 54vw);
+  max-height: 48vh;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  html body .landing .hero { max-width: min(86vw, 360px); max-height: 34vh; }
+}
