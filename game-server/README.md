@@ -1,21 +1,22 @@
-# An Old Longing 2014 — temporary server
+# An Old Longing 2014 — game server prototype
 
-This is a temporary connectivity prototype for Render.
+## Playable multiplayer movement demo
 
-## Endpoints
+After deployment, open:
 
-- `GET /health` — health check
-- `GET /status` — prototype status
-- `wss://<render-host>/ws` — WebSocket connectivity and ping test
+- `/prototype` — browser-playable sea map with a movable ship and real-time shared player positions
+- `/health` — health check
+- `/status` — server status and connected prototype player count
+- `/ws-test` — basic WebSocket connectivity test
 
-## Important compatibility note
+Controls: WASD, arrow keys, or on-screen directional buttons. Open the prototype in two browser tabs to see the connected ships update together.
 
-This service is **not yet compatible with the original compiled game client**. It does not implement the original GL1/TEST1 handshake, login, account validation, world state, or game protocol. Do not point the legacy login form at this endpoint and expect game login to work. The original client protocol or its server-side specification is still required.
+## Compatibility boundary
 
-The server deliberately does not accept or store passwords. The WebSocket endpoint is only for testing connectivity until the actual client protocol and secure authentication flow are implemented.
+The `/ws` endpoint still only supports connectivity pings. The compiled legacy client expects its original game backend, session/ticket authentication, and game-state messages. This prototype does **not** implement legacy account login, registration, password verification, the original world protocol, combat, inventory, or persistence. Do not redirect the production legacy login flow to this prototype and do not treat this demo as the full game.
+
+The demo assigns temporary in-memory player identities; restarting the service clears them. No passwords are requested or stored.
 
 ## Render
 
-The repository root contains a `render.yaml` Blueprint. In Render, create a Blueprint from this GitHub repository and review the service settings before deploying. The service uses the `game-server` directory, Node.js, `npm install`, and `npm start`.
-
-Free web services can sleep after inactivity and take time to wake. Their local filesystem is ephemeral, so this prototype does not store accounts or game progress.
+The repository root contains `render.yaml`. The service uses the `game-server` directory, Node.js, `npm install`, and `npm start`. Free services may sleep after inactivity; the first request can take time to wake the server.
