@@ -240,46 +240,11 @@ footer{margin-top:20px}
     'home:ranks':{intro:'Kaptan rütbeleri ve başarı ilerlemesi alanı.',facts:['Rütbe ve başarı kayıtları oyun ilerlemesine bağlıdır.','Canlı sıralama için oyun sunucusu verisi gerekir.']},
     'skills:tree':{intro:'Korsan Yetenek Ağacı, saldırı, savunma ve ekonomi dallarındaki yetenekleri kapsar.',facts:['Eski site açıklamasında toplam 50 yetenek puanı tanımlanır.','Yetenek açma ve kristal tüketimi sunucu tarafından doğrulanmalıdır.']}
   };
-  async function renderShipDesigns(){
+  function renderShipDesigns(){
     const host=main.querySelector('[data-ship-design-library]');
     if(!host||host.dataset.loaded==='1')return;
     host.dataset.loaded='1';
-    host.innerHTML='<p class="notice">Eski gemi kütüphanesi yükleniyor…</p>';
-    try{
-      const lib=await import('/assets/ship-library-CFTnIAT2-r3.js');
-      const own=lib.readHintedOwnSprite();
-      const response=await fetch('/atlas/ships-index.json',{cache:'no-cache'});
-      if(!response.ok)throw new Error('Gemi kataloğu bulunamadı ('+response.status+')');
-      const index=await response.json();
-      const ids=Object.keys(index).filter(id=>/^ship_\\d+$/.test(id)).sort((a,b)=>Number(a.slice(5))-Number(b.slice(5)));
-      const library=new lib.ShipLibrary();
-      await library.init({deferLeviathan:true,deferRecolor:true});
-      const cards=ids.map(id=>{
-        const entry=index[id]||{};
-        const label=entry.name||entry.title||('Gemi Tasarımı '+id.slice(5));
-        const selected=id===own;
-        return '<article class="tile ship-design-card" data-ship-id="'+esc(id)+'" style="min-height:190px"><div class="ship-design-preview" data-preview="'+esc(id)+'" style="height:112px;display:grid;place-items:center;background:radial-gradient(ellipse,#28515a,#102a35);border-radius:10px;margin-bottom:10px"><span>Gemi görseli yükleniyor…</span></div><h3>'+esc(label)+'</h3><p>'+esc(id)+(selected?' · Kayıtlı tasarım':'')+'</p>'+(selected?'<span class="go">KAYITLI TASARIM</span>':'')+'</article>';
-      }).join('');
-      host.innerHTML='<div class="section-head"><h2>Kayıtlı Tasarımlarım</h2><span class="captain-tag">'+(own?esc(own):'Kayıtlı tasarım seçimi bulunamadı')+'</span></div><p class="notice">Eski oyun gemi kütüphanesinden alınan tasarımlar. Kayıtlı görünüm bilgisi bu tarayıcıdaki eski istemci kaydından okunur.</p><div class="tiles">'+cards+'</div>';
-      for(const id of ids){
-        const box=host.querySelector('[data-preview="'+id+'"]');
-        try{
-          const textures=library.get(id,true);
-          if(!textures||!textures.length)throw new Error('Görsel henüz yüklenemedi');
-          const texture=textures[0],source=texture?.source?.resource||texture?.source?.resource?.source;
-          const frame=texture?.frame;
-          if(source&&frame){
-            const canvas=document.createElement('canvas');canvas.width=180;canvas.height=110;
-            const ctx=canvas.getContext('2d');const scale=Math.min(160/frame.width,90/frame.height);
-            const w=frame.width*scale,h=frame.height*scale;
-            ctx.drawImage(source,frame.x,frame.y,frame.width,frame.height,(180-w)/2,(110-h)/2,w,h);
-            box.replaceChildren(canvas);
-          }else box.textContent='Görsel atlası hazır değil';
-        }catch{box.textContent='Gemi görseli yüklenemedi';}
-      }
-    }catch(error){
-      host.innerHTML='<p class="notice">Eski gemi kütüphanesi yüklenemedi: '+esc(error.message||'Bilinmeyen hata')+'. Oyun istemcisindeki atlas dosyaları yayın paketinde bulunmalıdır.</p>';
-    }
+    host.innerHTML='<div class="section-head"><div><h2>Eski Oyun Gemi Tasarımları</h2><p class="muted">Orijinal oyun istemcisinin tasarım galerisi bu sayfanın içinde açılır.</p></div><a class="captain-tag" href="/play/?aolRoute=shipyard%3Adesigns" target="_blank" rel="noopener">AYRI SEKMEDE AÇ ↗</a></div><iframe title="An Old Longing 2014 — Orijinal Gemi Tasarımları Galerisi" src="/play/?aolRoute=shipyard%3Adesigns" loading="eager" referrerpolicy="same-origin" allow="fullscreen" style="display:block;width:100%;height:900px;min-height:720px;border:1px solid rgba(201,169,103,.45);border-radius:12px;background:#08141d"></iframe><p class="notice" style="margin-top:10px">Bu bölüm, eski sitedeki gerçek tasarım ekranını kullanır. Tasarım sahipliği ve seçme işlemleri oyun istemcisinin mevcut oturumuna bağlıdır.</p>';
   }
   function showRoute(route,link,push=true){
     if(push)history.pushState({aolPortalRoute:route},'','/home/#'+encodeURIComponent(route));
