@@ -1266,5 +1266,91 @@
     })();
     </script>
 
+
+    <script>
+    // An Old Longing 2014: eski portalın marka ve hesap giriş köprüsü.
+    (function () {
+      const brand = 'An Old Longing 2014';
+      const logoFallback = '/assets/brand/adem-alendar-logo.svg';
+      const galleryFallback = '/assets/aruba-cauldron-feature.svg';
+
+      function cleanText(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) {
+          if (/searetro/i.test(node.nodeValue)) {
+            node.nodeValue = node.nodeValue.replace(/searetro/gi, brand);
+          }
+        }
+        if (root.querySelectorAll) {
+          root.querySelectorAll('[alt],[title],[aria-label]').forEach(el => {
+            for (const attr of ['alt', 'title', 'aria-label']) {
+              const value = el.getAttribute(attr);
+              if (value && /searetro/i.test(value)) {
+                el.setAttribute(attr, value.replace(/searetro/gi, brand));
+              }
+            }
+          });
+          root.querySelectorAll('img').forEach(img => {
+            if (/searetro-logo-integrated\.png/i.test(img.getAttribute('src') || '')) {
+              img.src = logoFallback;
+              img.alt = brand;
+            } else if (/\/assets\/gallery\/magellan\.png/i.test(img.getAttribute('src') || '')) {
+              img.src = galleryFallback;
+              img.alt = brand + ' — deniz görseli';
+            }
+          });
+        }
+      }
+
+      cleanText(document.body);
+      new MutationObserver(records => {
+        for (const record of records) {
+          if (record.type === 'characterData') cleanText(record.target.parentElement || document.body);
+          for (const node of record.addedNodes || []) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              if (/searetro/i.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(/searetro/gi, brand);
+            } else if (node.nodeType === Node.ELEMENT_NODE) cleanText(node);
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+      document.addEventListener('error', event => {
+        const img = event.target;
+        if (!(img instanceof HTMLImageElement) || img.dataset.aolFallback) return;
+        const src = img.getAttribute('src') || '';
+        if (/searetro-logo-integrated\.png/i.test(src)) {
+          img.dataset.aolFallback = 'logo';
+          img.src = logoFallback;
+          img.alt = brand;
+        } else if (/\/assets\/gallery\/magellan\.png/i.test(src)) {
+          img.dataset.aolFallback = 'gallery';
+          img.src = galleryFallback;
+          img.alt = brand + ' — deniz görseli';
+        }
+      }, true);
+
+      const registerLabels = /^(register|sign up|sign up now|kayıt ol|ücretsiz kayıt ol|ücretsiz kayıt|registrarse|registrieren|registar|registrati|zarejestruj|registreren)$/i;
+      const loginLabels = /^(log in|login|giriş yap|giriş|oturum aç|iniciar sesión|anmelden|entrar|accedi|zaloguj|inloggen)$/i;
+      const forgotLabels = /^(forgot password|şifremi unuttum|mot de passe oublié|passwort vergessen)$/i;
+      document.addEventListener('click', event => {
+        const control = event.target.closest('button, a, [role="button"]');
+        if (!control) return;
+        const label = (control.innerText || control.getAttribute('aria-label') || control.title || '').replace(/\s+/g, ' ').trim();
+        let mode = '';
+        if (registerLabels.test(label)) mode = 'register';
+        else if (loginLabels.test(label)) mode = 'login';
+        else if (forgotLabels.test(label)) mode = 'forgot';
+        if (!mode) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const target = new URL('/account/', window.location.origin);
+        if (mode !== 'forgot') target.searchParams.set('mode', mode);
+        window.location.assign(target.href);
+      }, true);
+    })();
+    </script>
+
 </body>
 </html>
