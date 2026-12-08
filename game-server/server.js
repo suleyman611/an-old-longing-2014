@@ -41,11 +41,11 @@ const server = createServer((req, res) => {
   }
   if (url.pathname === "/" || url.pathname === "/health") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ ok:true, service:"An Old Longing 2014 game server", mode:"playable-prototype", legacyProtocolCompatible:false, uptimeSeconds:Math.floor((Date.now()-startedAt)/1000) })); return;
+    res.end(JSON.stringify({ ok:true, service:"An Old Longing 2014 game server", mode:"playable-prototype", legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea"], uptimeSeconds:Math.floor((Date.now()-startedAt)/1000) })); return;
   }
   if (url.pathname === "/status") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"prototype-0.4.0", maintenance:false, legacyProtocolCompatible:false })); return;
+    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"prototype-0.4.0", maintenance:false, legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea"], unsupportedLegacyFeatures:["session-ticket-auth","sea-world-snapshots","stats","movement","combat","inventory","persistence"] })); return;
   }
   if (url.pathname === "/ws-test") {
     res.writeHead(200, { "content-type":"text/html; charset=utf-8" });
@@ -54,7 +54,7 @@ const server = createServer((req, res) => {
   res.writeHead(404, { "content-type":"application/json" }); res.end(JSON.stringify({ok:false,error:"Not found"}));
 });
 
-const wss = new WebSocketServer({ noServer:true });
+const wss = new WebSocketServer({ noServer:true, maxPayload: 64 * 1024 });
 server.on("upgrade",(request,socket,head)=>{
   const path=new URL(request.url||"/","http://localhost").pathname;
   if(path!=="/ws"&&path!=="/prototype-ws"){socket.write("HTTP/1.1 404 Not Found\r\n\r\n");socket.destroy();return;}
@@ -64,15 +64,33 @@ function broadcast(){
   const state=JSON.stringify({type:"state",players:[...players.values()]});
   for(const p of players.values())if(p.ws.readyState===WebSocket.OPEN)p.ws.send(state);
 }
-wss.on("connection",(ws)=>{
+wss.on("connection",(ws,request)=>{
   if(ws.protocolPath==="/ws"){
-    legacyClients.add(ws);ws.on("close",()=>legacyClients.delete(ws));
-    ws.send(JSON.stringify({type:"server.hello",game:"An Old Longing 2014",serverMode:"prototype",gameProtocolCompatible:false}));
-    ws.on("message",raw=>{let m;try{m=JSON.parse(raw.toString());}catch{ws.send(JSON.stringify({t:"error",code:"INVALID_JSON"}));return;}
-      if(m?.type==="ping"){ws.send(JSON.stringify({type:"pong",at:Date.now()}));return;}
-      if(m?.t==="ping"){ws.send(JSON.stringify({t:"pong",c:m.c,serverNow:Date.now()}));return;}
-      ws.send(JSON.stringify({t:"error",code:"LEGACY_PROTOCOL_NOT_IMPLEMENTED"}));
-    });return;
+    legacyClients.add(ws);
+    const sendLegacy=(message)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(message));};
+    const unsupported=(command)=>sendLegacy({t:"error",code:"FEATURE_NOT_IMPLEMENTED",command,message:"Bu oyun özelliği henüz sunucuda etkin değil."});
+    ws.on("close",()=>legacyClients.delete(ws));
+    // The legacy client uses {t:"ping",c:<timestamp>} and expects this exact pong shape.
+    // These verified frames establish transport/presence only; they do not imply full game compatibility.
+    sendLegacy({t:"welcome"});
+    sendLegacy({t:"info",buildVersion:"aol2014-prototype-0.5.0"});
+    sendLegacy({t:"seaPresence",atSea:false});
+    sendLegacy({type:"server.hello",game:"An Old Longing 2014",serverMode:"legacy-transport-bridge",gameProtocolCompatible:false,
+      supported:["ping","leaveSea"],unsupported:["seaLaunch","snap","stats","movement","combat","inventory","account-session"]});
+    ws.on("message",raw=>{
+      let m;
+      try{m=JSON.parse(raw.toString());}catch{sendLegacy({t:"error",code:"INVALID_JSON",message:"Geçersiz JSON mesajı."});return;}
+      if(!m||typeof m!=="object"||Array.isArray(m)){sendLegacy({t:"error",code:"INVALID_MESSAGE",message:"Geçersiz mesaj biçimi."});return;}
+      if(m.t==="ping"){sendLegacy({t:"pong",c:m.c,serverNow:Date.now()});return;}
+      if(m.type==="ping"){sendLegacy({type:"pong",at:Date.now()});return;}
+      if(m.t==="leaveSea"){sendLegacy({t:"seaPresence",atSea:false});return;}
+      if(m.t==="seaLaunch"){unsupported("seaLaunch");return;}
+      if(m.t==="move"||m.t==="target"||m.t==="attack"||m.t==="harpoon"){unsupported(m.t);return;}
+      if(["portalState","ranking","seaLogbook","portalChatHistory"].includes(m.t)){unsupported(m.t);return;}
+      unsupported(typeof m.t==="string"?m.t:"unknown");
+    });
+    ws.on("error",()=>legacyClients.delete(ws));
+    return;
   }
   const id=randomUUID();
   const player={id,name:"Kaptan",x:500+Math.random()*80-40,y:300+Math.random()*80-40,angle:0,ws};
