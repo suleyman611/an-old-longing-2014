@@ -82,8 +82,8 @@ const gameConfig = await fs.readFile(path.join(dist,'config.js'),'utf8');
 if (!rootEntry.includes('id="hud"') || !rootEntry.includes('id="seo-prerender"') || !rootEntry.includes('src="/assets/index-rjvsJT9h-r3.js"')) {
   throw new Error('Eski An Old Longing 2014 portalı kök giriş sayfasında bulunamadı.');
 }
-if (!rootEntry.includes('/assets/brand/adem-alendar-logo.svg') || !rootEntry.includes('Adem Alendar')) {
-  throw new Error('Adem Alendar site logosu eski portala eklenmemiş.');
+if (!rootEntry.includes('/assets/brand/game-logo.svg') || !(await exists(path.join(dist,'assets/brand/game-logo.svg')))) {
+  throw new Error('An Old Longing 2014 oyun logosu yayın paketinde bulunamadı.');
 }
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
@@ -128,7 +128,6 @@ await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   '/play/ = Orijinal oyun istemcisi (geriye dönük bağlantı)',
   '/home/ = Vercel yönlendirmesi ile eski ana portala döner',
   'Yeni tasarımlı portal yayın girişinde kullanılmaz; eski portalın kendi menüleri ve oyun modülleri korunur.',
-  'Site sahibi / geliştirici markası: Adem Alendar'
 ].join('\\n')+'\\n');
 const publishedCount = await count(dist);
 
