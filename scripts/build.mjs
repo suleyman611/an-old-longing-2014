@@ -36,7 +36,7 @@ await fs.writeFile(path.join(dist,'account/index.html'),accountHtml);
 
 // account/app.js giriş/kayıt ve mevcut oturum yönlendirmesini yönetir; kaynak dosya aynen korunur.
 
-// /home/ yeni portalı kullanır; menü tıklamaları /play/ içindeki mevcut istemciye yönlendirilir.
+// /home/ yeni portalı kullanır; menüler portal içi bölümlere gider, yalnızca Oyunu Başlat /play/ açar.
 await fs.mkdir(path.join(dist,'home'),{recursive:true});
 await fs.copyFile(path.join(newHome,'index.html'),path.join(dist,'home/index.html'));
 await fs.copyFile(path.join(newHome,'brand-mark.svg'),path.join(dist,'brand-mark.svg'));
@@ -126,11 +126,11 @@ const gameHomeBundle = await fs.readFile(path.join(dist,'play/assets/home-DL-p9w
 for (const route of requiredGameRoutes) {
   if (!gameHomeBundle.includes('goto:"'+route+'"')) throw new Error('Orijinal oyun istemcisinde gerçek menü rotası bulunamadı: '+route);
 }
-if (!homeEntry.includes('data-game-route=') || !homeEntry.includes('aolRoute') || !gameEntry.includes("params.get('aolRoute')") || !gameEntry.includes('target.click()')) {
-  throw new Error('Yeni ana sayfa ile orijinal oyun arasında oturum sonrası menü yönlendirmesi eksik.');
+if (!homeEntry.includes('data-game-route=') || !homeEntry.includes('data-open-game') || homeEntry.includes("window.location.assign('/play/?aolRoute=")) {
+  throw new Error('Ana site menüleri bağımsız portal bölümlerini açmalı; yalnızca Oyunu Başlat /play/ adresine gitmeli.');
 }
-if (homeEntry.includes('class="side"') || homeEntry.includes('class="tile"') || homeEntry.includes('id="sections"')) {
-  throw new Error('Yeni ana sayfada kaldırılması istenen yinelenen sol menü veya hizmet kartları hâlâ var.');
+if (homeEntry.includes('class="side"') || homeEntry.includes('id="sections"')) {
+  throw new Error('Yeni ana sayfada kaldırılması istenen yinelenen sol menü veya eski bölüm alanı hâlâ var.');
 }
 if (!accountEntry.includes('id="authForm"') || !accountEntry.includes('src="./app.js"')) {
   throw new Error('/account/ giriş/kayıt ekranı eksik veya hesap betiği yanlış bağlanmış.');
@@ -179,7 +179,7 @@ await fs.writeFile(path.join(dist,'INTEGRATION-ROUTES.txt'),[
   '/play/ = Oyun Ekranı',
   'Başarılı girişten sonra yeni tasarımlı An Old Longing 2014 oyuncu merkezi /home/ açılır.',
   'Ana sayfadaki Denize Açıl bağlantısı /play/ adresinde mevcut klasik oyun portalını açar.',
-  'Menüden seçilen oyun bölümü aolRoute ile korunur ve mevcut oyun oturumu açıldıktan sonra orijinal istemcinin data-goto menüsü tetiklenir. Oyunun kendi kullanıcı girişi ve uyumlu oyun sunucusu gereklidir.'
+  'Ana site menüleri /home/ içindeki bağımsız portal bölümlerini açar. Yalnızca Oyunu Başlat /play/ adresindeki orijinal oyun istemcisini açar.'
 ].join('\n')+'\n');
 const publishedCount = await count(dist);
 
