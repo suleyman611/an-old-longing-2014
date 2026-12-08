@@ -1331,38 +1331,7 @@
         }
       }, true);
 
-      const registerLabels = /^(register|sign up|sign up now|kayıt ol|ücretsiz kayıt ol|ücretsiz kayıt|registrarse|registrieren|registar|registrati|zarejestruj|registreren)$/i;
-      const loginLabels = /^(log in|login|giriş yap|giriş|oturum aç|iniciar sesión|anmelden|entrar|accedi|zaloguj|inloggen)$/i;
-      const forgotLabels = /^(forgot password|şifremi unuttum|mot de passe oublié|passwort vergessen)$/i;
-      function openAccount(mode) {
-        const target = new URL('/account/', window.location.origin);
-        if (mode && mode !== 'forgot') target.searchParams.set('mode', mode);
-        window.location.assign(target.href);
-      }
-      document.addEventListener('click', event => {
-        const control = event.target.closest('button, a, [role="button"], input[type="submit"], input[type="button"]');
-        if (!control) return;
-        const label = (control.innerText || control.value || control.getAttribute('aria-label') || control.title || '').replace(/\s+/g, ' ').trim();
-        let mode = '';
-        if (registerLabels.test(label)) mode = 'register';
-        else if (loginLabels.test(label)) mode = 'login';
-        else if (forgotLabels.test(label)) mode = 'forgot';
-        if (!mode) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-        openAccount(mode);
-      }, true);
-      // Eski giriş ekranı form gönderimlerini de ortak hesap portalına aktar.
-      // E-posta alanı bulunan eski form kayıt, diğer giriş formları oturum açma olarak ele alınır.
-      document.addEventListener('submit', event => {
-        const form = event.target;
-        if (!(form instanceof HTMLFormElement) || !form.closest('.landing')) return;
-        const hasEmail = Boolean(form.querySelector('input[type="email"], input[name*="email" i]'));
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        openAccount(hasEmail ? 'register' : 'login');
-      }, true);
+      // Eski portalın kendi oyun sunucusu giriş/kayıt akışı korunur.
     })();
     </script>
 
