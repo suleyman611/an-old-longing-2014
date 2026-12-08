@@ -37,10 +37,33 @@ function setMode(next) {
   showMessage('');
 }
 
-function showSignedIn(user) {
+async function connectGameSession(session) {
+  if (!session?.access_token) throw new Error('Oturum anahtarı alınamadı. Yeniden giriş yapın.');
+  const response = await fetch('https://an-old-longing-2014-game-server.onrender.com/auth/bridge', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ accessToken: session.access_token }),
+    cache: 'no-store'
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.ok || !result.token) {
+    const messages = {
+      AUTH_BRIDGE_NOT_CONFIGURED: 'Oyun sunucusunun hesap bağlantısı henüz yapılandırılmamış.',
+      SUPABASE_SESSION_INVALID: 'Hesap oturumu doğrulanamadı. Yeniden giriş yapın.'
+    };
+    throw new Error(messages[result.error] || 'Oyun sunucusuna güvenli hesap bağlantısı kurulamadı.');
+  }
+  sessionStorage.setItem('aol2014.gameBridgeToken', result.token);
+  sessionStorage.setItem('aol2014.gameBridgeName', result.name || '');
+  return result;
+}
+
+function showSignedIn(user, gameConnected = false) {
   if (!user) return;
   const display = user.user_metadata?.player_name || user.email || 'Oyuncu';
-  showMessage(`Oturum açık: ${display}. Bu web hesabı, oyun sunucusu kimlik doğrulamasına henüz bağlanmış değildir.`);
+  showMessage(gameConnected
+    ? `Oturum açık: ${display}. Oyun sunucusu hesabı doğruladı.`
+    : `Oturum açık: ${display}. Oyun sunucusu bağlantısı kurulamadı; tekrar giriş yapın.`, !gameConnected);
   let signOut = $('signOut');
   if (!signOut) {
     signOut = document.createElement('button');
@@ -78,11 +101,12 @@ form.addEventListener('submit', async event => {
       });
       if (error) throw error;
       showMessage(data.session ? 'Kayıt başarılı. Hesabınız oluşturuldu.' : 'Kayıt isteği alındı. E-posta adresinizi doğrulamak için gelen kutunuzu kontrol edin.');
-      if (data.user && data.session) { showSignedIn(data.user); window.location.assign('/'); }
+      if (data.user && data.session) { await connectGameSession(data.session); showSignedIn(data.user, true); window.location.assign('/'); }
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      showSignedIn(data.user);
+      await connectGameSession(data.session);
+      showSignedIn(data.user, true);
       window.location.assign('/');
     }
   } catch (error) {
