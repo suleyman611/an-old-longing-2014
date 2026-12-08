@@ -63,6 +63,19 @@ async function connectGameSession(session) {
   return result;
 }
 
+
+function showPortalReturn() {
+  let back = $('returnPortal');
+  if (!back) {
+    back = document.createElement('a');
+    back.id = 'returnPortal';
+    back.href = '/';
+    back.textContent = 'Oyun portalına dön';
+    back.style.cssText = 'display:block;text-align:center;margin-top:14px;color:#f2c779;font-weight:700';
+    $('message').insertAdjacentElement('afterend', back);
+  }
+}
+
 function showSignedIn(user, gameConnected = false) {
   if (!user) return;
   const display = user.user_metadata?.player_name || user.email || 'Oyuncu';
@@ -150,7 +163,7 @@ if (supabase) {
     try {
       await connectGameSession(data.session);
       showSignedIn(data.session.user, true);
-      window.location.replace('/');
+      showPortalReturn();
     } catch (bridgeError) {
       showSignedIn(data.session.user, false);
       showMessage(bridgeError.message || 'Oyun sunucusuna bağlantı kurulamadı.', true);
