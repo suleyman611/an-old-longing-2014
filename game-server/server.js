@@ -4,6 +4,7 @@ import { WebSocketServer } from "ws";
 const PORT = Number(process.env.PORT || 10000);
 const HOST = "0.0.0.0";
 const startedAt = Date.now();
+const clients = new Set();
 
 const server = createServer((req, res) => {
   const url = new URL(req.url || "/", "http://localhost");
@@ -14,6 +15,30 @@ const server = createServer((req, res) => {
 
   if (req.method === "OPTIONS") {
     res.writeHead(204).end();
+    return;
+  }
+
+  if (url.pathname === "/ws-test") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(`<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An Old Longing 2014 - Bağlantı Testi</title>
+<style>
+body{font:16px system-ui;max-width:680px;margin:40px auto;padding:0 18px;background:#101827;color:#eef4ff}
+main{background:#1b293d;padding:24px;border-radius:14px}h1{font-size:22px}
+#state{font-weight:700;color:#ffd166}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:14px;border-radius:8px;min-height:100px}
+small{color:#b7c4d8}
+</style>
+<main><h1>An Old Longing 2014</h1><p>WebSocket bağlantı testi</p><p id="state">Bağlanıyor...</p><pre id="log">Bağlantı kurulması bekleniyor.</pre><small>Bu yalnızca bağlantı testidir; eski oyun hesabına giriş yapmaz.</small></main>
+<script>
+const state=document.querySelector("#state"),log=document.querySelector("#log");
+const add=(v)=>{log.textContent+= "\\n"+(typeof v==="string"?v:JSON.stringify(v,null,2));};
+const ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws");
+ws.addEventListener("open",()=>{state.textContent="WebSocket bağlantısı kuruldu";state.style.color="#72e6a2";add("Bağlantı açık");ws.send(JSON.stringify({type:"ping"}));});
+ws.addEventListener("message",e=>{try{const m=JSON.parse(e.data);add(m);if(m.type==="pong")state.textContent="Başarılı: sunucu ping yanıtı verdi";}catch{add(e.data);}});
+ws.addEventListener("error",()=>{state.textContent="Bağlantı hatası";state.style.color="#ff8d8d";add("WebSocket hata olayı");});
+ws.addEventListener("close",e=>{state.textContent="Bağlantı kapandı ("+e.code+")";state.style.color="#ff8d8d";add("Bağlantı kapandı");});
+</script></html>`);
     return;
   }
 
@@ -33,9 +58,9 @@ const server = createServer((req, res) => {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({
       online: true,
-      playersOnline: 0,
+      playersOnline: clients.size,
       maxPlayers: 100,
-      version: "prototype-0.1.0",
+      version: "prototype-0.2.0",
       maintenance: false,
       gameProtocolCompatible: false
     }));
@@ -51,7 +76,7 @@ const wss = new WebSocketServer({ noServer: true });
 server.on("upgrade", (request, socket, head) => {
   const pathname = new URL(request.url || "/", "http://localhost").pathname;
   if (pathname !== "/ws") {
-    socket.write("HTTP/1.1 404 Not Found\r\n\r\n");
+    socket.write("HTTP/1.1 404 Not Found\\r\\n\\r\\n");
     socket.destroy();
     return;
   }
@@ -59,6 +84,10 @@ server.on("upgrade", (request, socket, head) => {
 });
 
 wss.on("connection", (ws) => {
+  clients.add(ws);
+  ws.on("close", () => clients.delete(ws));
+  ws.on("error", () => clients.delete(ws));
+
   ws.send(JSON.stringify({
     type: "server.hello",
     game: "An Old Longing 2014",
