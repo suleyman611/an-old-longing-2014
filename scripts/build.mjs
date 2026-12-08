@@ -7,7 +7,6 @@ const exists = async p => { try { await fs.access(p); return true; } catch { ret
 const projectRoot = await exists(path.join(repoRoot, 'Vercel-Site/index.html'))
   ? repoRoot : path.join(repoRoot, 'release');
 const site = path.join(projectRoot, 'Vercel-Site');
-const newHome = path.join(repoRoot, 'New-Site');
 const account = path.join(projectRoot, 'account');
 const dist = path.join(repoRoot, '.dist-staging');
 const finalDist = path.join(repoRoot, 'dist');
@@ -58,7 +57,6 @@ const config = `window.GAME_CONFIG = {
 };
 `;
 await fs.writeFile(path.join(dist,'config.js'),config);
-await fs.copyFile(path.join(dist,'config.js'),path.join(dist,'home/config.js'));
 
 // Önceki Vercel alan adına sabitlenmiş bağlantıları mevcut alan adına çevir.
 async function rewrite(dir) {
@@ -74,7 +72,7 @@ async function rewrite(dir) {
 }
 await rewrite(dist);
 
-const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','home/index.html','play/index.html','assets/index-rjvsJT9h-r3.js'];
+const critical = ['index.html','account/index.html','account/app.js','account/supabase-config.js','play/index.html','assets/index-rjvsJT9h-r3.js'];
 for (const rel of critical) if (!(await exists(path.join(dist,rel)))) throw new Error(`Yayın çıktısında kritik dosya eksik: ${rel}`);
 const rootEntry = await fs.readFile(path.join(dist,'index.html'),'utf8');
 const accountEntry = await fs.readFile(path.join(dist,'account/index.html'),'utf8');
@@ -151,5 +149,5 @@ try {
 console.log('An Old Longing 2014 build tamamlandı.');
 console.log(`Kaynak: ${projectRoot}`);
 console.log(`Çıktı: ${finalDist}`);
-console.log('Ekranlar: / (Giriş/Kayıt), /account/ (Giriş/Kayıt), /home/ (Yeni oyuncu merkezi), /play/ (orijinal oyun istemcisi; yerel simülasyon bağlı değil)');
+console.log('Ekranlar: / (eski klasik portal), /account/ (hesap kayıt/giriş), /play/ (orijinal oyun istemcisi)');
 console.log(`Yayınlanan dosya: ${publishedCount}`);
