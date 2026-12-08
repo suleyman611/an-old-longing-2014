@@ -180,7 +180,7 @@ wss.on("connection",(ws,request)=>{
         const session=typeof m.token==="string"?authSessions.get(m.token):null;
         if(!session||session.expiresAt<=Date.now()){sendLegacy({t:"error",code:"SESSION_EXPIRED",msg:"Oturum sona erdi. Portaldan yeniden giriş yap."});return;}
         player.name=session.name;player.userId=session.userId;player.sessionToken=m.token;player.atSea=false;
-        sendLegacy({t:"account",name:session.name,stats:{},since:session.createdAt});
+        sendLegacy({t:"session",token:m.token});
         return;
       }
       if(m.t==="seaLaunch"){
