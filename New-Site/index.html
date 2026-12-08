@@ -72,7 +72,7 @@ footer{margin-top:20px}
 <div class="brand-cluster">
 <a class="brand" href="/home/" aria-label="An Old Longing 2014 ana sayfa"><img class="brand-logo" src="/brand-mark.svg" alt=""><span>AN OLD <em>LONGING 2014</em></span></a>
 <div class="captain-actions" aria-label="Kaptan hızlı işlemleri">
-<a class="captain-action launch" href="/play/" data-game-route="home:start"><span class="action-icon">⛵</span><span>OYUNU BAŞLAT</span><span class="action-arrow">↗</span></a>
+<a class="captain-action launch" href="/play/" data-open-game><span class="action-icon">⛵</span><span>OYUNU BAŞLAT</span><span class="action-arrow">↗</span></a>
 <a class="captain-action cauldron-action" href="/play/" data-game-route="market:aruba"><img src="/assets/aruba-cauldron-feature.svg" alt=""><span>ARUBA KAZANI</span></a>
 </div>
 </div>
@@ -92,7 +92,7 @@ footer{margin-top:20px}
 <main class="content">
 <section class="welcome"><div><div class="eyebrow">KAPTANIN LİMANI · 2014</div><h1>Tekrar hoş geldin, Kaptan.</h1><p>Filonun ihtiyaçlarını karşıla, liman hizmetlerini keşfet ve hazır olduğunda denize açıl.</p></div><div class="captain-tag">DÜMEN SENDE · <strong>OYUNCU MERKEZİ</strong></div></section>
 <section class="hero" aria-label="Denize açıl">
-<div class="hero-copy"><div class="eyebrow">AÇIK DENİZLER ÇAĞIRIYOR</div><h2>Yeni bir rota,<br>yeni bir efsane.</h2><p>Oyunu başlat, gemini yönet ve bu limandan tersaneye, pazara ve diğer kaptan hizmetlerine kolayca ulaş.</p><div class="actions"><a class="btn" href="/play/" data-game-route="home:start">Oyunu Başlat ↗</a><a class="btn secondary" href="/account/">Hesap Ayarları</a></div></div>
+<div class="hero-copy"><div class="eyebrow">AÇIK DENİZLER ÇAĞIRIYOR</div><h2>Yeni bir rota,<br>yeni bir efsane.</h2><p>Oyunu başlat, gemini yönet ve bu limandan tersaneye, pazara ve diğer kaptan hizmetlerine kolayca ulaş.</p><div class="actions"><a class="btn" href="/play/" data-open-game>Oyunu Başlat ↗</a><a class="btn secondary" href="/account/">Hesap Ayarları</a></div></div>
 <div class="map-art" aria-hidden="true"><svg viewBox="0 0 720 350" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#8ee7d4" stroke-opacity=".13" stroke-width="1"/></pattern><radialGradient id="glow"><stop stop-color="#58d8c4" stop-opacity=".32"/><stop offset="1" stop-color="#58d8c4" stop-opacity="0"/></radialGradient><linearGradient id="island" x2="1" y2="1"><stop stop-color="#d5c18b"/><stop offset="1" stop-color="#607f68"/></linearGradient></defs><rect width="720" height="350" fill="url(#grid)"/><ellipse cx="450" cy="175" rx="270" ry="190" fill="url(#glow)"/><g fill="none" stroke="#77d9cb" stroke-opacity=".22"><path d="M-20 240C90 190 125 265 225 205S365 140 470 195 620 260 760 180"/><path d="M-10 270C100 220 145 295 245 235S380 170 480 225 630 290 760 210"/><path d="M-20 100C100 65 165 125 260 85S430 35 540 90 670 140 760 80"/></g><path d="M430 65l44-25 55 18 17 40-27 34-65 4-43-30z" fill="url(#island)" stroke="#f2d69a" stroke-opacity=".55" stroke-width="2"/><path d="M565 210l38-19 42 14 18 35-34 27-57-8-24-25z" fill="url(#island)" stroke="#f2d69a" stroke-opacity=".5" stroke-width="2"/><path d="M295 235l25-14 32 9 10 25-24 20-37-8-15-17z" fill="url(#island)" stroke="#f2d69a" stroke-opacity=".45"/><g fill="none" stroke="#f0c987" stroke-width="1.5" stroke-dasharray="5 7" opacity=".8"><path d="M330 242Q390 145 455 105T590 226"/><path d="M330 242Q430 275 590 226"/></g><g transform="translate(380 158) rotate(-18)"><path d="M0-38L13 8 0 20-13 8z" fill="#e9c17b" stroke="#fff0c7" stroke-width="1.5"/><path d="M0-31V14" stroke="#123e47" stroke-width="2"/><path d="M-1-28L-1 4 11 5z" fill="#f7eee0"/><path d="M-2-27L-2 3-12 7z" fill="#57cfc1"/></g><g fill="#b3f1df" font-family="sans-serif" font-size="10" letter-spacing="2"><text x="442" y="34">KUZEY ROTASI</text><text x="594" y="190">SİS ADASI</text><text x="260" y="215">GÜNEY GEÇİDİ</text></g><circle cx="380" cy="158" r="31" fill="none" stroke="#8be8d8" stroke-opacity=".35"/><circle cx="380" cy="158" r="43" fill="none" stroke="#8be8d8" stroke-opacity=".18" stroke-dasharray="3 6"/></svg></div><div class="hero-caption">SEYRÜSEFER HARİTASI · TEMSİLİ GÖRSEL</div>
 </section>
 <section class="stats" aria-label="Kaptan kısayolları"><div class="stat"><small>GEMİ VE DONANIM</small><b>Tersaneyi Ziyaret Et</b><span>Gemi, yelken ve güverte</span></div><div class="stat"><small>PAZAR VE ERZAK</small><b>Malzemelerini Hazırla</b><span>Mühimmat ve sarf malzemeleri</span></div><div class="stat"><small>FİLO VE GÖREVLER</small><b>Maceranı Planla</b><span>Görevler ve filo hizmetleri</span></div></section>
@@ -147,14 +147,81 @@ footer{margin-top:20px}
 </script>
 <script>
 (function(){
+  const main=document.querySelector('main.content');
+  if(!main)return;
+  const homeMarkup=main.innerHTML;
+  const labels={
+    'home:start':['Kaptan Merkezi','Ana sayfaya ve liman hizmetlerine dön.'],
+    'home:news':['Haberler & Duyurular','Güncel haberler, oyun duyuruları ve kaptan bilgilendirmeleri.'],
+    'home:wiki':['Kaptan Kütüphanesi','Oyun sistemleri, gemi donanımı, savaş ve gelişim rehberleri.'],
+    'home:guide':['Başlangıç Rehberi','Yeni kaptanlar için liman, gemi ve oyun sistemlerine giriş.'],
+    'home:overview':['Kişisel Bilgiler & Sunucu','Kaptan profili, hesap özeti ve sunucu bilgileri.'],
+    'home:logbook':['Seyir Defteri','Kaptan yolculuğuna ait kayıtlar ve geçmiş hareketler.'],
+    'home:mail':['Posta Kutusu','Kaptana gelen mesajlar ve sistem bildirimleri.'],
+    'home:ranks':['Rütbeler & Başarılar','Rütbe ilerlemesi ve kazanılan başarılar.'],
+    'shipyard:manage':['Gemi Yönetimi','Geminin temel bilgileri ve donanım yönetimi.'],
+    'shipyard:depot':['Depo & Donanım','Sahip olduğun ekipmanları görüntüleme alanı.'],
+    'shipyard:designs':['Gemi Tasarımları','Gemi tasarımları ve görünüm seçenekleri.'],
+    'shipyard:castles':['Gemi Kaleleri','Gemi kaleleri ve modül geliştirmeleri.'],
+    'shipyard:ships':['Gemi Al','Gemi ve gemi parçaları kataloğu.'],
+    'shipyard:decks':['Güverte Al','Güverte seçenekleri ve donanım alanı.'],
+    'shipyard:sails':['Yelken Al','Yelken seçenekleri ve gemi görünümü.'],
+    'shipyard:extras':['Ek Donanım','Gemine eklenebilen yardımcı donanımlar.'],
+    'weapons:cannons':['Toplar','Top seçenekleri ve özellik bilgileri.'],
+    'weapons:upgrade':['Top Geliştirme','Top geliştirme sistemi hakkında bilgiler.'],
+    'weapons:ammo':['Gülleler','Mühimmat türleri ve gülle kataloğu.'],
+    'weapons:harpoons':['Zıpkınlar','Deniz avcılığında kullanılan zıpkınlar.'],
+    'trader:supplies':['Savaş Malzemeleri','Savaşta kullanılan yardımcı malzemeler.'],
+    'trader:gear':['Korsan Ekipmanları','Korsan ekipmanları ve bordalama hazırlıkları.'],
+    'weapons:shrapnel':['Atölye','Üretim ve şarapnel sistemi.'],
+    'weapons:sell_ammo':['Gülle Sat','Fazla mühimmatını değerlendirme alanı.'],
+    'weapons:sell_cannons':['Top Sat','Kullanmadığın topları değerlendirme alanı.'],
+    'trader:vip':['İnci & VIP Mağazası','Mağaza paketleri ve VIP üyelik bilgileri.'],
+    'market:auction':['Açık Artırma','Pazar yeri ve açık artırma bölümü.'],
+    'market:pokor':['Pokor Kupası','Pokor kupası ve ödül sistemi.'],
+    'market:aruba':['Aruba Kazanı','Mojo, harita parçaları ve Aruba ödülleri.'],
+    'market:bonusmaps':['Bonus Haritalar','Bonus harita parçaları ve harita ödülleri.'],
+    'market:event':['Etkinlik Mağazası','Etkinlik içerikleri ve etkinlik mağazası.'],
+    'pub:quests':['Görevler','Görev panosu ve kaptan görevleri.'],
+    'pub:exams':['Korsan Sınavı','Korsan sınavları ve seviye ilerlemesi.'],
+    'pub:pirates':['Korsanlar & Bordalama','Korsan ekibi ve bordalama hazırlıkları.'],
+    'pub:hof':['Şeref Salonu','Kaptan sıralamaları ve başarı listeleri.'],
+    'pub:spy':['Casus','Casus ve keşif hizmetleri.'],
+    'hideaway:specialists':['Uzman Mürettebat','Gemine yardımcı olan uzman mürettebat.'],
+    'hideaway:pets':['Evcil Hayvanlar','Evcil hayvan koleksiyonu ve seçenekleri.'],
+    'hideaway:repair':['Yelken Tamircisi','Gemi, güverte ve yelken bakım alanı.'],
+    'fleet:info':['Filo Bilgisi & Üyeler','Filo bilgileri, üyeler ve filo yönetimi.'],
+    'fleet:islands':['Filo Adaları & Kuleler','Filo adaları ve kule bilgileri.'],
+    'fleet:treasury':['Filo Kasası & Vergi','Filo kasası, bağış ve vergi bilgileri.']
+  };
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function showHome(){main.innerHTML=homeMarkup;window.scrollTo({top:0,behavior:'smooth'});}
+  function showRoute(route,link){
+    if(route==='home:start'){showHome();return;}
+    const [section]=route.split(':');
+    const group=link.closest('.main-nav-group');
+    const heading=(labels[route]||[link.textContent.trim()||'Liman Hizmeti','Bu bölümün tanıtım ve bilgi alanı.'])[0];
+    const description=(labels[route]||['', 'Bu bölümün tanıtım ve bilgi alanı.'])[1];
+    const siblings=[...document.querySelectorAll('.main-nav a[data-game-route],.main-dropdown a[data-game-route]')]
+      .filter(a=>a.getAttribute('data-game-route')?.startsWith(section+':'))
+      .filter((a,i,arr)=>arr.findIndex(b=>b.getAttribute('data-game-route')===a.getAttribute('data-game-route'))===i);
+    const cards=siblings.map(a=>{
+      const r=a.getAttribute('data-game-route');
+      const name=(labels[r]||[a.textContent.trim(),''])[0];
+      return '<a class="tile" href="'+esc('/home/')+'" data-game-route="'+esc(r)+'"><div class="tile-icon">⚓</div><h3>'+esc(name)+'</h3><p>'+(labels[r]?esc(labels[r][1]):'Bu hizmet bölümünü aç.')+'</p><span class="go">BÖLÜMÜ AÇ ↗</span></a>';
+    }).join('');
+    main.innerHTML='<section class="welcome"><div><div class="eyebrow">KAPTANIN LİMANI · '+esc(section.toUpperCase())+'</div><h1>'+esc(heading)+'</h1><p>'+esc(description)+'</p></div><a class="captain-tag" href="/home/" data-game-route="home:start">← ANA SAYFAYA DÖN</a></section><section class="panel" style="margin-bottom:18px"><h3>'+esc(heading)+'</h3><p class="notice">'+esc(description)+'</p><p class="notice">Bu, ana site içindeki '+esc(heading)+' bölümüdür. Oyunu başlatmadan menüler arasında gezinebilirsin.</p></section><div class="section-head"><h2>'+esc(section==='shipyard'?'Tersane Hizmetleri':section==='market'?'Pazar Yeri':section==='home'?'Kaptan Merkezi':section==='fleet'?'Donanma Hizmetleri':section==='pub'?'Taverna Hizmetleri':section==='hideaway'?'Barınak Hizmetleri':section==='weapons'||section==='trader'?'Tüccar Hizmetleri':'Bölüm Menüsü')+'</h2><a href="/home/" data-game-route="home:start">Ana sayfa</a></div><section class="tiles">'+cards+'</section>';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
   document.addEventListener('click',event=>{
+    const start=event.target.closest('a[data-open-game]');
+    if(start){event.preventDefault();window.location.assign('/play/');return;}
     const link=event.target.closest('a[data-game-route]');
     if(!link)return;
     const route=(link.getAttribute('data-game-route')||'').trim();
     if(!/^[a-z-]+:[a-z0-9_-]+$/.test(route))return;
     event.preventDefault();
-    event.stopPropagation();
-    window.location.assign('/play/?aolRoute='+encodeURIComponent(route));
+    showRoute(route,link);
   },true);
 })();
 </script>
