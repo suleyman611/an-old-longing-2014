@@ -1233,5 +1233,30 @@
 
 
   
+
+    <script>
+    // Ana sayfadaki Tersane kısayolunu oyun içindeki Gemi penceresine bağla.
+    (function () {
+      const requestedRoute = new URLSearchParams(window.location.search).get('aolRoute');
+      if (requestedRoute !== 'shipyard:manage') return;
+
+      const hud = document.getElementById('hud');
+      const shipsButton = document.getElementById('btn-ships');
+      if (!hud || !shipsButton) return;
+
+      let opened = false;
+      const openShipyard = function () {
+        if (opened || document.readyState !== 'complete' || hud.hidden || !shipsButton.isConnected) return;
+        opened = true;
+        shipsButton.click();
+      };
+
+      const observer = new MutationObserver(openShipyard);
+      observer.observe(hud, { attributes: true, attributeFilter: ['hidden'] });
+      window.addEventListener('load', openShipyard, { once: true });
+      if (document.readyState === 'complete') openShipyard();
+    })();
+    </script>
+
 </body>
 </html>
