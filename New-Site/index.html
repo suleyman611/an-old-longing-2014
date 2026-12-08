@@ -240,6 +240,47 @@ footer{margin-top:20px}
     'home:ranks':{intro:'Kaptan rütbeleri ve başarı ilerlemesi alanı.',facts:['Rütbe ve başarı kayıtları oyun ilerlemesine bağlıdır.','Canlı sıralama için oyun sunucusu verisi gerekir.']},
     'skills:tree':{intro:'Korsan Yetenek Ağacı, saldırı, savunma ve ekonomi dallarındaki yetenekleri kapsar.',facts:['Eski site açıklamasında toplam 50 yetenek puanı tanımlanır.','Yetenek açma ve kristal tüketimi sunucu tarafından doğrulanmalıdır.']}
   };
+  async function renderShipDesigns(){
+    const host=main.querySelector('[data-ship-design-library]');
+    if(!host||host.dataset.loaded==='1')return;
+    host.dataset.loaded='1';
+    host.innerHTML='<p class="notice">Eski gemi kütüphanesi yükleniyor…</p>';
+    try{
+      const lib=await import('/assets/ship-library-CFTnIAT2-r3.js');
+      const own=lib.readHintedOwnSprite();
+      const response=await fetch('/atlas/ships-index.json',{cache:'no-cache'});
+      if(!response.ok)throw new Error('Gemi kataloğu bulunamadı ('+response.status+')');
+      const index=await response.json();
+      const ids=Object.keys(index).filter(id=>/^ship_\\d+$/.test(id)).sort((a,b)=>Number(a.slice(5))-Number(b.slice(5)));
+      const library=new lib.ShipLibrary();
+      await library.init({deferLeviathan:true,deferRecolor:true});
+      const cards=ids.map(id=>{
+        const entry=index[id]||{};
+        const label=entry.name||entry.title||('Gemi Tasarımı '+id.slice(5));
+        const selected=id===own;
+        return '<article class="tile ship-design-card" data-ship-id="'+esc(id)+'" style="min-height:190px"><div class="ship-design-preview" data-preview="'+esc(id)+'" style="height:112px;display:grid;place-items:center;background:radial-gradient(ellipse,#28515a,#102a35);border-radius:10px;margin-bottom:10px"><span>Gemi görseli yükleniyor…</span></div><h3>'+esc(label)+'</h3><p>'+esc(id)+(selected?' · Kayıtlı tasarım':'')+'</p>'+(selected?'<span class="go">KAYITLI TASARIM</span>':'')+'</article>';
+      }).join('');
+      host.innerHTML='<div class="section-head"><h2>Kayıtlı Tasarımlarım</h2><span class="captain-tag">'+(own?esc(own):'Kayıtlı tasarım seçimi bulunamadı')+'</span></div><p class="notice">Eski oyun gemi kütüphanesinden alınan tasarımlar. Kayıtlı görünüm bilgisi bu tarayıcıdaki eski istemci kaydından okunur.</p><div class="tiles">'+cards+'</div>';
+      for(const id of ids){
+        const box=host.querySelector('[data-preview="'+id+'"]');
+        try{
+          const textures=library.get(id,true);
+          if(!textures||!textures.length)throw new Error('Görsel henüz yüklenemedi');
+          const texture=textures[0],source=texture?.source?.resource||texture?.source?.resource?.source;
+          const frame=texture?.frame;
+          if(source&&frame){
+            const canvas=document.createElement('canvas');canvas.width=180;canvas.height=110;
+            const ctx=canvas.getContext('2d');const scale=Math.min(160/frame.width,90/frame.height);
+            const w=frame.width*scale,h=frame.height*scale;
+            ctx.drawImage(source,frame.x,frame.y,frame.width,frame.height,(180-w)/2,(110-h)/2,w,h);
+            box.replaceChildren(canvas);
+          }else box.textContent='Görsel atlası hazır değil';
+        }catch{box.textContent='Gemi görseli yüklenemedi';}
+      }
+    }catch(error){
+      host.innerHTML='<p class="notice">Eski gemi kütüphanesi yüklenemedi: '+esc(error.message||'Bilinmeyen hata')+'. Oyun istemcisindeki atlas dosyaları yayın paketinde bulunmalıdır.</p>';
+    }
+  }
   function showRoute(route,link,push=true){
     if(push)history.pushState({aolPortalRoute:route},'','/home/#'+encodeURIComponent(route));
     if(route==='home:start'){showHome(false);return;}
@@ -259,7 +300,8 @@ footer{margin-top:20px}
     const visibleGroups=detail.sections&&detail.sections.length?detail.sections:defaultGroups;
     const inventorySections=visibleGroups.map(group=>'<section class="panel" style="margin:0 0 14px"><h3>'+esc(group.title)+'</h3><div class="tiles">'+group.items.map(item=>'<article class="tile" style="min-height:110px"><div class="tile-icon">⚓</div><h3>'+esc(item[0])+'</h3><p>'+esc(item[1])+'</p></article>').join('')+'</div></section>').join('');
     const sectionTitle=section==='shipyard'?'Tersane Hizmetleri':section==='market'?'Pazar Yeri':section==='home'?'Kaptan Merkezi':section==='fleet'?'Donanma Hizmetleri':section==='pub'?'Taverna Hizmetleri':section==='hideaway'?'Barınak Hizmetleri':section==='weapons'||section==='trader'?'Tüccar Hizmetleri':'Yetenekler';
-    main.innerHTML='<section class="welcome"><div><div class="eyebrow">KAPTANIN LİMANI · '+esc(section.toUpperCase())+'</div><h1>'+esc(current[0])+'</h1><p>'+esc(current[1])+'</p></div><a class="captain-tag" href="/home/" data-game-route="home:start">← ANA SAYFAYA DÖN</a></section><section class="panel" style="margin-bottom:18px"><h3>'+esc(current[0])+'</h3><p class="notice">'+esc(detail.intro)+'</p></section>'+inventorySections+'<div class="section-head"><h2>'+esc(sectionTitle)+' · Diğer Bölümler</h2><a href="/home/" data-game-route="home:start">Ana sayfa</a></div><section class="tiles">'+cards+'</section>';
+    main.innerHTML='<section class="welcome"><div><div class="eyebrow">KAPTANIN LİMANI · '+esc(section.toUpperCase())+'</div><h1>'+esc(current[0])+'</h1><p>'+esc(current[1])+'</p></div><a class="captain-tag" href="/home/" data-game-route="home:start">← ANA SAYFAYA DÖN</a></section><section class="panel" style="margin-bottom:18px"><h3>'+esc(current[0])+'</h3><p class="notice">'+esc(detail.intro)+'</p></section>'+(route==='shipyard:designs'?'<section class="panel" style="margin-bottom:18px"><div data-ship-design-library></div></section>':'')+inventorySections+'<div class="section-head"><h2>'+esc(sectionTitle)+' · Diğer Bölümler</h2><a href="/home/" data-game-route="home:start">Ana sayfa</a></div><section class="tiles">'+cards+'</section>';
+    if(route==='shipyard:designs')renderShipDesigns();
     window.scrollTo({top:0,behavior:'smooth'});
   }
   window.addEventListener('popstate',()=>{const route=decodeURIComponent(location.hash.slice(1));if(route&&labels[route]){const link=[...document.querySelectorAll('a[data-game-route]')].find(a=>a.getAttribute('data-game-route')===route);if(link)showRoute(route,link,false);else showHome(false);}else showHome(false);});
