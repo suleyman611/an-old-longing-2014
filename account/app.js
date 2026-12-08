@@ -103,6 +103,10 @@ $('forgot').addEventListener('click', async () => {
   } catch (error) { showMessage(error.message || 'İşlem başarısız.', true); }
 });
 
+const requestedMode = new URLSearchParams(location.search).get('mode');
+if (requestedMode === 'register') setMode('register');
+else if (requestedMode === 'login') setMode('login');
+
 if (supabase) {
   supabase.auth.getSession().then(({ data, error }) => {
     if (error) showMessage(error.message, true);
