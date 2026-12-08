@@ -29,7 +29,8 @@ await fs.cp(originalGameApp,path.join(dist,'play'),{recursive:true});
 // /play/ ve oyun istemcisi kaynakları Vercel-Site kopyasından aynen korunur.
 await fs.cp(account,path.join(dist,'account'),{recursive:true});
 // Eski portal kök dizinde çalışır; yeni tasarımlı portal artık giriş noktası değildir.
-const gameSocketUrl = (process.env.GAME_SOCKET_URL || '').trim();
+// Use the dedicated Render WebSocket service by default; Vercel must not try /ws on its static host.
+const gameSocketUrl = (process.env.GAME_SOCKET_URL || 'wss://an-old-longing-2014-game-server.onrender.com/ws').trim();
 if (gameSocketUrl) {
   let parsedSocketUrl;
   try { parsedSocketUrl = new URL(gameSocketUrl); } catch { throw new Error('GAME_SOCKET_URL geçerli bir WebSocket URL olmalı.'); }
@@ -37,7 +38,7 @@ if (gameSocketUrl) {
     throw new Error('GAME_SOCKET_URL yalnızca kimlik bilgisi içermeyen güvenli wss:// adresi olabilir.');
   }
 }
-const serverStatusUrl = (process.env.GAME_SERVER_STATUS_URL || '').trim();
+const serverStatusUrl = (process.env.GAME_SERVER_STATUS_URL || 'https://an-old-longing-2014-game-server.onrender.com/status').trim();
 if (serverStatusUrl) {
   let parsedStatusUrl;
   try { parsedStatusUrl = new URL(serverStatusUrl); } catch { throw new Error('GAME_SERVER_STATUS_URL geçerli bir HTTP(S) URL olmalı.'); }
