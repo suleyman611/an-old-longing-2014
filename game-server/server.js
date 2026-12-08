@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes } from "node:crypto";
 import { WebSocketServer, WebSocket } from "ws";
 
 const PORT = Number(process.env.PORT || 10000);
@@ -8,6 +8,9 @@ const startedAt = Date.now();
 const legacyClients = new Set();
 const legacyPlayers = new Map();
 const players = new Map();
+const authSessions = new Map();
+const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\\/$/, "");
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
 
 const prototypePage = `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An Old Longing 2014 — Oynanabilir Prototip</title>
@@ -32,10 +35,60 @@ function draw(){ctx.clearRect(0,0,1000,600);ctx.fillStyle='#12617b';ctx.fillRect
 connect();setInterval(move,90);
 </script></body></html>`;
 
-const server = createServer((req, res) => {
+const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://localhost");
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  const origin = req.headers.origin || "";
+  const allowedOrigins = new Set(["https://an-old-longing-2014.vercel.app","https://anoldlonging2014.vercel.app"]);
+  if (allowedOrigins.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  }
   if (req.method === "OPTIONS") { res.writeHead(204).end(); return; }
+  if (url.pathname === "/auth/bridge" && req.method === "POST") {
+    if (!allowedOrigins.has(origin)) {
+      res.writeHead(403, { "content-type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ ok:false, error:"ORIGIN_NOT_ALLOWED" })); return;
+    }
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      res.writeHead(503, { "content-type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ ok:false, error:"AUTH_BRIDGE_NOT_CONFIGURED" })); return;
+    }
+    try {
+      let raw = "";
+      for await (const chunk of req) {
+        raw += chunk;
+        if (raw.length > 16000) throw new Error("REQUEST_TOO_LARGE");
+      }
+      const body = JSON.parse(raw || "{}");
+      const accessToken = typeof body.accessToken === "string" ? body.accessToken : "";
+      if (!accessToken || accessToken.length > 12000) throw new Error("INVALID_ACCESS_TOKEN");
+      const verified = await fetch(SUPABASE_URL + "/auth/v1/user", {
+        headers: { apikey: SUPABASE_ANON_KEY, authorization: "Bearer " + accessToken }
+      });
+      if (!verified.ok) {
+        res.writeHead(401, { "content-type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ ok:false, error:"SUPABASE_SESSION_INVALID" })); return;
+      }
+      const user = await verified.json();
+      if (!user || typeof user.id !== "string" || !user.id) throw new Error("INVALID_USER_RESPONSE");
+      const rawName = user.user_metadata?.player_name;
+      const fallback = typeof user.email === "string" ? user.email.split("@")[0] : "Kaptan";
+      const name = String(rawName || fallback || "Kaptan").replace(/[^\\p{L}\\p{N}_ -]/gu, "").trim().slice(0,20) || "Kaptan";
+      const token = randomBytes(32).toString("base64url");
+      const expiresAt = Date.now() + 12 * 60 * 60 * 1000;
+      for (const [key, session] of authSessions) if (session.expiresAt <= Date.now()) authSessions.delete(key);
+      authSessions.set(token, { userId:user.id, name, createdAt:Date.now(), expiresAt });
+      res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control":"no-store" });
+      res.end(JSON.stringify({ ok:true, token, name, expiresAt }));
+    } catch (error) {
+      const status = error.message === "REQUEST_TOO_LARGE" ? 413 : 400;
+      res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control":"no-store" });
+      res.end(JSON.stringify({ ok:false, error: status === 413 ? "REQUEST_TOO_LARGE" : "INVALID_REQUEST" }));
+    }
+    return;
+  }
   if (url.pathname === "/prototype") {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
     res.end(prototypePage); return;
@@ -86,8 +139,29 @@ wss.on("connection",(ws,request)=>{
       let m;try{m=JSON.parse(raw.toString());}catch{sendLegacy({t:"error",code:"INVALID_JSON"});return;}
       if(!m||typeof m!=="object"||Array.isArray(m)){sendLegacy({t:"error",code:"INVALID_MESSAGE"});return;}
       if(m.t==="ping"||m.type==="ping"){sendLegacy({t:"pong",c:m.c??null,serverNow:Date.now()});return;}
-      if(m.t==="login"||m.t==="register"||m.t==="resume"||m.t==="seaAuth"){sendLegacy({t:"error",code:"AUTH_BACKEND_NOT_CONNECTED",msg:"Hesap doğrulama henüz oyun sunucusuna bağlanmadı. Web hesabı ile oyun oturumu şu anda eşleştirilemiyor."});return;}
-      if(m.t==="join"){sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Oyuna girmek için doğrulanmış bir oyun oturumu gerekiyor."});return;}
+      if(m.t==="resume"){
+        const session=typeof m.token==="string"?authSessions.get(m.token):null;
+        if(!session||session.expiresAt<=Date.now()){sendLegacy({t:"error",code:"SESSION_EXPIRED",msg:"Oturum sona erdi. Portaldan yeniden giriş yap."});return;}
+        player.name=session.name;player.userId=session.userId;player.sessionToken=m.token;player.atSea=false;
+        sendLegacy({t:"account",name:session.name,stats:{},since:session.createdAt});
+        return;
+      }
+      if(m.t==="seaLaunch"){
+        const session=player.sessionToken?authSessions.get(player.sessionToken):null;
+        if(!session||session.expiresAt<=Date.now()){sendLegacy({t:"seaLaunch",ticket:null,error:"Oturum sona erdi. Portaldan yeniden giriş yap."});return;}
+        sendLegacy({t:"seaLaunch",ticket:player.sessionToken});return;
+      }
+      if(m.t==="seaAuth"){
+        const session=typeof m.ticket==="string"?authSessions.get(m.ticket):null;
+        if(!session||session.expiresAt<=Date.now()){sendLegacy({t:"seaAuthResult",ok:false,error:"Oyun oturumu geçersiz veya süresi dolmuş."});return;}
+        player.name=session.name;player.userId=session.userId;player.sessionToken=m.ticket;
+        sendLegacy({t:"seaAuthResult",ok:true,name:session.name,token:m.ticket});return;
+      }
+      if(m.t==="login"||m.t==="register"){sendLegacy({t:"error",code:"USE_WEB_ACCOUNT",msg:"Hesabına /account/ sayfasından giriş yap. Ardından oyun portalına dön."});return;}
+      if(m.t==="join"){
+        if(!player.sessionToken||!authSessions.has(player.sessionToken)){sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Oyuna girmek için önce doğrulanmış hesabınla giriş yap."});return;}
+        sendLegacy({t:"error",code:"GAME_WORLD_NOT_READY",msg:"Hesabın doğrulandı; deniz haritası ve karakter durumu henüz oyun sunucusuna aktarılmadı."});return;
+      }
       if(m.t==="leaveSea"){player.atSea=false;player.moving=false;sendLegacy({t:"seaPresence",atSea:false});broadcastLegacy();return;}
       if(m.t==="seaLaunch"){sendLegacy({t:"seaPresence",atSea:false});sendLegacy({t:"error",code:"AUTH_REQUIRED",msg:"Denize açılmadan önce oyun hesabı doğrulanmalı."});return;}
       if(m.t==="move"){
