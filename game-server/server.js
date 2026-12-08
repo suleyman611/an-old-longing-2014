@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { randomUUID, randomBytes } from "node:crypto";
 import { WebSocketServer, WebSocket } from "ws";
+import { readFile } from "node:fs/promises";
 
 const PORT = Number(process.env.PORT || 10000);
 const HOST = "0.0.0.0";
@@ -11,6 +12,17 @@ const players = new Map();
 const authSessions = new Map();
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
+const worldDataUrl = new URL("../Vercel-Site/map/", import.meta.url);
+let worldIndexCache;
+let worldLayoutsCache;
+let islandMasksCache;
+async function loadWorldData() {
+  worldIndexCache ??= readFile(new URL("maps.json", worldDataUrl), "utf8").then(JSON.parse);
+  worldLayoutsCache ??= readFile(new URL("procedural-maps.json", worldDataUrl), "utf8").then(JSON.parse);
+  islandMasksCache ??= readFile(new URL("islands.json", worldDataUrl), "utf8").then(JSON.parse);
+  return Promise.all([worldIndexCache, worldLayoutsCache, islandMasksCache]);
+}
+
 
 const prototypePage = `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An Old Longing 2014 — Oynanabilir Prototip</title>
@@ -88,6 +100,31 @@ const server = createServer(async (req, res) => {
       res.end(JSON.stringify({ ok:false, error: status === 413 ? "REQUEST_TOO_LARGE" : "INVALID_REQUEST" }));
     }
     return;
+  }
+
+  if (url.pathname === "/world/maps" || url.pathname.startsWith("/world/maps/")) {
+    try {
+      const [index, layouts, islandDb] = await loadWorldData();
+      if (url.pathname === "/world/maps") {
+        res.writeHead(200, { "content-type":"application/json; charset=utf-8", "cache-control":"public, max-age=300" });
+        res.end(JSON.stringify({ schemaVersion:1, count:index.length, maps:index }));
+        return;
+      }
+      const mapName = decodeURIComponent(url.pathname.slice("/world/maps/".length));
+      if (!/^(?:[1-9]|1[0-9]|20)-[1-4]$/.test(mapName) || !layouts.maps?.[mapName]) {
+        res.writeHead(404, { "content-type":"application/json; charset=utf-8" });
+        res.end(JSON.stringify({ ok:false, error:"MAP_NOT_FOUND" }));
+        return;
+      }
+      res.writeHead(200, { "content-type":"application/json; charset=utf-8", "cache-control":"public, max-age=300" });
+      res.end(JSON.stringify({ ok:true, map:layouts.maps[mapName], islandDb }));
+      return;
+    } catch (error) {
+      console.error("World data load failed:", error);
+      res.writeHead(500, { "content-type":"application/json; charset=utf-8" });
+      res.end(JSON.stringify({ ok:false, error:"WORLD_DATA_UNAVAILABLE" }));
+      return;
+    }
   }
   if (url.pathname === "/prototype") {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
