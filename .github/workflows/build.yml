@@ -30,7 +30,7 @@ jobs:
         run: npm run test:game
       - name: Build deployment package
         run: npm run build
-      - name: Verify separated application routes
+      - name: Verify classic portal routes
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -39,42 +39,28 @@ jobs:
             'dist/account/index.html',
             'dist/account/app.js',
             'dist/account/supabase-config.js',
-            'dist/home/index.html',
-            'dist/home/home-auth.js',
-            'dist/brand-mark.svg',
-            'dist/assets/aruba-cauldron-feature.svg',
-            'dist/play/index.html',
+            'dist/config.js',
+            'dist/assets/brand/adem-alendar-logo.svg',
             'dist/assets/index-rjvsJT9h-r3.js',
+            'dist/play/index.html',
           ];
           const missing = required.filter(file => !fs.existsSync(file));
           if (missing.length) {
-            console.error('Missing deployment files:', missing.join(', '));
+            console.error('Missing classic portal files:', missing.join(', '));
             process.exit(1);
           }
-          const authApp = fs.readFileSync('dist/account/app.js', 'utf8');
-          const homeAuth = fs.readFileSync('dist/home/home-auth.js', 'utf8');
-          if (!authApp.includes("window.location.assign('/home/')")) throw new Error('Successful login does not redirect to /home/');
-          if (!homeAuth.includes("new URL('/account/', window.location.origin)")) throw new Error('Player portal does not return unauthenticated users to /account/');
-          if (homeAuth.includes("window.location.replace('/')")) throw new Error('Player portal contains a root redirect loop');
           const root = fs.readFileSync('dist/index.html', 'utf8');
+          if (!root.includes('id="hud"') || !root.includes('id="seo-prerender"') || !root.includes('src="/assets/index-rjvsJT9h-r3.js"')) throw new Error('Classic game portal is not the root website');
+          if (!root.includes('Adem Alendar') || !root.includes('/assets/brand/adem-alendar-logo.svg')) throw new Error('Adem Alendar brand logo is missing from classic portal');
           const auth = fs.readFileSync('dist/account/index.html', 'utf8');
-          const home = fs.readFileSync('dist/home/index.html', 'utf8');
-          if (!root.includes('id="authForm"') || !root.includes('/account/app.js')) throw new Error('Root / login/register screen is missing');
-          if (!auth.includes('id="authForm"') || !auth.includes('src="./app.js"')) throw new Error('Login/register screen is missing from /account/');
-          if (!home.includes('An Old Longing 2014') || home.includes('classic-portal-skin') || home.includes('RetroTahoma')) throw new Error('The /home/ branded portal is missing or contains the legacy portal skin');
-          for (const label of ['Kamara','Tersane','Tüccar','Pazar Yeri','Taverna','Barınak','Donanma','Şeref Salonu','Etkinlik Mağazası','Görev İlerlemesi','Haberler','Öneriler','Aruba Kazanı']) if (!home.includes(label)) throw new Error(`Homepage menu missing: ${label}`);
-          if (home.includes('class="side"') || home.includes('class="tile"') || home.includes('id="sections"')) throw new Error('Duplicate legacy sidebar or tile section remains on /home/');
-          if (!home.includes('brand-logo') || !home.includes('/brand-mark.svg')) throw new Error('Branded homepage logo is missing');
-          if (!home.includes('OYUNU BAŞLAT') || !home.includes('ARUBA KAZANI')) throw new Error('Quick launch or Aruba Cauldron shortcut is missing');
-          if (!home.includes("aolRoute") || !home.includes('data-game-route="market:aruba"')) throw new Error('Homepage game navigation bridge is missing');
+          if (!auth.includes('id="authForm"') || !auth.includes('src="./app.js"')) throw new Error('Account sign-in/register page is missing');
+          const authApp = fs.readFileSync('dist/account/app.js', 'utf8');
+          if (!authApp.includes("window.location.assign('/')") || !authApp.includes("window.location.replace('/')")) throw new Error('Successful sign-in does not return to classic root portal');
           const game = fs.readFileSync('dist/play/index.html', 'utf8');
           if (!game.includes("params.get('aolRoute')") || !game.includes('target.click()')) throw new Error('Original game client route-resume bridge is missing');
-          if (!game.includes('id="aol-loading-screen"') || !game.includes('AN OLD LONGING 2014') || !game.includes('/brand-mark.svg')) throw new Error('Branded game loading animation is missing');
           const config = fs.readFileSync('dist/config.js', 'utf8');
-          if (!config.includes("gameName: 'An Old Longing 2014'")) throw new Error('Official game name is missing from runtime config');
-          const accountHtml = fs.readFileSync('dist/account/index.html', 'utf8');
-          if (!accountHtml.includes('An Old Longing 2014') || accountHtml.includes('Kodla Kodlama')) throw new Error('Account screen branding is inconsistent');
-          console.log('Route smoke test passed: login/register / and /account/, branded portal /home/, original game client /play/, launch and Aruba shortcuts.');
+          if (!config.includes("gameName: 'An Old Longing 2014'") || !config.includes("homeUrl: '/'") || !config.includes("gameUrl: '/'")) throw new Error('Runtime config does not use the classic portal as the main page');
+          console.log('Classic portal smoke test passed: root portal, account return path, original game assets, and Adem Alendar logo.');
           NODE
       # Eski uygulamadan otomatik varlık alma/commit etme adımı kaldırıldı.
       - name: Upload build package and verification report
