@@ -6,6 +6,7 @@ const PORT = Number(process.env.PORT || 10000);
 const HOST = "0.0.0.0";
 const startedAt = Date.now();
 const legacyClients = new Set();
+const legacyPlayers = new Map();
 const players = new Map();
 
 const prototypePage = `<!doctype html>
@@ -41,11 +42,11 @@ const server = createServer((req, res) => {
   }
   if (url.pathname === "/" || url.pathname === "/health") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ ok:true, service:"An Old Longing 2014 game server", mode:"playable-prototype", legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea"], uptimeSeconds:Math.floor((Date.now()-startedAt)/1000) })); return;
+    res.end(JSON.stringify({ ok:true, service:"An Old Longing 2014 game server", mode:"playable-prototype", version:"legacy-bridge-0.7.0", legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea","seaLaunch","move"], uptimeSeconds:Math.floor((Date.now()-startedAt)/1000) })); return;
   }
   if (url.pathname === "/status") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"prototype-0.6.1", maintenance:false, legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea"], unsupportedLegacyFeatures:["session-ticket-auth","sea-world-snapshots","stats","movement","combat","inventory","persistence"] })); return;
+    res.end(JSON.stringify({ online:true, playersOnline:players.size, maxPlayers:100, version:"legacy-bridge-0.7.0", maintenance:false, legacyProtocolCompatible:false, supportedLegacyFrames:["ping","leaveSea","seaLaunch","move"], unsupportedLegacyFeatures:["session-ticket-auth","stats","combat","inventory","account-session","persistence"] })); return;
   }
   if (url.pathname === "/ws-test") {
     res.writeHead(200, { "content-type":"text/html; charset=utf-8" });
@@ -66,30 +67,37 @@ function broadcast(){
 }
 wss.on("connection",(ws,request)=>{
   if(ws.protocolPath==="/ws"){
+    const id=randomUUID();
+    const player={id,x:500,y:300,moving:false,atSea:false,ws,name:"Kaptan"};
     legacyClients.add(ws);
     const sendLegacy=(message)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(message));};
-    const unsupported=(command)=>sendLegacy({t:"error",code:"FEATURE_NOT_IMPLEMENTED",command,message:"Bu oyun özelliği henüz sunucuda etkin değil."});
-    ws.on("close",()=>legacyClients.delete(ws));
-    // The legacy client uses {t:"ping",c:<timestamp>} and expects this exact pong shape.
-    // These verified frames establish transport/presence only; they do not imply full game compatibility.
-    sendLegacy({t:"welcome"});
-    sendLegacy({t:"info",buildVersion:"aol2014-prototype-0.6.1"});
+    const visiblePlayers=()=>[...legacyPlayers.values()].filter(p=>p.atSea);
+    const snapshot=()=>({t:"snap",serverNow:Date.now(),ents:visiblePlayers().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),name:p.name,type:"ship",kind:"player",moving:p.moving}))});
+    const broadcastLegacy=()=>{const frame=JSON.stringify(snapshot());for(const p of visiblePlayers())if(p.ws.readyState===WebSocket.OPEN)p.ws.send(frame);};
+    const unsupported=(command)=>sendLegacy({t:"error",code:"FEATURE_NOT_IMPLEMENTED",command,message:"Bu özellik henüz uygulanmadı."});
+    legacyPlayers.set(id,player);
+    ws.on("close",()=>{legacyClients.delete(ws);legacyPlayers.delete(id);broadcastLegacy();});
+    ws.on("error",()=>{legacyClients.delete(ws);legacyPlayers.delete(id);broadcastLegacy();});
+    sendLegacy({t:"welcome",playerId:id});
+    sendLegacy({t:"info",buildVersion:"aol2014-legacy-bridge-0.7.0"});
     sendLegacy({t:"seaPresence",atSea:false});
-    sendLegacy({type:"server.hello",game:"An Old Longing 2014",serverMode:"legacy-transport-bridge-0.6.1",gameProtocolCompatible:false,
-      supported:["ping","leaveSea"],unsupported:["seaLaunch","snap","stats","movement","combat","inventory","account-session"]});
+    sendLegacy({type:"server.hello",game:"An Old Longing 2014",serverMode:"legacy-bridge-0.7.0",gameProtocolCompatible:false,
+      supported:["ping","leaveSea","seaLaunch","move"],unsupported:["session-ticket-auth","stats","combat","inventory","account-session"]});
     ws.on("message",raw=>{
-      let m;
-      try{m=JSON.parse(raw.toString());}catch{sendLegacy({t:"error",code:"INVALID_JSON",message:"Geçersiz JSON mesajı."});return;}
-      if(!m||typeof m!=="object"||Array.isArray(m)){sendLegacy({t:"error",code:"INVALID_MESSAGE",message:"Geçersiz mesaj biçimi."});return;}
-      if(m.t==="ping"){sendLegacy({t:"pong",c:m.c,serverNow:Date.now()});return;}
-      if(m.type==="ping"){sendLegacy({t:"pong",c:m.c??m.timestamp??null,serverNow:Date.now()});return;}
-      if(m.t==="leaveSea"){sendLegacy({t:"seaPresence",atSea:false});return;}
-      if(m.t==="seaLaunch"){unsupported("seaLaunch");return;}
-      if(m.t==="move"||m.t==="target"||m.t==="attack"||m.t==="harpoon"){unsupported(m.t);return;}
-      if(["portalState","ranking","seaLogbook","portalChatHistory"].includes(m.t)){unsupported(m.t);return;}
+      let m;try{m=JSON.parse(raw.toString());}catch{sendLegacy({t:"error",code:"INVALID_JSON"});return;}
+      if(!m||typeof m!=="object"||Array.isArray(m)){sendLegacy({t:"error",code:"INVALID_MESSAGE"});return;}
+      if(m.t==="ping"||m.type==="ping"){sendLegacy({t:"pong",c:m.c??null,serverNow:Date.now()});return;}
+      if(m.t==="leaveSea"){player.atSea=false;player.moving=false;sendLegacy({t:"seaPresence",atSea:false});broadcastLegacy();return;}
+      if(m.t==="seaLaunch"){player.atSea=true;player.moving=false;sendLegacy({t:"seaPresence",atSea:true});sendLegacy(snapshot());broadcastLegacy();return;}
+      if(m.t==="move"){
+        if(!player.atSea){unsupported("move:outside-sea");return;}
+        const x=Number(m.x),y=Number(m.y);
+        if(!Number.isFinite(x)||!Number.isFinite(y)){sendLegacy({t:"error",code:"INVALID_COORDINATES"});return;}
+        player.x=Math.max(0,Math.min(10000,x));player.y=Math.max(0,Math.min(10000,y));player.moving=true;broadcastLegacy();return;
+      }
+      if(m.t==="target"||m.t==="attack"||m.t==="harpoon"||m.t==="selectHarpoon"){unsupported(m.t);return;}
       unsupported(typeof m.t==="string"?m.t:"unknown");
     });
-    ws.on("error",()=>legacyClients.delete(ws));
     return;
   }
   const id=randomUUID();
