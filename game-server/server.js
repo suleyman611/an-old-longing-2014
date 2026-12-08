@@ -181,6 +181,7 @@ wss.on("connection",(ws,request)=>{
         if(!session||session.expiresAt<=Date.now()){sendLegacy({t:"error",code:"SESSION_EXPIRED",msg:"Oturum sona erdi. Portaldan yeniden giriş yap."});return;}
         player.name=session.name;player.userId=session.userId;player.sessionToken=m.token;player.atSea=false;
         sendLegacy({t:"session",token:m.token});
+        sendLegacy({t:"account",name:session.name,stats:{},since:session.createdAt});
         return;
       }
       if(m.t==="seaLaunch"){
