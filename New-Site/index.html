@@ -16,6 +16,7 @@
 
 .main-nav{display:flex;align-items:center;gap:4px;margin:12px auto 0;padding:7px 10px;border:1px solid #24515a;border-radius:12px;background:linear-gradient(110deg,#0c2935,#103541);box-shadow:0 10px 24px #0003;position:relative;z-index:20}
 .main-nav-group{position:relative;flex:1;min-width:0}
+.main-nav-group:hover,.main-nav-group:focus-within,.main-nav-group.is-open{z-index:60}
 .main-nav-group>a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:7px 9px;border-radius:7px;color:#d6e9e3;font-weight:800;font-size:12px;white-space:nowrap}
 .main-nav-group>a:after{content:"▾";font-size:10px;color:#d9b875}
 .main-nav-group:hover>a,.main-nav-group:focus-within>a{background:#1b5558;color:#a6f3e4}
@@ -146,12 +147,15 @@ footer{margin-top:20px}
 </script>
 <script>
 (function(){
-  document.querySelectorAll('[data-game-route]').forEach(link=>link.addEventListener('click',event=>{
-    const route=link.dataset.gameRoute;
-    if(!route)return;
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[data-game-route]');
+    if(!link)return;
+    const route=(link.getAttribute('data-game-route')||'').trim();
+    if(!/^[a-z-]+:[a-z0-9_-]+$/.test(route))return;
     event.preventDefault();
+    event.stopPropagation();
     window.location.assign('/play/?aolRoute='+encodeURIComponent(route));
-  }));
+  },true);
 })();
 </script>
 </body>
